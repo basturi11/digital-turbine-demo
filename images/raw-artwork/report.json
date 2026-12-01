@@ -1,0 +1,517 @@
+[
+  {
+    "slug": "pilihan1",
+    "src": "wiki-en",
+    "size": 31690
+  },
+  {
+    "slug": "pilihan2",
+    "src": "wiki-id",
+    "size": 320875
+  },
+  {
+    "slug": "pilihan3",
+    "src": "wiki-en",
+    "size": 417550
+  },
+  {
+    "slug": "pilihan4",
+    "src": "wiki-en",
+    "size": 267095
+  },
+  {
+    "slug": "tiktok",
+    "src": "duckduckgo",
+    "size": 842
+  },
+  {
+    "slug": "youtube",
+    "src": "wiki-en",
+    "size": 636313
+  },
+  {
+    "slug": "telegram",
+    "src": "wiki-en",
+    "size": 55121
+  },
+  {
+    "slug": "spotify",
+    "src": "wiki-en",
+    "size": 631989
+  },
+  {
+    "slug": "shopee",
+    "src": "wiki-en",
+    "size": 361757
+  },
+  {
+    "slug": "grab",
+    "src": "wiki-en",
+    "size": 214721
+  },
+  {
+    "slug": "powerpoint",
+    "src": "wiki-id",
+    "size": 522371
+  },
+  {
+    "slug": "adobe-photoshop",
+    "src": "wiki-en",
+    "size": 42071
+  },
+  {
+    "slug": "visual-studio-code",
+    "src": "wiki-en",
+    "size": 76203
+  },
+  {
+    "slug": "gmail",
+    "src": "wiki-en",
+    "size": 44849
+  },
+  {
+    "slug": "zoom",
+    "src": "wiki-en",
+    "size": 1166522
+  },
+  {
+    "slug": "minecraft",
+    "src": "wiki-id",
+    "size": 425218
+  },
+  {
+    "slug": "pubg-mobile",
+    "src": "wiki-id",
+    "size": 113866
+  },
+  {
+    "slug": "free-fire",
+    "src": "duckduckgo",
+    "size": 1171
+  },
+  {
+    "slug": "genshin-impact",
+    "src": "wiki-en",
+    "size": 31849
+  },
+  {
+    "slug": "roblox",
+    "src": "duckduckgo",
+    "size": 9662
+  },
+  {
+    "slug": "among-us",
+    "src": "GAGAL",
+    "size": 0
+  },
+  {
+    "slug": "clash-of-clans",
+    "src": "duckduckgo",
+    "size": 7406
+  },
+  {
+    "slug": "netflix",
+    "src": "duckduckgo",
+    "size": 9854
+  },
+  {
+    "slug": "canva",
+    "src": "wiki-en",
+    "size": 119545
+  },
+  {
+    "slug": "capcut",
+    "src": "duckduckgo",
+    "size": 16958
+  },
+  {
+    "slug": "google-maps",
+    "src": "wiki-en",
+    "size": 456125
+  },
+  {
+    "slug": "discord",
+    "src": "GAGAL",
+    "size": 0
+  },
+  {
+    "slug": "x",
+    "src": "wiki-en",
+    "size": 31952
+  },
+  {
+    "slug": "steam",
+    "src": "wiki-id",
+    "size": 83529
+  },
+  {
+    "slug": "valorant",
+    "src": "wiki-en",
+    "size": 17644
+  },
+  {
+    "slug": "call-of-duty-mobile",
+    "src": "wiki-en",
+    "size": 17929
+  },
+  {
+    "slug": "pokemon-go",
+    "src": "duckduckgo",
+    "size": 15086
+  },
+  {
+    "slug": "candy-crush",
+    "src": "wiki-id",
+    "size": 80769
+  },
+  {
+    "slug": "efootball",
+    "src": "wiki-en",
+    "size": 25798
+  },
+  {
+    "slug": "adobe-illustrator",
+    "src": "wiki-en",
+    "size": 32314
+  },
+  {
+    "slug": "adobe-premiere-pro",
+    "src": "wiki-en",
+    "size": 27627
+  },
+  {
+    "slug": "adobe-after-effects",
+    "src": "wiki-en",
+    "size": 45682
+  },
+  {
+    "slug": "blender",
+    "src": "wiki-en",
+    "size": 374249
+  },
+  {
+    "slug": "microsoft-teams",
+    "src": "wiki-en",
+    "size": 426752
+  },
+  {
+    "slug": "autocad",
+    "src": "wiki-id",
+    "size": 105622
+  },
+  {
+    "slug": "obs-studio",
+    "src": "wiki-en",
+    "size": 229544
+  },
+  {
+    "slug": "unity",
+    "src": "wiki-en",
+    "size": 16982
+  },
+  {
+    "slug": "visual-studio",
+    "src": "wiki-en",
+    "size": 206782
+  },
+  {
+    "slug": "sublime-text",
+    "src": "duckduckgo",
+    "size": 27054
+  },
+  {
+    "slug": "notion",
+    "src": "duckduckgo",
+    "size": 32038
+  },
+  {
+    "slug": "trello",
+    "src": "wiki-id",
+    "size": 75472
+  },
+  {
+    "slug": "vlc-media-player",
+    "src": "wiki-en",
+    "size": 387764
+  },
+  {
+    "slug": "gimp",
+    "src": "wiki-en",
+    "size": 83570
+  },
+  {
+    "slug": "gojek",
+    "src": "GAGAL",
+    "size": 0
+  },
+  {
+    "slug": "tokopedia",
+    "src": "duckduckgo",
+    "size": 5852
+  },
+  {
+    "slug": "bukalapak",
+    "src": "duckduckgo",
+    "size": 4286
+  },
+  {
+    "slug": "ovo",
+    "src": "duckduckgo",
+    "size": 1351
+  },
+  {
+    "slug": "brimo",
+    "src": "GAGAL",
+    "size": 0
+  },
+  {
+    "slug": "ruangguru",
+    "src": "wiki-en",
+    "size": 70411
+  },
+  {
+    "slug": "duolingo",
+    "src": "duckduckgo",
+    "size": 15406
+  },
+  {
+    "slug": "pinterest",
+    "src": "duckduckgo",
+    "size": 1618
+  },
+  {
+    "slug": "reddit",
+    "src": "wiki-en",
+    "size": 340850
+  },
+  {
+    "slug": "linkedin",
+    "src": "duckduckgo",
+    "size": 24838
+  },
+  {
+    "slug": "snapchat",
+    "src": "duckduckgo",
+    "size": 15406
+  },
+  {
+    "slug": "wechat",
+    "src": "wiki-en",
+    "size": 42449
+  },
+  {
+    "slug": "figma",
+    "src": "wiki-id",
+    "size": 53253
+  },
+  {
+    "slug": "adobe-xd",
+    "src": "wiki-en",
+    "size": 49311
+  },
+  {
+    "slug": "asphalt-9",
+    "src": "duckduckgo",
+    "size": 2279
+  },
+  {
+    "slug": "facebook",
+    "src": "duckduckgo",
+    "size": 20366
+  },
+  {
+    "slug": "messenger",
+    "src": "wiki-en",
+    "size": 50253
+  },
+  {
+    "slug": "line",
+    "src": "wiki-id",
+    "size": 274193
+  },
+  {
+    "slug": "signal",
+    "src": "wiki-en",
+    "size": 83194
+  },
+  {
+    "slug": "binance",
+    "src": "wiki-en",
+    "size": 26262
+  },
+  {
+    "slug": "maxim",
+    "src": "wiki-en",
+    "size": 14315
+  },
+  {
+    "slug": "traveloka",
+    "src": "GAGAL",
+    "size": 0
+  },
+  {
+    "slug": "linkaja",
+    "src": "wiki-en",
+    "size": 16914
+  },
+  {
+    "slug": "bibit",
+    "src": "wiki-en",
+    "size": 1608332
+  },
+  {
+    "slug": "vidio",
+    "src": "wiki-en",
+    "size": 47350
+  },
+  {
+    "slug": "viu",
+    "src": "wiki-en",
+    "size": 17759
+  },
+  {
+    "slug": "halodoc",
+    "src": "GAGAL",
+    "size": 0
+  },
+  {
+    "slug": "adobe-lightroom",
+    "src": "wiki-en",
+    "size": 21097
+  },
+  {
+    "slug": "adobe-audition",
+    "src": "wiki-en",
+    "size": 36448
+  },
+  {
+    "slug": "coreldraw",
+    "src": "duckduckgo",
+    "size": 1150
+  },
+  {
+    "slug": "docker",
+    "src": "wiki-en",
+    "size": 21536
+  },
+  {
+    "slug": "github",
+    "src": "wiki-en",
+    "size": 31733
+  },
+  {
+    "slug": "slack",
+    "src": "GAGAL",
+    "size": 0
+  },
+  {
+    "slug": "postman",
+    "src": "duckduckgo",
+    "size": 1552
+  },
+  {
+    "slug": "mysql",
+    "src": "wiki-en",
+    "size": 230299
+  },
+  {
+    "slug": "sketchup",
+    "src": "wiki-id",
+    "size": 162925
+  },
+  {
+    "slug": "microsoft-access",
+    "src": "wiki-en",
+    "size": 243502
+  },
+  {
+    "slug": "clash-royale",
+    "src": "duckduckgo",
+    "size": 7406
+  },
+  {
+    "slug": "brawl-stars",
+    "src": "duckduckgo",
+    "size": 7406
+  },
+  {
+    "slug": "dota-2",
+    "src": "GAGAL",
+    "size": 0
+  },
+  {
+    "slug": "league-of-legends",
+    "src": "wiki-en",
+    "size": 23119
+  },
+  {
+    "slug": "apex-legends",
+    "src": "duckduckgo",
+    "size": 101080
+  },
+  {
+    "slug": "subway-surfers",
+    "src": "duckduckgo",
+    "size": 39168
+  },
+  {
+    "slug": "fruit-ninja",
+    "src": "GAGAL",
+    "size": 0
+  },
+  {
+    "slug": "geometry-dash",
+    "src": "duckduckgo",
+    "size": 3303
+  },
+  {
+    "slug": "adobe-creative-cloud",
+    "src": "wiki-en",
+    "size": 340663
+  },
+  {
+    "slug": "unreal-engine",
+    "src": "wiki-en",
+    "size": 48123
+  },
+  {
+    "slug": "autodesk-maya",
+    "src": "duckduckgo",
+    "size": 4286
+  },
+  {
+    "slug": "cyberpunk-2077",
+    "src": "GAGAL",
+    "size": 0
+  },
+  {
+    "slug": "elden-ring",
+    "src": "GAGAL",
+    "size": 0
+  },
+  {
+    "slug": "god-of-war",
+    "src": "duckduckgo",
+    "size": 1063
+  },
+  {
+    "slug": "the-witcher-3",
+    "src": "wiki-id",
+    "size": 41844
+  },
+  {
+    "slug": "red-dead-redemption-2",
+    "src": "duckduckgo",
+    "size": 7406
+  },
+  {
+    "slug": "gta-v",
+    "src": "duckduckgo",
+    "size": 7406
+  },
+  {
+    "slug": "baldur-s-gate-3",
+    "src": "GAGAL",
+    "size": 0
+  }
+]

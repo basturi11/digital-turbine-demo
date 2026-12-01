@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="b1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff8a4d"/>
+      <stop offset="45%" stop-color="#ff2f22"/>
+      <stop offset="100%" stop-color="#d32500"/>
+    </linearGradient>
+    <linearGradient id="b2" x1="0%" y1="0%" x2="60%" y2="100%">
+      <stop offset="0%" stop-color="#ffab66"/>
+      <stop offset="100%" stop-color="#ff5426"/>
+    </linearGradient>
+    <radialGradient id="badge" cx="50%" cy="30%" r="90%">
+      <stop offset="0%" stop-color="#2b2b40"/>
+      <stop offset="70%" stop-color="#1b1b26"/>
+      <stop offset="100%" stop-color="#121219"/>
+    </radialGradient>
+    <radialGradient id="hub3d" cx="35%" cy="28%" r="85%">
+      <stop offset="0%" stop-color="#fff3e2"/>
+      <stop offset="28%" stop-color="#ffc27e"/>
+      <stop offset="62%" stop-color="#ff6a2b"/>
+      <stop offset="100%" stop-color="#a81f00"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffd9a8" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#ff9a4d" stop-opacity="0.9"/>
+    </linearGradient>
+
+    <filter id="blur14" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="blur5" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="blur2" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.2"/>
+    </filter>
+  </defs>
+
+  <!-- Badge dengan pencahayaan lembut -->
+  <rect x="8" y="8" width="496" height="496" rx="116" fill="url(#badge)"/>
+  <rect x="8" y="8" width="496" height="496" rx="116" fill="none" stroke="#000000" stroke-opacity="0.55" stroke-width="3"/>
+  <rect x="14" y="14" width="484" height="484" rx="110" fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="2"/>
+  <!-- Kilap kaca di atas badge -->
+  <path d="M124 40 L396 40 A 340 340 0 0 1 470 200 L 46 200 A 340 340 0 0 1 124 40 Z"
+        fill="#ffffff" opacity="0.05" filter="url(#blur14)"/>
+
+  <!-- Cincin digital terangkat -->
+  <circle cx="256" cy="262" r="204" fill="none" stroke="#000000" stroke-opacity="0.5"
+          stroke-width="7" stroke-dasharray="6 20" stroke-linecap="round" filter="url(#blur5)"/>
+  <circle cx="256" cy="254" r="204" fill="none" stroke="#8a8ab0"
+          stroke-width="5" stroke-dasharray="6 20" stroke-linecap="round" opacity="0.9"/>
+
+  <!-- Bayangan rotor di badge -->
+  <g transform="translate(0,20)" opacity="0.5" filter="url(#blur14)">
+    <path fill="#000000" d="M262 208
+      C 316 138 396 106 448 136
+      C 436 196 372 238 300 244
+      C 284 234 270 222 262 208 Z"/>
+    <path fill="#000000" d="M262 208
+      C 316 138 396 106 448 136
+      C 436 196 372 238 300 244
+      C 284 234 270 222 262 208 Z" transform="rotate(120 256 256)"/>
+    <path fill="#000000" d="M262 208
+      C 316 138 396 106 448 136
+      C 436 196 372 238 300 244
+      C 284 234 270 222 262 208 Z" transform="rotate(240 256 256)"/>
+    <circle cx="256" cy="256" r="58" fill="#000000"/>
+  </g>
+
+  <!-- ===== Tiga bilah 3D ===== -->
+  <g>
+    <!-- Bilah dengan isi gradasi -->
+    <g id="rotor">
+      <path fill="url(#b1)" stroke="#8f1800" stroke-opacity="0.55" stroke-width="2.5" d="M262 208
+        C 316 138 396 106 448 136
+        C 436 196 372 238 300 244
+        C 284 234 270 222 262 208 Z"/>
+      <path fill="url(#b1)" stroke="#8f1800" stroke-opacity="0.55" stroke-width="2.5" d="M262 208
+        C 316 138 396 106 448 136
+        C 436 196 372 238 300 244
+        C 284 234 270 222 262 208 Z" transform="rotate(120 256 256)"/>
+      <path fill="url(#b1)" stroke="#8f1800" stroke-opacity="0.55" stroke-width="2.5" d="M262 208
+        C 316 138 396 106 448 136
+        C 436 196 372 238 300 244
+        C 284 234 270 222 262 208 Z" transform="rotate(240 256 256)"/>
+    </g>
+
+    <!-- Sisi terang tiap bilah (bevel atas) -->
+    <g filter="url(#blur2)" opacity="0.6">
+      <path fill="#ffd9ae" d="M262 208
+        C 316 138 396 106 448 136
+        C 448 140 447 143 446 146
+        C 396 122 320 152 270 216
+        C 266 214 264 211 262 208 Z" transform="translate(0,-2)"/>
+      <path fill="#ffd9ae" d="M262 208
+        C 316 138 396 106 448 136
+        C 448 140 447 143 446 146
+        C 396 122 320 152 270 216
+        C 266 214 264 211 262 208 Z" transform="rotate(120 256 256) translate(0,-2)"/>
+      <path fill="#ffd9ae" d="M262 208
+        C 316 138 396 106 448 136
+        C 448 140 447 143 446 146
+        C 396 122 320 152 270 216
+        C 266 214 264 211 262 208 Z" transform="rotate(240 256 256) translate(0,-2)"/>
+    </g>
+  </g>
+
+  <!-- Node digital menyala -->
+  <g>
+    <g id="nodex">
+      <circle cx="452" cy="140" r="18" fill="#ffb35c" opacity="0.5" filter="url(#blur5)"/>
+      <circle cx="452" cy="134" r="11" fill="url(#b2)" stroke="#fff1dd" stroke-width="2.5"/>
+    </g>
+    <use href="#nodex" transform="rotate(120 256 256)"/>
+    <use href="#nodex" transform="rotate(240 256 256)"/>
+  </g>
+
+  <!-- ===== Hub bola 3D ===== -->
+  <circle cx="256" cy="262" r="60" fill="#000000" opacity="0.55" filter="url(#blur5)"/>
+  <circle cx="256" cy="256" r="60" fill="url(#hub3d)"/>
+  <!-- rim light bawah hub -->
+  <path d="M 208 284 A 60 60 0 0 0 304 284" fill="none" stroke="url(#rim)" stroke-width="7" stroke-linecap="round" filter="url(#blur2)"/>
+  <!-- highlight kilau -->
+  <ellipse cx="238" cy="234" rx="20" ry="13" fill="#ffffff" opacity="0.85" filter="url(#blur2)" transform="rotate(-24 238 234)"/>
+  <circle cx="256" cy="256" r="58" fill="none" stroke="#ffe9cf" stroke-width="2.5" opacity="0.9"/>
+  <circle cx="256" cy="256" r="23" fill="#16161f"/>
+  <circle cx="256" cy="256" r="9" fill="url(#hub3d)"/>
+  <ellipse cx="252" cy="250" rx="4" ry="3" fill="#ffffff" opacity="0.9"/>
+</svg>

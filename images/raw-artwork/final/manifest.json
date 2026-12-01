@@ -1,0 +1,730 @@
+[
+  {
+    "slug": "pilihan1",
+    "label": "WhatsApp",
+    "points": 250,
+    "target": "images/pilihan1.png",
+    "source": "pilihan1.png"
+  },
+  {
+    "slug": "pilihan2",
+    "label": "Microsoft Word",
+    "points": 120,
+    "target": "images/pilihan2.png",
+    "source": "pilihan2.png"
+  },
+  {
+    "slug": "pilihan3",
+    "label": "Instagram",
+    "points": 200,
+    "target": "images/pilihan3.png",
+    "source": "pilihan3.png"
+  },
+  {
+    "slug": "pilihan4",
+    "label": "Microsoft Excel",
+    "points": 140,
+    "target": "images/pilihan4.png",
+    "source": "pilihan4.png"
+  },
+  {
+    "slug": "tiktok",
+    "label": "TikTok",
+    "points": 220,
+    "target": "images/generated/tiktok.png",
+    "source": "tiktok.png"
+  },
+  {
+    "slug": "youtube",
+    "label": "YouTube",
+    "points": 180,
+    "target": "images/generated/youtube.png",
+    "source": "youtube.png"
+  },
+  {
+    "slug": "telegram",
+    "label": "Telegram",
+    "points": 150,
+    "target": "images/generated/telegram.png",
+    "source": "telegram.png"
+  },
+  {
+    "slug": "spotify",
+    "label": "Spotify",
+    "points": 170,
+    "target": "images/generated/spotify.png",
+    "source": "spotify.png"
+  },
+  {
+    "slug": "shopee",
+    "label": "Shopee",
+    "points": 300,
+    "target": "images/generated/shopee.png",
+    "source": "shopee.png"
+  },
+  {
+    "slug": "grab",
+    "label": "Grab",
+    "points": 280,
+    "target": "images/generated/grab.png",
+    "source": "grab.png"
+  },
+  {
+    "slug": "powerpoint",
+    "label": "PowerPoint",
+    "points": 110,
+    "target": "images/generated/powerpoint.png",
+    "source": "powerpoint.png"
+  },
+  {
+    "slug": "adobe-photoshop",
+    "label": "Adobe Photoshop",
+    "points": 400,
+    "target": "images/generated/adobe-photoshop.png",
+    "source": "adobe-photoshop.png"
+  },
+  {
+    "slug": "visual-studio-code",
+    "label": "Visual Studio Code",
+    "points": 350,
+    "target": "images/generated/visual-studio-code.png",
+    "source": "visual-studio-code.png"
+  },
+  {
+    "slug": "gmail",
+    "label": "Gmail",
+    "points": 100,
+    "target": "images/generated/gmail.png",
+    "source": "gmail.png"
+  },
+  {
+    "slug": "zoom",
+    "label": "Zoom",
+    "points": 130,
+    "target": "images/generated/zoom.png",
+    "source": "zoom.png"
+  },
+  {
+    "slug": "mobile-legends",
+    "label": "Mobile Legends",
+    "points": 500,
+    "target": "images/generated/games/mobile-legends.png",
+    "source": "sudah-jadi"
+  },
+  {
+    "slug": "minecraft",
+    "label": "Minecraft",
+    "points": 420,
+    "target": "images/generated/games/minecraft.png",
+    "source": "minecraft.png"
+  },
+  {
+    "slug": "pubg-mobile",
+    "label": "PUBG Mobile",
+    "points": 480,
+    "target": "images/generated/games/pubg-mobile.png",
+    "source": "pubg-mobile.png"
+  },
+  {
+    "slug": "free-fire",
+    "label": "Free Fire",
+    "points": 460,
+    "target": "images/generated/games/free-fire.png",
+    "source": "free-fire.png"
+  },
+  {
+    "slug": "genshin-impact",
+    "label": "Genshin Impact",
+    "points": 450,
+    "target": "images/generated/games/genshin-impact.png",
+    "source": "genshin-impact.png"
+  },
+  {
+    "slug": "roblox",
+    "label": "Roblox",
+    "points": 400,
+    "target": "images/generated/games/roblox.png",
+    "source": "roblox.png"
+  },
+  {
+    "slug": "among-us",
+    "label": "Among Us",
+    "points": 380,
+    "target": "images/generated/games/among-us.png",
+    "source": "among-us.png"
+  },
+  {
+    "slug": "clash-of-clans",
+    "label": "Clash of Clans",
+    "points": 370,
+    "target": "images/generated/games/clash-of-clans.png",
+    "source": "clash-of-clans.png"
+  },
+  {
+    "slug": "netflix",
+    "label": "Netflix",
+    "points": 200,
+    "target": "images/generated/netflix.png",
+    "source": "netflix.png"
+  },
+  {
+    "slug": "canva",
+    "label": "Canva",
+    "points": 180,
+    "target": "images/generated/canva.png",
+    "source": "canva.png"
+  },
+  {
+    "slug": "capcut",
+    "label": "CapCut",
+    "points": 190,
+    "target": "images/generated/capcut.png",
+    "source": "capcut.png"
+  },
+  {
+    "slug": "google-maps",
+    "label": "Google Maps",
+    "points": 140,
+    "target": "images/generated/google-maps.png",
+    "source": "google-maps.png"
+  },
+  {
+    "slug": "discord",
+    "label": "Discord",
+    "points": 210,
+    "target": "images/generated/discord.png",
+    "source": "discord.png"
+  },
+  {
+    "slug": "x",
+    "label": "X",
+    "points": 180,
+    "target": "images/generated/x.png",
+    "source": "x.itunes.png"
+  },
+  {
+    "slug": "steam",
+    "label": "Steam",
+    "points": 320,
+    "target": "images/generated/steam.png",
+    "source": "steam.png"
+  },
+  {
+    "slug": "valorant",
+    "label": "Valorant",
+    "points": 430,
+    "target": "images/generated/games/valorant.png",
+    "source": "valorant.png"
+  },
+  {
+    "slug": "call-of-duty-mobile",
+    "label": "Call of Duty Mobile",
+    "points": 440,
+    "target": "images/generated/games/call-of-duty-mobile.png",
+    "source": "call-of-duty-mobile.itunes.png"
+  },
+  {
+    "slug": "pokemon-go",
+    "label": "Pokemon GO",
+    "points": 410,
+    "target": "images/generated/games/pokemon-go.png",
+    "source": "pokemon-go.png"
+  },
+  {
+    "slug": "candy-crush",
+    "label": "Candy Crush",
+    "points": 390,
+    "target": "images/generated/games/candy-crush.png",
+    "source": "candy-crush.png"
+  },
+  {
+    "slug": "efootball",
+    "label": "eFootball",
+    "points": 400,
+    "target": "images/generated/games/efootball.png",
+    "source": "efootball.png"
+  },
+  {
+    "slug": "adobe-illustrator",
+    "label": "Adobe Illustrator",
+    "points": 380,
+    "target": "images/generated/software/adobe-illustrator.png",
+    "source": "adobe-illustrator.png"
+  },
+  {
+    "slug": "adobe-premiere-pro",
+    "label": "Adobe Premiere Pro",
+    "points": 390,
+    "target": "images/generated/software/adobe-premiere-pro.png",
+    "source": "adobe-premiere-pro.png"
+  },
+  {
+    "slug": "adobe-after-effects",
+    "label": "Adobe After Effects",
+    "points": 380,
+    "target": "images/generated/software/adobe-after-effects.png",
+    "source": "adobe-after-effects.png"
+  },
+  {
+    "slug": "blender",
+    "label": "Blender",
+    "points": 360,
+    "target": "images/generated/software/blender.png",
+    "source": "blender.png"
+  },
+  {
+    "slug": "microsoft-teams",
+    "label": "Microsoft Teams",
+    "points": 150,
+    "target": "images/generated/software/microsoft-teams.png",
+    "source": "microsoft-teams.png"
+  },
+  {
+    "slug": "autocad",
+    "label": "AutoCAD",
+    "points": 380,
+    "target": "images/generated/software/autocad.png",
+    "source": "autocad.png"
+  },
+  {
+    "slug": "obs-studio",
+    "label": "OBS Studio",
+    "points": 200,
+    "target": "images/generated/software/obs-studio.png",
+    "source": "obs-studio.png"
+  },
+  {
+    "slug": "unity",
+    "label": "Unity",
+    "points": 360,
+    "target": "images/generated/software/unity.png",
+    "source": "unity.png"
+  },
+  {
+    "slug": "visual-studio",
+    "label": "Visual Studio",
+    "points": 340,
+    "target": "images/generated/software/visual-studio.png",
+    "source": "visual-studio.png"
+  },
+  {
+    "slug": "sublime-text",
+    "label": "Sublime Text",
+    "points": 300,
+    "target": "images/generated/software/sublime-text.png",
+    "source": "sublime-text.png"
+  },
+  {
+    "slug": "notion",
+    "label": "Notion",
+    "points": 150,
+    "target": "images/generated/software/notion.png",
+    "source": "notion.png"
+  },
+  {
+    "slug": "trello",
+    "label": "Trello",
+    "points": 140,
+    "target": "images/generated/software/trello.png",
+    "source": "trello.png"
+  },
+  {
+    "slug": "vlc-media-player",
+    "label": "VLC Media Player",
+    "points": 180,
+    "target": "images/generated/software/vlc-media-player.png",
+    "source": "vlc-media-player.png"
+  },
+  {
+    "slug": "gimp",
+    "label": "GIMP",
+    "points": 250,
+    "target": "images/generated/software/gimp.png",
+    "source": "gimp.png"
+  },
+  {
+    "slug": "gojek",
+    "label": "Gojek",
+    "points": 180,
+    "target": "images/generated/gojek.png",
+    "source": "gojek.png"
+  },
+  {
+    "slug": "tokopedia",
+    "label": "Tokopedia",
+    "points": 220,
+    "target": "images/generated/tokopedia.png",
+    "source": "tokopedia.png"
+  },
+  {
+    "slug": "bukalapak",
+    "label": "Bukalapak",
+    "points": 200,
+    "target": "images/generated/bukalapak.png",
+    "source": "bukalapak.png"
+  },
+  {
+    "slug": "ovo",
+    "label": "OVO",
+    "points": 160,
+    "target": "images/generated/ovo.png",
+    "source": "ovo.png"
+  },
+  {
+    "slug": "brimo",
+    "label": "BRImo",
+    "points": 160,
+    "target": "images/generated/brimo.png",
+    "source": "brimo.png"
+  },
+  {
+    "slug": "ruangguru",
+    "label": "Ruangguru",
+    "points": 190,
+    "target": "images/generated/ruangguru.png",
+    "source": "ruangguru.png"
+  },
+  {
+    "slug": "duolingo",
+    "label": "Duolingo",
+    "points": 150,
+    "target": "images/generated/duolingo.png",
+    "source": "duolingo.png"
+  },
+  {
+    "slug": "pinterest",
+    "label": "Pinterest",
+    "points": 170,
+    "target": "images/generated/pinterest.png",
+    "source": "pinterest.png"
+  },
+  {
+    "slug": "reddit",
+    "label": "Reddit",
+    "points": 170,
+    "target": "images/generated/reddit.png",
+    "source": "reddit.png"
+  },
+  {
+    "slug": "linkedin",
+    "label": "LinkedIn",
+    "points": 160,
+    "target": "images/generated/linkedin.png",
+    "source": "linkedin.png"
+  },
+  {
+    "slug": "snapchat",
+    "label": "Snapchat",
+    "points": 150,
+    "target": "images/generated/snapchat.png",
+    "source": "snapchat.png"
+  },
+  {
+    "slug": "wechat",
+    "label": "WeChat",
+    "points": 190,
+    "target": "images/generated/wechat.png",
+    "source": "wechat.png"
+  },
+  {
+    "slug": "figma",
+    "label": "Figma",
+    "points": 320,
+    "target": "images/generated/software/figma.png",
+    "source": "figma.png"
+  },
+  {
+    "slug": "adobe-xd",
+    "label": "Adobe XD",
+    "points": 360,
+    "target": "images/generated/software/adobe-xd.png",
+    "source": "adobe-xd.png"
+  },
+  {
+    "slug": "asphalt-9",
+    "label": "Asphalt 9",
+    "points": 380,
+    "target": "images/generated/games/asphalt-9.png",
+    "source": "asphalt-9.png"
+  },
+  {
+    "slug": "facebook",
+    "label": "Facebook",
+    "points": 200,
+    "target": "images/generated/facebook.png",
+    "source": "facebook.png"
+  },
+  {
+    "slug": "messenger",
+    "label": "Messenger",
+    "points": 170,
+    "target": "images/generated/messenger.png",
+    "source": "messenger.png"
+  },
+  {
+    "slug": "line",
+    "label": "Line",
+    "points": 150,
+    "target": "images/generated/line.png",
+    "source": "line.png"
+  },
+  {
+    "slug": "signal",
+    "label": "Signal",
+    "points": 140,
+    "target": "images/generated/signal.png",
+    "source": "signal.png"
+  },
+  {
+    "slug": "binance",
+    "label": "Binance",
+    "points": 220,
+    "target": "images/generated/binance.png",
+    "source": "binance.png"
+  },
+  {
+    "slug": "maxim",
+    "label": "Maxim",
+    "points": 170,
+    "target": "images/generated/maxim.png",
+    "source": "maxim.png"
+  },
+  {
+    "slug": "traveloka",
+    "label": "Traveloka",
+    "points": 200,
+    "target": "images/generated/traveloka.png",
+    "source": "traveloka.png"
+  },
+  {
+    "slug": "linkaja",
+    "label": "LinkAja",
+    "points": 150,
+    "target": "images/generated/linkaja.png",
+    "source": "linkaja.png"
+  },
+  {
+    "slug": "bibit",
+    "label": "Bibit",
+    "points": 180,
+    "target": "images/generated/bibit.png",
+    "source": "bibit.png"
+  },
+  {
+    "slug": "vidio",
+    "label": "Vidio",
+    "points": 170,
+    "target": "images/generated/vidio.png",
+    "source": "vidio.png"
+  },
+  {
+    "slug": "viu",
+    "label": "Viu",
+    "points": 150,
+    "target": "images/generated/viu.png",
+    "source": "viu.png"
+  },
+  {
+    "slug": "halodoc",
+    "label": "Halodoc",
+    "points": 150,
+    "target": "images/generated/halodoc.png",
+    "source": "halodoc.png"
+  },
+  {
+    "slug": "adobe-lightroom",
+    "label": "Adobe Lightroom",
+    "points": 340,
+    "target": "images/generated/software/adobe-lightroom.png",
+    "source": "adobe-lightroom.png"
+  },
+  {
+    "slug": "adobe-audition",
+    "label": "Adobe Audition",
+    "points": 330,
+    "target": "images/generated/software/adobe-audition.png",
+    "source": "adobe-audition.png"
+  },
+  {
+    "slug": "coreldraw",
+    "label": "CorelDRAW",
+    "points": 320,
+    "target": "images/generated/software/coreldraw.png",
+    "source": "coreldraw.png"
+  },
+  {
+    "slug": "docker",
+    "label": "Docker",
+    "points": 300,
+    "target": "images/generated/software/docker.png",
+    "source": "docker.png"
+  },
+  {
+    "slug": "github",
+    "label": "GitHub",
+    "points": 300,
+    "target": "images/generated/software/github.png",
+    "source": "github.png"
+  },
+  {
+    "slug": "slack",
+    "label": "Slack",
+    "points": 220,
+    "target": "images/generated/software/slack.png",
+    "source": "slack.png"
+  },
+  {
+    "slug": "postman",
+    "label": "Postman",
+    "points": 280,
+    "target": "images/generated/software/postman.png",
+    "source": "postman.png"
+  },
+  {
+    "slug": "mysql",
+    "label": "MySQL",
+    "points": 260,
+    "target": "images/generated/software/mysql.png",
+    "source": "mysql.png"
+  },
+  {
+    "slug": "sketchup",
+    "label": "SketchUp",
+    "points": 300,
+    "target": "images/generated/software/sketchup.png",
+    "source": "sketchup.png"
+  },
+  {
+    "slug": "microsoft-access",
+    "label": "Microsoft Access",
+    "points": 200,
+    "target": "images/generated/software/microsoft-access.png",
+    "source": "microsoft-access.png"
+  },
+  {
+    "slug": "clash-royale",
+    "label": "Clash Royale",
+    "points": 400,
+    "target": "images/generated/games/clash-royale.png",
+    "source": "clash-royale.png"
+  },
+  {
+    "slug": "brawl-stars",
+    "label": "Brawl Stars",
+    "points": 390,
+    "target": "images/generated/games/brawl-stars.png",
+    "source": "brawl-stars.png"
+  },
+  {
+    "slug": "dota-2",
+    "label": "Dota 2",
+    "points": 430,
+    "target": "images/generated/games/dota-2.png",
+    "source": "dota-2.png"
+  },
+  {
+    "slug": "league-of-legends",
+    "label": "League of Legends",
+    "points": 440,
+    "target": "images/generated/games/league-of-legends.png",
+    "source": "league-of-legends.png"
+  },
+  {
+    "slug": "apex-legends",
+    "label": "Apex Legends",
+    "points": 420,
+    "target": "images/generated/games/apex-legends.png",
+    "source": "apex-legends.png"
+  },
+  {
+    "slug": "subway-surfers",
+    "label": "Subway Surfers",
+    "points": 330,
+    "target": "images/generated/games/subway-surfers.png",
+    "source": "subway-surfers.png"
+  },
+  {
+    "slug": "fruit-ninja",
+    "label": "Fruit Ninja",
+    "points": 350,
+    "target": "images/generated/games/fruit-ninja.png",
+    "source": "fruit-ninja.png"
+  },
+  {
+    "slug": "geometry-dash",
+    "label": "Geometry Dash",
+    "points": 360,
+    "target": "images/generated/games/geometry-dash.png",
+    "source": "geometry-dash.png"
+  },
+  {
+    "slug": "adobe-creative-cloud",
+    "label": "Adobe Creative Cloud",
+    "points": 1000,
+    "target": "images/generated/software/adobe-creative-cloud.png",
+    "source": "adobe-creative-cloud.png"
+  },
+  {
+    "slug": "unreal-engine",
+    "label": "Unreal Engine",
+    "points": 1200,
+    "target": "images/generated/software/unreal-engine.png",
+    "source": "unreal-engine.png"
+  },
+  {
+    "slug": "autodesk-maya",
+    "label": "Autodesk Maya",
+    "points": 1300,
+    "target": "images/generated/software/autodesk-maya.png",
+    "source": "autodesk-maya.png"
+  },
+  {
+    "slug": "cyberpunk-2077",
+    "label": "Cyberpunk 2077",
+    "points": 1200,
+    "target": "images/generated/games/cyberpunk-2077.png",
+    "source": "cyberpunk-2077.png"
+  },
+  {
+    "slug": "elden-ring",
+    "label": "Elden Ring",
+    "points": 1500,
+    "target": "images/generated/games/elden-ring.png",
+    "source": "elden-ring.png"
+  },
+  {
+    "slug": "god-of-war",
+    "label": "God of War",
+    "points": 1400,
+    "target": "images/generated/games/god-of-war.png",
+    "source": "god-of-war.png"
+  },
+  {
+    "slug": "the-witcher-3",
+    "label": "The Witcher 3",
+    "points": 1300,
+    "target": "images/generated/games/the-witcher-3.png",
+    "source": "the-witcher-3.png"
+  },
+  {
+    "slug": "red-dead-redemption-2",
+    "label": "Red Dead Redemption 2",
+    "points": 1600,
+    "target": "images/generated/games/red-dead-redemption-2.png",
+    "source": "red-dead-redemption-2.png"
+  },
+  {
+    "slug": "gta-v",
+    "label": "GTA V",
+    "points": 1800,
+    "target": "images/generated/games/gta-v.png",
+    "source": "gta-v.png"
+  },
+  {
+    "slug": "baldur-s-gate-3",
+    "label": "Baldur's Gate 3",
+    "points": 1700,
+    "target": "images/generated/games/baldur-s-gate-3.png",
+    "source": "baldur-s-gate-3.png"
+  }
+]

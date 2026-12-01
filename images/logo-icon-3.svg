@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff6a3d"/>
+      <stop offset="50%" stop-color="#ff2222"/>
+      <stop offset="100%" stop-color="#ff8b23"/>
+    </linearGradient>
+    <linearGradient id="grad3b" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff8b23" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#ff5a2b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Garis kecepatan (jejak putaran) di kiri -->
+  <g stroke-linecap="round">
+    <line x1="34" y1="196" x2="150" y2="196" stroke="url(#grad3b)" stroke-width="16"/>
+    <line x1="66" y1="256" x2="170" y2="256" stroke="url(#grad3b)" stroke-width="16"/>
+    <line x1="34" y1="316" x2="150" y2="316" stroke="url(#grad3b)" stroke-width="16"/>
+  </g>
+
+  <!-- Cincin ganda -->
+  <circle cx="292" cy="256" r="184" fill="none" stroke="#ff5a2b" stroke-width="8" stroke-opacity="0.55"/>
+  <circle cx="292" cy="256" r="156" fill="none" stroke="#5a5a7a" stroke-width="4" stroke-dasharray="5 16" stroke-linecap="round"/>
+
+  <!-- Tiga bilah -->
+  <g fill="url(#grad3)" transform="rotate(24 292 256)">
+    <path id="bilah3" d="M298 208
+      C 352 138 420 110 462 138
+      C 452 192 400 232 336 244
+      C 320 234 306 222 298 208 Z"/>
+    <use href="#bilah3" transform="rotate(120 292 256)"/>
+    <use href="#bilah3" transform="rotate(240 292 256)"/>
+  </g>
+
+  <!-- Hub -->
+  <circle cx="292" cy="256" r="52" fill="url(#grad3)"/>
+  <circle cx="292" cy="256" r="52" fill="none" stroke="#ffd9a8" stroke-width="4" opacity="0.9"/>
+  <circle cx="292" cy="256" r="20" fill="#1b1b26"/>
+  <circle cx="292" cy="256" r="8" fill="#ffd9a8"/>
+
+  <!-- Node digital -->
+  <g fill="#ffd9a8" transform="rotate(24 292 256)">
+    <circle id="node3" cx="466" cy="142" r="10"/>
+    <use href="#node3" transform="rotate(120 292 256)"/>
+    <use href="#node3" transform="rotate(240 292 256)"/>
+  </g>
+</svg>

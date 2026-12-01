@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <script src="demo-api.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kami — Digital Turbine.com</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="images/logo-huruf-3.svg" type="image/svg+xml">
+    <style>
+        .tk-wrap {
+            max-width: 900px;   /* sejajar dengan lebar footer */
+            margin: 34px auto 50px;
+            background: #191922;
+            border: 1px solid #2c2c38;
+            border-radius: 20px;
+            padding: 38px 34px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+        }
+        .tk-kembali {
+            display: inline-flex; align-items: center; gap: 6px;
+            color: #9a9ab0; text-decoration: none; font-size: 0.88em;
+            margin-bottom: 18px; transition: color .15s ease;
+        }
+        .tk-kembali:hover { color: #ff8b23; }
+        .tk-hero { text-align: center; margin-bottom: 32px; }
+        .tk-hero img { width: 96px; border-radius: 22px; margin-bottom: 14px; }
+        .tk-hero h1 {
+            font-size: 1.7em; color: #fff; margin-bottom: 8px;
+            background: linear-gradient(90deg, #ff5c5c, #ff8b23);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .tk-hero p { color: #b9b9c5; font-size: 0.95em; max-width: 580px; margin: 0 auto; line-height: 1.7; }
+
+        .tk-blok {
+            background: #1f1f2b; border: 1px solid #2e2e3c;
+            border-radius: 14px; padding: 20px 22px; margin-bottom: 16px;
+        }
+        .tk-blok h2 {
+            color: #fff; font-size: 1.05em; margin-bottom: 10px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .tk-blok p { color: #b9b9c5; font-size: 0.88em; line-height: 1.75; }
+        .tk-blok p + p { margin-top: 8px; }
+        .tk-blok b, .tk-blok strong { color: #ffb35c; }
+
+        .tk-vm { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .tk-vm .tk-blok { margin-bottom: 0; }
+        .tk-vm h2 span { font-size: 1.1em; }
+
+        .tk-layanan { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 4px; }
+        .tk-serv {
+            background: #232330; border: 1px solid #33333f;
+            border-radius: 12px; padding: 14px 16px;
+        }
+        .tk-serv .ikon { font-size: 1.5em; display: block; margin-bottom: 8px; }
+        .tk-serv h3 { color: #e8e8f0; font-size: 0.92em; margin-bottom: 5px; }
+        .tk-serv p { color: #9a9ab0; font-size: 0.8em; line-height: 1.6; margin: 0; }
+
+        .tk-alur { display: flex; flex-direction: column; gap: 0; margin-top: 6px; }
+        .tk-alur-item { display: flex; gap: 14px; align-items: flex-start; padding: 8px 0; }
+        .tk-alur-no {
+            flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%;
+            background: linear-gradient(135deg, #ff0000, #ff8b23);
+            color: #fff; font-weight: 700; font-size: 0.85em;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .tk-alur-item div p { margin: 2px 0 0; font-size: 0.84em; }
+        .tk-alur-item h3 { color: #e8e8f0; font-size: 0.9em; }
+
+        .tk-angka {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 10px; margin-top: 6px;
+        }
+        .tk-angka div {
+            text-align: center; background: #232330; border: 1px solid #33333f;
+            border-radius: 12px; padding: 14px 8px;
+        }
+        .tk-angka b { display: block; color: #ff8b23; font-size: 1.35em; font-weight: 800; }
+        .tk-angka span { color: #9a9ab0; font-size: 0.72em; }
+
+        .tk-cta {
+            margin-top: 28px; text-align: center;
+            display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+        }
+        .tk-cta a {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 13px 26px; border-radius: 999px; text-decoration: none;
+            font-weight: 700; font-size: 0.95em; transition: transform .15s ease, filter .15s ease;
+        }
+        .tk-cta a:hover { transform: translateY(-2px); filter: brightness(1.08); }
+        .tk-cta-proyek { background: linear-gradient(90deg, #ff0000, #ff8b23); color: #fff; }
+        .tk-cta-wa { background: #25d366; color: #fff; }
+        .tk-cta-mail { background: #232332; color: #e8e8f0; border: 1px solid #3a3a4a; }
+
+        @media (max-width: 640px) {
+            .tk-wrap { margin: 18px auto 34px;   /* sisi dari padding body (12px) */ padding: 26px 18px; }
+            .tk-hero h1 { font-size: 1.35em; }
+            .tk-vm { grid-template-columns: 1fr; }
+            .tk-layanan { grid-template-columns: 1fr; }
+            .tk-angka { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <main class="tk-wrap">
+        <a href="index.html" class="tk-kembali">← Kembali ke halaman survey</a>
+
+        <div class="tk-hero">
+            <img src="images/logo-icon.svg" alt="Logo Digital Turbine.com">
+            <h1>Tentang Digital Turbine.com</h1>
+            <p>Perusahaan pengembang aplikasi dan software — membangun produk digital untuk bisnis Anda, dan menguji kualitasnya bersama komunitas panelis.</p>
+        </div>
+
+        <div class="tk-blok">
+            <h2>🏢 Siapa Kami</h2>
+            <p><b>Digital Turbine.com</b> lahir dari sebuah keyakinan sederhana: produk digital yang hebat tidak dibangun sekaligus, melainkan diasah melalui proses yang jujur dan teruji. Kami adalah perusahaan pengembang aplikasi dan software yang berdiri di atas dua pilar utama — <b>membangun produk digital berkualitas</b> untuk klien, dan <b>memastikan setiap produk teruji secara nyata</b> sebelum sampai ke tangan penggunanya.</p>
+            <p>Tim kami merancang dan mengembangkan aplikasi Android &amp; iOS, software desktop, serta sistem bisnis digital yang dipakai setiap hari. Namun bagi kami, kode yang rapi dan tampilan yang indah belum cukup. Sebuah produk baru bisa disebut selesai apabila ia telah <b>dipakai, dites, dan disetujui oleh manusia sungguhan</b> — itulah alasan kami menghadirkan <b>platform survey Digital Turbine</b>.</p>
+            <p>Melalui platform ini, jaringan panelis dari berbagai kalangan menguji aplikasi dan software di perangkat sungguhan — mulai dari HP Android, iPhone, hingga laptop. Setiap masukan mereka menjadi bahan berharga bagi kami dan klien untuk menyempurnakan produk. Panelis mendapatkan apresiasi yang layak, klien mendapatkan produk yang teruji, dan pengguna akhir menikmati aplikasi yang lebih baik. <b>Semua pihak menang</b> — dan itulah ekosistem yang kami bangun.</p>
+            <p>Hingga hari ini, komitmen kami tidak pernah berubah: <b>tidak ada produk yang kami lepaskan sebelum ia benar-benar siap</b>. Karena bagi Digital Turbine.com, reputasi dibangun bukan dari janji, melainkan dari produk yang bekerja dengan baik di tangan penggunanya.</p>
+        </div>
+
+        <div class="tk-vm">
+            <div class="tk-blok">
+                <h2><span>🎯</span> Visi</h2>
+                <p>Menjadi rumah pengembangan aplikasi &amp; software yang dipercaya — produk berkualitas tinggi, teruji nyata, dan bermanfaat bagi penggunanya.</p>
+            </div>
+            <div class="tk-blok">
+                <h2><span>🧭</span> Misi</h2>
+                <p>Menghadirkan solusi digital sesuai kebutuhan bisnis, melibatkan panelis sungguhan dalam setiap tahap pengujian, serta membangun ekosistem yang saling menguntungkan bagi klien, pengguna, dan panelis.</p>
+            </div>
+        </div>
+
+        <div class="tk-blok">
+            <h2>💼 Layanan Kami</h2>
+            <div class="tk-layanan">
+                <div class="tk-serv">
+                    <span class="ikon">📱</span>
+                    <h3>Aplikasi Mobile</h3>
+                    <p>Pengembangan aplikasi Android &amp; iOS — dari konsep, desain, hingga rilis di Play Store &amp; App Store.</p>
+                </div>
+                <div class="tk-serv">
+                    <span class="ikon">💻</span>
+                    <h3>Software Desktop</h3>
+                    <p>Software untuk Windows &amp; macOS sesuai kebutuhan bisnis: sistem kasir, inventori, laporan, dan otomasi.</p>
+                </div>
+                <div class="tk-serv">
+                    <span class="ikon">🧪</span>
+                    <h3>Platform Survey &amp; Pengujian</h3>
+                    <p>Jaringan panelis untuk menguji aplikasi &amp; software di perangkat nyata — memastikan kualitas sebelum rilis.</p>
+                </div>
+                <div class="tk-serv">
+                    <span class="ikon">🎨</span>
+                    <h3>Desain UI/UX</h3>
+                    <p>Antarmuka modern, mudah digunakan, dan sesuai identitas brand Anda.</p>
+                </div>
+                <div class="tk-serv">
+                    <span class="ikon">🔧</span>
+                    <h3>Pemeliharaan &amp; Dukungan</h3>
+                    <p>Pembaruan berkala, perbaikan bug, dan dukungan teknis yang responsif.</p>
+                </div>
+                <div class="tk-serv">
+                    <span class="ikon">🚀</span>
+                    <h3>Konsultasi Digital</h3>
+                    <p>Gratis konsultasi untuk menentukan solusi paling tepat — revisi sampai puas.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="tk-blok">
+            <h2>🛠️ Alur Kerja Proyek Kami</h2>
+            <div class="tk-alur">
+                <div class="tk-alur-item">
+                    <div class="tk-alur-no">1</div>
+                    <div><h3>Konsultasi Gratis</h3><p>Diskusikan kebutuhan bisnis Anda — kami bantu merumuskan solusinya.</p></div>
+                </div>
+                <div class="tk-alur-item">
+                    <div class="tk-alur-no">2</div>
+                    <div><h3>Desain &amp; Prototype</h3><p>Mockup antarmuka dan alur aplikasi, revisi sampai Anda setuju.</p></div>
+                </div>
+                <div class="tk-alur-item">
+                    <div class="tk-alur-no">3</div>
+                    <div><h3>Pengembangan</h3><p>Pembangunan aplikasi/software dengan teknologi terkini dan kode yang rapi.</p></div>
+                </div>
+                <div class="tk-alur-item">
+                    <div class="tk-alur-no">4</div>
+                    <div><h3>Pengujian Panelis</h3><p>Produk diuji oleh jaringan panelis di perangkat nyata sebelum rilis.</p></div>
+                </div>
+                <div class="tk-alur-item">
+                    <div class="tk-alur-no">5</div>
+                    <div><h3>Rilis &amp; Dukungan</h3><p>Peluncuran ke publik, pemeliharaan berkala, dan dukungan penuh dari tim kami.</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tk-blok">
+            <h2>🌟 Kenapa Memilih Kami</h2>
+            <div class="tk-angka">
+                <div><b>39</b><span>Platform (Mobile &amp; Desktop)</span></div>
+                <div><b>100%</b><span>Produk Diuji Nyata</span></div>
+                <div><b>Gratis</b><span>Konsultasi Awal</span></div>
+                <div><b>∞</b><span>Revisi Sampai Puas</span></div>
+            </div>
+        </div>
+
+        <div class="tk-cta">
+            <a href="https://wa.me/6281234567890" target="_blank" rel="noopener" class="tk-cta-wa">💬 Diskusi Proyek via WhatsApp</a>
+            <a href="mailto:kontak@digitalturbine.example" class="tk-cta-mail">✉️ Email Kami</a>
+        </div>
+    </main>
+
+    <!-- ===== Footer Situs ===== -->
+    <footer class="situs-footer">
+        <div class="sponsor-strip">
+            <p class="sponsor-judul">Didukung oleh teknologi &amp; platform terbaik dunia</p>
+            <div class="sponsor-grid">
+                <span class="sponsor-item"><img src="images/sponsor/unreal-engine.png" alt="Unreal Engine" title="Unreal Engine"></span>
+                <span class="sponsor-item"><img src="images/sponsor/nvidia.png" alt="Nvidia" title="Nvidia"></span>
+                <span class="sponsor-item"><img src="images/sponsor/qualcomm.png" alt="Qualcomm" title="Qualcomm"></span>
+                <span class="sponsor-item"><img src="images/sponsor/amd.png" alt="AMD" title="AMD"></span>
+                <span class="sponsor-item"><img src="images/sponsor/crytek.png" alt="Crytek" title="Crytek"></span>
+                <span class="sponsor-item"><img src="images/sponsor/roblox.png" alt="Roblox" title="Roblox"></span>
+                <span class="sponsor-item"><img src="images/sponsor/electronic-arts.png" alt="Electronic Arts" title="Electronic Arts"></span>
+                <span class="sponsor-item"><img src="images/sponsor/microsoft.png" alt="Microsoft" title="Microsoft"></span>
+                <span class="sponsor-item"><img src="images/sponsor/google.png" alt="Google" title="Google"></span>
+                <span class="sponsor-item"><img src="images/sponsor/apple.png" alt="Apple" title="Apple"></span>
+                <span class="sponsor-item"><img src="images/sponsor/android.png" alt="Android" title="Android"></span>
+            </div>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <img src="images/logo-pil.svg" alt="Digital Turbine.com" class="footer-logo">
+                <p class="footer-tag">Platform survey & pengumpulan poin yang adil — selesaikan survey, kumpulkan poin, tukar dengan hadiah.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navigasi</h4>
+                <a href="index.html">Beranda</a>
+                <a href="index.html">Pilih Tingkatan</a>
+                <a href="cara-kerja.html">Cara Kerja</a>
+                <a href="riwayat.html">Riwayat Pengerjaan</a>
+            </div>
+            <div class="footer-col">
+                <h4>Perusahaan</h4>
+                <a href="tentang-kami.html">Tentang Kami</a>
+                <a href="faq.html">FAQ</a>
+                <a href="#">Hubungi Kami</a>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <a href="syarat-ketentuan.html">Syarat & Ketentuan</a>
+                <a href="kebijakan-privasi.html">Kebijakan Privasi</a>
+                <a href="kebijakan-poin.html">Kebijakan Poin</a>
+            </div>
+            
+        </div>
+
+        <div class="footer-bawah">
+            <p>© 2026 Digital Turbine.com. All rights reserved.</p>
+            <p class="footer-tautan">
+                <a href="#">Terms of Service</a> | <a href="kebijakan-privasi.html">Privacy Policy</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

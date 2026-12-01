@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <script src="../demo-api.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Admin — Digital Turbine.com</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="icon" href="../images/logo-huruf-3.svg" type="image/svg+xml">
+</head>
+<body>
+    <!-- ===== Layar Login ===== -->
+    <div id="login-overlay" class="login-overlay">
+        <div class="login-card">
+            <h1>🎮 Panel Admin</h1>
+            <p class="login-sub">Digital Turbine.com</p>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-username">Nama Pengguna</label>
+                    <input type="text" id="login-username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Kata Sandi</label>
+                    <input type="password" id="login-password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+                </div>
+                <p id="login-error" class="login-error hidden"></p>
+                <button type="submit" class="save-btn login-btn">Masuk</button>
+            </form>
+
+            <div class="login-demo">
+                <b>🔑 Akun demo untuk dicoba:</b><br>
+                Admin: <code>admin-demo</code> / <code>demo123</code><br>
+                Layanan Pelanggan: <code>cs-demo</code> / <code>demo123</code>
+            </div>
+        </div>
+    </div>
+
+    <div class="admin-shell hidden" id="admin-app">
+        <aside class="admin-sidebar">
+            <div class="side-logo">
+                <img src="../images/logo-icon.svg" alt="">
+                <b>Digital Turbine.com</b>
+            </div>
+            <nav class="side-menu">
+                <button class="nav-btn active" data-section="dashboard" data-i18n="nav_dashboard">Dashboard</button>
+                <button class="nav-btn" data-section="images" data-i18n="nav_images">Kelola Survey</button>
+                <button class="nav-btn" data-section="settings" data-i18n="nav_settings">Pengaturan</button>
+                <button class="nav-btn" data-section="topup" data-i18n="nav_topup">Top-Up Poin</button>
+                <button class="nav-btn" data-section="users" data-i18n="nav_users">Manajemen User</button>
+                <button class="nav-btn" data-section="livechat" data-i18n="nav_livechat">💬 Livechat</button>
+                <button class="nav-btn" data-section="logs" data-i18n="nav_logs">📜 Log</button>
+                <button class="nav-btn" data-section="roles" data-i18n="nav_roles">🛡️ Role & Akses</button>
+            </nav>
+            <div class="side-bahasa">
+                <span class="bahasa-ikon">🌐</span>
+                <select id="pilih-bahasa" aria-label="Bahasa"></select>
+            </div>
+            <div class="side-bottom">
+                <span id="session-info"></span>
+                <button id="logout-btn" class="logout-btn">Keluar</button>
+            </div>
+        </aside>
+
+        <div class="admin-main">
+            <div class="topbar">
+                <h1><img src="../images/logo-pil.svg" alt="" class="admin-logo"> Panel Admin — Digital Turbine.com</h1>
+            </div>
+
+        <main>
+            <!-- Dashboard Section -->
+            <section id="dashboard-section" class="admin-section active">
+                <h2 data-i18n="nav_dashboard">Dashboard</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Survey Aktif</h3>
+                        <p class="stat-number" id="total-aktif">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total User</h3>
+                        <p class="stat-number" id="total-users">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Survey</h3>
+                        <p class="stat-number" id="total-images">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>🟢 User Diluncurkan</h3>
+                        <p class="stat-number" id="total-luncur">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>💰 Poin Ditukarkan</h3>
+                        <p class="stat-number" id="total-tukar">0</p>
+                    </div>
+                </div>
+                <p class="section-note">🟢 Diluncurkan = akses survey aktif · ⚪ Menunggu = belum diluncurkan · 🧊 dibekukan tidak dihitung di sini.</p>
+
+                <div class="recent-activity">
+                    <h3>Aktivitas Terbaru</h3>
+                    <div id="activity-list">
+                        <!-- Activity will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Images Section -->
+            <section id="images-section" class="admin-section">
+                <h2 data-i18n="nav_images">Kelola Survey</h2>
+                <div class="task-subtabs" id="task-subtabs">
+                    <button type="button" class="subtab active" data-sub="survey">📋 Daftar Survey</button>
+                    <button type="button" class="subtab" data-sub="g0">🌱 Panelis Pemula</button>
+                    <button type="button" class="subtab" data-sub="g1">🧭 Panelis Aktif</button>
+                    <button type="button" class="subtab" data-sub="g2">⚔️ Panelis Andal</button>
+                    <button type="button" class="subtab" data-sub="g3">🛡️ Panelis Senior</button>
+                    <button type="button" class="subtab" data-sub="g4">👑 Panelis Elite</button>
+                    <button type="button" class="subtab" data-sub="user">👤 Per User</button>
+                </div>
+                <div id="sub-gelar" class="hidden">
+                    <p class="section-note">Angka di bawah otomatis berlaku di halaman survey. Yang berubah saat ini: <strong id="gelar-aktif-nama"></strong></p>
+                    <div id="gelar-panels"></div>
+                </div>
+                <div id="sub-user" class="hidden"></div>
+                <div class="image-management" id="sub-survey">
+                    <div class="stock-summary">
+                        <div class="stat-mini">Total: <strong id="stock-total">0</strong></div>
+                        <div class="stat-mini stat-aktif">Aktif: <strong id="stock-active">0</strong></div>
+                        <div class="stat-mini stat-nonaktif">Nonaktif: <strong id="stock-inactive">0</strong></div>
+                        <div class="stat-mini">Draft baru: <strong id="stock-draft">0</strong></div>
+                    </div>
+
+                    <div class="stock-actions">
+                        <div class="folder-hub">
+                            <button type="button" id="folder-connect-btn" class="save-btn" style="background:#28a745;">🔌 Hubungkan Folder images/</button>
+                            <span id="folder-status" class="folder-status"></span>
+                        </div>
+                        <button type="button" id="save-config-btn" class="save-btn">💾 Download config.js Baru</button>
+                        <button type="button" id="reset-config-btn" class="reset-btn">🔄 Reset ke config.js</button>
+                        <p class="stock-note">Setiap perubahan <strong>otomatis tersimpan di browser ini</strong> dan langsung berlaku di halaman survey — tidak perlu download setiap saat. Tombol Download hanya perlu kalau mau perubahan berlaku permanen / di browser lain.</p>
+                    </div>
+
+                    <div class="upload-section">
+                        <h3>Tambah Survey Baru (draft)</h3>
+                        <div class="upload-area" id="upload-area">
+                            <input type="file" id="image-upload" multiple accept="image/*" class="hidden">
+                            <label for="image-upload" class="upload-label">
+                                <span>📁</span>
+                                <p>Pilih gambar dari komputer</p>
+                                <span>Otomatis tersimpan ke folder images/ jika folder sudah terhubung</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="image-gallery">
+                        <h3>Stok Survey</h3>
+                        <div class="gallery-filter" id="gallery-filter">
+                            <button type="button" class="filter-btn active" data-f="all">Semua</button>
+                            <button type="button" class="filter-btn" data-f="aktif">✅ Yang ditampilkan</button>
+                            <button type="button" class="filter-btn" data-f="nonaktif">💤 Disimpan</button>
+                        </div>
+                        <div class="gallery-grid" id="gallery-grid">
+                            <!-- Diisi otomatis dari images/config.js -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings-section" class="admin-section">
+                <h2 data-i18n="nav_settings">Pengaturan</h2>
+                <form id="settings-form">
+                    <div class="form-group">
+                        <label for="game-title">Judul Survey</label>
+                        <input type="text" id="game-title" value="Digital Turbine.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="game-description">Deskripsi Survey</label>
+                        <textarea id="game-description">Pilih tingkatan, jalankan misi, selesaikan survey, kumpulkan poin!</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="game-sambutan">Pesan Sambutan Pemain</label>
+                        <textarea id="game-sambutan" placeholder="Contoh: Selamat datang! Pilih tingkatan panelismu dan kumpulkan poin...">Selamat datang! Pilih tingkatan panelismu, selesaikan misi, dan kumpulkan poin!</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="kontak-wa">Nomor WhatsApp (untuk tombol promosi)</label>
+                        <input type="text" id="kontak-wa" placeholder="Contoh: 6281234567890" autocomplete="off">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="kontak-email">Email Kontak (untuk tombol promosi)</label>
+                        <input type="text" id="kontak-email" placeholder="Contoh: kontak@digitalturbine.com" autocomplete="off">
+                    </div>
+
+                    <button type="submit" class="save-btn">Simpan Pengaturan</button>
+                </form>
+
+                <!-- Gateway Verifikasi OTP -->
+                <div class="gateway-box">
+                    <h2>🔐 Gateway Verifikasi OTP (Email &amp; WhatsApp)</h2>
+                    <p class="section-note">Diperlukan agar kode OTP dikirim NYATA ke email (SMTP) dan WhatsApp (Fonnte).
+                        Tanpa ini, pendaftar berjalan di <strong>mode pengujian</strong> — kode OTP ditampilkan di layar pendaftar.</p>
+                    <div id="gateway-status" class="gateway-status"></div>
+                    <div id="gw-email-wrap">
+                        <div class="gw-grup-judul">📧 Gateway Email (SMTP)</div>
+                        <div class="form-group"><label>SMTP Host (contoh: smtp.gmail.com)</label><input type="text" id="gw-smtp-host" autocomplete="off"></div>
+                        <div class="form-group"><label>SMTP Port (465 untuk TLS)</label><input type="number" id="gw-smtp-port" value="465"></div>
+                        <div class="form-group"><label>Email Pengirim (SMTP User)</label><input type="text" id="gw-smtp-user" autocomplete="off"></div>
+                        <div class="form-group"><label>Kata Sandi Email / App Password</label><input type="password" id="gw-smtp-pass" placeholder="••••••" autocomplete="new-password"></div>
+                        <div class="form-group"><label>Email Pengirim Tampil (From)</label><input type="text" id="gw-smtp-dari" autocomplete="off"></div>
+                    </div>
+                    <div id="gw-fonnte-wrap">
+                        <div class="gw-grup-judul">📱 Gateway WhatsApp/SMS (Fonnte)</div>
+                        <div class="form-group"><label>Token Fonnte (WhatsApp/SMS)</label><input type="text" id="gw-fonnte-token" placeholder="••••••" autocomplete="off"></div>
+                    </div>
+                    <button type="button" id="gateway-simpan" class="save-btn">💾 Simpan Gateway</button>
+                </div>
+
+                <!-- Editor Syarat & Ketentuan -->
+                <div class="gateway-box">
+                    <h2>📄 Editor Syarat &amp; Ketentuan</h2>
+                    <p class="section-note">Edit isi pasal halaman Syarat &amp; Ketentuan. Mendukung format HTML
+                        (tag &lt;b&gt;, &lt;ul&gt;, &lt;li&gt;, &lt;p&gt;, dll.). Klik "Muat Konten" untuk mengambil isi saat ini.</p>
+                    <div class="sk-editor-tombol">
+                        <button type="button" id="sk-muat" class="save-btn" style="background:#3a3a55;">📥 Muat Konten</button>
+                        <button type="button" id="sk-simpan" class="save-btn">💾 Simpan Syarat &amp; Ketentuan</button>
+                    </div>
+                    <textarea id="sk-editor" spellcheck="false" placeholder="Klik 'Muat Konten' untuk mengambil isi halaman Syarat & Ketentuan saat ini..."></textarea>
+                    <div id="sk-editor-status" class="section-note" style="margin-top:10px;"></div>
+                </div>
+
+                <!-- Editor Kebijakan Privasi -->
+                <div class="gateway-box">
+                    <h2>📝 Editor Kebijakan Privasi</h2>
+                    <p class="section-note">Edit isi halaman Kebijakan Privasi. Mendukung format HTML. Klik "Muat Konten" untuk mengambil isi saat ini.</p>
+                    <div class="sk-editor-tombol">
+                        <button type="button" id="kp-muat" class="save-btn" style="background:#3a3a55;">📥 Muat Konten</button>
+                        <button type="button" id="kp-simpan" class="save-btn">💾 Simpan Kebijakan Privasi</button>
+                    </div>
+                    <textarea id="kp-editor" spellcheck="false" placeholder="Klik 'Muat Konten' untuk mengambil isi halaman Kebijakan Privasi saat ini..."></textarea>
+                    <div id="kp-editor-status" class="section-note" style="margin-top:10px;"></div>
+                </div>
+
+                <!-- Kunci Admin API -->
+                <div class="gateway-box">
+                    <h2>🔑 Kunci Admin API</h2>
+                    <p class="section-note">Kunci rahasia yang dihasilkan server saat menyala (lihat jendela server / berkas
+                        <strong>data/kunci-admin.json</strong>). <strong>Wajib diisi</strong> agar aksi admin (simpan, luncurkan, ubah saldo, kode) diterima server.</p>
+                    <div id="kunci-status" class="gateway-status"></div>
+                    <div class="form-group"><label>Kunci Admin API</label>
+                        <input type="password" id="admin-kunci-input" placeholder="tempel kunci 64 karakter di sini" autocomplete="off"></div>
+                    <button type="button" id="admin-kunci-simpan" class="save-btn">💾 Simpan Kunci di Perangkat Ini</button>
+                </div>
+
+                <!-- Editor Kebijakan Poin -->
+                <div class="gateway-box">
+                    <h2>🪙 Editor Kebijakan Poin</h2>
+                    <p class="section-note">Edit isi halaman Kebijakan Poin (termasuk nilai koin). Mendukung format HTML. Klik "Muat Konten" untuk mengambil isi saat ini.</p>
+                    <div class="sk-editor-tombol">
+                        <button type="button" id="pp-muat" class="save-btn" style="background:#3a3a55;">📥 Muat Konten</button>
+                        <button type="button" id="pp-simpan" class="save-btn">💾 Simpan Kebijakan Poin</button>
+                    </div>
+                    <textarea id="pp-editor" spellcheck="false" placeholder="Klik 'Muat Konten' untuk mengambil isi halaman Kebijakan Poin saat ini..."></textarea>
+                    <div id="pp-editor-status" class="section-note" style="margin-top:10px;"></div>
+                </div>
+            </section>
+
+            <!-- Top-Up Section -->
+            <section id="topup-section" class="admin-section">
+                <h2 data-i18n="nav_topup">Top-Up Poin Manual</h2>
+                <p style="color:#666; margin-bottom:20px;">
+                    Buat kode untuk menambah (top-up) atau mengurangi saldo poin pemain.
+                    Berikan kode kepada pemain — pemain menukarkannya di halaman survey
+                    pada kolom "Masukkan kode top-up". Setiap kode <strong>hanya bisa dipakai 1 kali</strong>
+                    dan selalu unik (tidak akan sama walau jumlah poinnya sama).
+                </p>
+
+                <form id="topup-form">
+                    <div class="form-group">
+                        <label for="topup-tipe">Jenis Kode</label>
+                        <select id="topup-tipe">
+                            <option value="tambah">➕ Tambah Poin (top-up)</option>
+                            <option value="kurangi">➖ Kurangi Poin (hapus poin user)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="topup-amount">Jumlah Poin</label>
+                        <input type="number" id="topup-amount" value="100" min="1" max="999999">
+                    </div>
+                    <div class="form-group">
+                        <label for="topup-user">Untuk User / Catatan (opsional)</label>
+                        <input type="text" id="topup-user" placeholder="Contoh: Alice Johnson">
+                    </div>
+                    <button type="submit" class="save-btn">Generate Kode Top-Up</button>
+                </form>
+
+                <div id="topup-result" style="display:none; margin-top:24px; padding:20px; background:#fff8e1; border:2px dashed #f7b500; border-radius:12px;">
+                    <h3 style="margin-bottom:8px;">🎟️ Kode Top-Up</h3>
+                    <div id="topup-code-display" style="font-size:2em; font-weight:bold; letter-spacing:3px; color:#5c3a10; margin-bottom:8px;"></div>
+                    <div id="topup-meta" style="color:#666; margin-bottom:12px;"></div>
+                    <button type="button" id="topup-copy" class="save-btn" style="background:#f7b500;">📋 Salin Kode</button>
+                </div>
+
+                <h3 style="margin-top:32px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">Riwayat Kode
+                    <button type="button" id="topup-bersih" class="save-btn" style="background:#6c757d; font-size:12.5px; padding:7px 14px;">🧹 Bersihkan Riwayat Penukaran</button>
+                </h3>
+                <p class="section-note" style="margin-bottom:10px;">Kode yang statusnya <strong>DITUKARKAN</strong> dihapus dari riwayat — dan <strong>tidak bisa dipakai ulang</strong> (kode acak dihapus total, kode lawas tetap terkunci).</p>
+                <div id="topup-history" style="color:#666;">Belum ada kode yang dibuat.</div>
+            </section>
+
+            <!-- Users Section -->
+            <section id="users-section" class="admin-section">
+                <h2 data-i18n="nav_users">Manajemen User</h2>
+                <p class="section-note" id="user-info"></p>
+                <div class="user-controls">
+                    <input type="text" id="user-search" placeholder="Cari user...">
+                    <select id="user-filter">
+                        <option value="all">Semua User</option>
+                        <option value="active">Aktif</option>
+                        <option value="inactive">Menunggu</option>
+                        <option value="beku">🧊 Dibekukan</option>
+                    </select>
+                </div>
+
+                <div class="user-table-container">
+                    <table class="user-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama</th>
+                                <th>Nama Pengguna</th>
+                                <th>Saldo Poin</th>
+                                <th>Tingkatan & Progres</th>
+                                <th>Hasil Survey</th>
+                                <th>Status Survey</th>
+                                <th>Survey Hari Ini</th>
+                                <th>Total Survey</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="user-table-body">
+                            <!-- User data will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Livechat Section -->
+            <section id="livechat-section" class="admin-section">
+                <h2 data-i18n="nav_livechat">💬 Livechat</h2>
+                <p class="section-note">Pesan dari pemain di halaman survey muncul di sini. Balas agar pemain melihat jawabanmu.</p>
+
+                <div class="chat-settings">
+                    <h3>⚙️ Pengaturan Livechat</h3>
+                    <form id="chat-settings-form" class="chat-settings-form">
+                        <div class="cs-field">
+                            <label for="cs-nama">Nama CS (tampil di chat pemain)</label>
+                            <input type="text" id="cs-nama" placeholder="Admin" autocomplete="off">
+                        </div>
+                        <div class="cs-field">
+                            <label for="cs-sambutan">Pesan sambutan otomatis</label>
+                            <input type="text" id="cs-sambutan" placeholder="Halo! Ada yang bisa dibantu?" autocomplete="off">
+                        </div>
+                        <div class="cs-field">
+                            <label class="cs-toggle"><input type="checkbox" id="cs-aktif" checked> Aktifkan livechat di halaman survey</label>
+                        </div>
+                        <div class="cs-field">
+                            <label for="cs-offline">Pesan saat livechat nonaktif</label>
+                            <input type="text" id="cs-offline" placeholder="Livechat sedang tidak tersedia." autocomplete="off">
+                        </div>
+                        <button type="submit" class="save-btn">Simpan Pengaturan Livechat</button>
+                    </form>
+                </div>
+
+                <div class="chat-box" id="admin-chat-box"></div>
+                <form id="admin-chat-form" class="chat-form">
+                    <input type="text" id="admin-chat-input" placeholder="Tulis balasan untuk pemain..." autocomplete="off">
+                    <button type="submit" class="save-btn">Kirim</button>
+                </form>
+            </section>
+
+            <!-- Log Section -->
+            <section id="logs-section" class="admin-section">
+                <h2><span data-i18n="nav_logs">📜 Log Aktivitas</span></h2>
+                <p class="section-note">Mencatat semua aktivitas admin dan pemain secara otomatis — tersimpan terpusat di server dan bisa dilihat per akun admin.</p>
+                <div class="user-controls">
+                    <select id="log-akun" aria-label="Filter per akun admin"></select>
+                    <input type="text" id="log-search" placeholder="Cari log...">
+                    <button type="button" id="log-clear" class="reset-btn">Bersihkan Log</button>
+                </div>
+                <div class="user-table-container">
+                    <table class="user-table">
+                        <thead>
+                            <tr><th>Waktu</th><th>Aktor</th><th>Aktivitas</th></tr>
+                        </thead>
+                        <tbody id="log-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Roles Section -->
+            <section id="roles-section" class="admin-section">
+                <h2><span data-i18n="nav_roles">⚙️ Pengaturan Role & Hak Akses</span> <span class="badge-super">KHUSUS SUPER ADMIN</span></h2>
+                <div id="roles-ringkas" class="roles-ringkas"></div>
+                <p class="section-note">Role <strong>Super Admin</strong> otomatis ada di belakang layar dengan akses penuh (tidak ditampilkan di sini). Pilihan role: <strong>Admin</strong> (semua menu kecuali Livechat) dan <strong>Layanan Pelanggan</strong> (Livechat &amp; Log) — keduanya bisa diatur ulang lewat centang. Kamu juga bisa menambah role sendiri di bawah.</p>
+                <div id="roles-list" class="roles-list"></div>
+
+                <h3 style="margin-top:32px;">Tambah Role Baru</h3>
+                <form id="role-form" class="inline-form">
+                    <input type="text" id="role-name" placeholder="Nama role baru" autocomplete="off">
+                    <button type="submit" class="save-btn">Tambah Role</button>
+                </form>
+
+                <h3 style="margin-top:32px;">Akun Admin</h3>
+                <div id="accounts-list" class="accounts-list"></div>
+                <form id="account-form" class="inline-form">
+                    <input type="text" id="account-username" placeholder="Nama pengguna" autocomplete="off">
+                    <input type="password" id="account-password" placeholder="Kata sandi" autocomplete="new-password">
+                    <select id="account-role"></select>
+                    <button type="submit" class="save-btn">Tambah Akun</button>
+                </form>
+            </section>
+        </main>
+        </div><!-- /admin-main -->
+    </div><!-- /admin-shell -->
+
+<script>
+(function() {
+    var daftar = ['errortrap.js', '../points-codes.js', '../images/config.js', '../bahasa.js', 'admin.js'];
+    var antiCache = '?v=' + Date.now();   // paksa muat versi terbaru, bukan cache
+    function viaTag(src) {
+        return new Promise(function(res) {
+            var s = document.createElement('script');
+            s.src = src + antiCache;
+            s.onload = s.onerror = res;
+            document.head.appendChild(s);
+        });
+    }
+    function viaFetch(src) {
+        return fetch(src + antiCache, { headers: { 'ngrok-skip-browser-warning': 'true' } })
+            .then(function(r) { return r.text(); })
+            .then(function(kode) {
+                if (/^\s*</.test(kode)) throw new Error('halaman peringatan');
+                if (src.indexOf('config.js') !== -1 || src.indexOf('points-codes.js') !== -1) {
+                    kode = kode.replace(/^const /gm, 'var ');
+                }
+                (0, eval)(kode + String.fromCharCode(10) + '//# sourceURL=' + src);
+            });
+    }
+    async function jalankan() {
+        for (var i = 0; i < daftar.length; i++) {
+            try { await viaFetch(daftar[i]); }
+            catch (e) { await viaTag(daftar[i]); }
+        }
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function() { jalankan(); });
+    } else {
+        jalankan();
+    }
+})();
+</script>
+<script>
+// Alarm pemuatan: jika admin.js gagal termuat (mis. koneksi HP lemah
+// lewat ngrok / browser dalam-aplikasi), tampilkan pesan jelas di layar
+// login alih-alih tombol mati senyap.
+(function() {
+    setTimeout(function() {
+        if (!window.__adminSiap) {
+            var err = document.getElementById('login-error');
+            if (err) {
+                err.textContent = 'Skrip panel gagal dimuat. Periksa koneksi, lalu muat ulang halaman (atau buka di Chrome).';
+                err.classList.remove('hidden');
+            }
+        }
+    }, 8000);
+})();
+</script>
+</body>
+</html>

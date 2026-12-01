@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Desain 4 — Minimalis Rapi</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Segoe UI', Arial, sans-serif; background:#fafafa; color:#26292e; display:flex; min-height:100vh; }
+.sidebar { width:220px; background:#fff; border-right:1px solid #e6e6e6; padding:22px 14px; display:flex; flex-direction:column; gap:2px; }
+.logo { display:flex; align-items:center; gap:10px; margin-bottom:20px; padding:0 8px; }
+.logo img { width:34px; border-radius:8px; }
+.logo b { font-size:13px; }
+.menu a { display:block; padding:9px 12px; border-radius:8px; color:#55595f; text-decoration:none; font-size:13.5px; border-left:3px solid transparent; }
+.menu a:hover { background:#f2f2f2; }
+.menu a.aktif { background:#eef7f5; color:#0d9488; border-left:3px solid #0d9488; font-weight:600; }
+.keluar { margin-top:auto; color:#b0b0b0; font-size:12.5px; padding:10px 12px; border-top:1px solid #eee; }
+.main { flex:1; padding:26px 34px; }
+.topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; padding-bottom:16px; border-bottom:1px solid #e6e6e6; }
+.topbar h1 { font-size:19px; font-weight:600; }
+.avatar { font-size:12.5px; color:#8a8e94; }
+.stats { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:24px; }
+.stat { background:#fff; border:1px solid #e6e6e6; border-radius:10px; padding:18px; }
+.stat .no { font-size:26px; font-weight:700; color:#0d9488; }
+.stat .lbl { font-size:12px; color:#9a9ea4; margin-top:3px; }
+.kolom { display:grid; grid-template-columns:1.4fr 1fr; gap:14px; }
+.panel { background:#fff; border:1px solid #e6e6e6; border-radius:10px; padding:18px; }
+.panel h3 { font-size:13.5px; margin-bottom:12px; color:#3a3e44; }
+.baris { display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid #f0f0f0; font-size:13px; }
+.baris:last-child { border:none; }
+.dot { width:7px; height:7px; border-radius:50%; background:#0d9488; }
+.waktu { margin-left:auto; color:#b5b8bd; font-size:11px; }
+.stok { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+.stok .item { border:1px solid #e6e6e6; border-radius:8px; padding:8px; text-align:center; font-size:11px; color:#55595f; }
+.stok .item .thumbs { height:52px; border-radius:6px; margin-bottom:6px; display:flex; align-items:center; justify-content:center; font-size:22px; background:#f6f6f6; }
+.poin { color:#c07c0a; font-weight:700; }
+</style>
+</head>
+<body>
+  <div class="sidebar">
+    <div class="logo"><img src="../../images/logo-icon.svg" alt=""><b>Digital Turbine.com</b></div>
+    <div class="menu">
+      <a class="aktif" href="#">📊 Dashboard</a>
+      <a href="#">📋 Kelola Survey</a>
+      <a href="#">⚙️ Pengaturan</a>
+      <a href="#">💰 Top-Up Poin</a>
+      <a href="#">👥 Manajemen User</a>
+      <a href="#">💬 Livechat</a>
+      <a href="#">📜 Log</a>
+      <a href="#">🛡️ Role & Akses</a>
+    </div>
+    <div class="keluar">↩ Keluar</div>
+  </div>
+  <div class="main">
+    <div class="topbar">
+      <h1>Dashboard</h1>
+      <div class="avatar">superadmin — Super Admin</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="no">6</div><div class="lbl">Survey Aktif</div></div>
+      <div class="stat"><div class="no">96</div><div class="lbl">Total Survey</div></div>
+      <div class="stat"><div class="no">3</div><div class="lbl">Total User</div></div>
+      <div class="stat"><div class="no">67%</div><div class="lbl">Rata-rata Kesuksesan</div></div>
+    </div>
+    <div class="kolom">
+      <div class="panel">
+        <h3>🖼️ Stok Survey</h3>
+        <div class="stok">
+          <div class="item"><div class="thumbs" style="background:#1fb755;">💬</div>WhatsApp<div class="poin">250</div></div>
+          <div class="item"><div class="thumbs" style="background:#962fbf;">📷</div>Instagram<div class="poin">200</div></div>
+          <div class="item"><div class="thumbs" style="background:#1d4ed8;">⚔️</div>Mobile Legends<div class="poin">500</div></div>
+          <div class="item"><div class="thumbs" style="background:#33691e;">🧱</div>Minecraft<div class="poin">420</div></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>📜 Aktivitas Terbaru</h3>
+        <div class="baris"><div class="dot"></div>superadmin membuat kode top-up<div class="waktu">2 mnt</div></div>
+        <div class="baris"><div class="dot"></div>Pemain menyelesaikan misi<div class="waktu">10 mnt</div></div>
+        <div class="baris"><div class="dot"></div>Pemain mengirim pesan livechat<div class="waktu">15 mnt</div></div>
+        <div class="baris"><div class="dot"></div>superadmin mengaktifkan survey<div class="waktu">1 jam</div></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

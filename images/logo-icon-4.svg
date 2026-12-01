@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="grad4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff6a3d"/>
+      <stop offset="50%" stop-color="#ff2222"/>
+      <stop offset="100%" stop-color="#ff8b23"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Badge hexagon gelap -->
+  <polygon points="256,20 462,136 462,376 256,492 50,376 50,136"
+           fill="#1b1b26" stroke="url(#grad4)" stroke-width="10" stroke-linejoin="round"/>
+
+  <!-- Jejak sirkuit -->
+  <g stroke="#3d3d55" stroke-width="5" fill="none" stroke-linecap="round">
+    <path d="M110 386 L160 386 L180 366"/>
+    <path d="M402 386 L352 386 L332 366"/>
+    <path d="M256 430 L256 400"/>
+  </g>
+  <g fill="#ff8b23">
+    <circle cx="110" cy="386" r="8"/>
+    <circle cx="402" cy="386" r="8"/>
+    <circle cx="256" cy="430" r="8"/>
+  </g>
+
+  <!-- Mini turbin kecil di atas huruf -->
+  <g transform="translate(233,71) scale(0.09)">
+    <g fill="url(#grad4)">
+      <path id="bilah4" d="M262 208
+        C 316 138 396 106 448 136
+        C 436 196 372 238 300 244
+        C 284 234 270 222 262 208 Z"/>
+      <use href="#bilah4" transform="rotate(120 256 256)"/>
+      <use href="#bilah4" transform="rotate(240 256 256)"/>
+    </g>
+    <circle cx="256" cy="256" r="46" fill="url(#grad4)"/>
+    <circle cx="256" cy="256" r="20" fill="#1b1b26"/>
+  </g>
+
+  <!-- Huruf DT -->
+  <text x="256" y="352" text-anchor="middle"
+        font-family="Poppins, Arial, sans-serif" font-size="196" font-weight="800"
+        letter-spacing="2" fill="url(#grad4)">DT</text>
+
+  <!-- Garis bawah aksen -->
+  <rect x="186" y="392" width="140" height="10" rx="5" fill="url(#grad4)"/>
+</svg>

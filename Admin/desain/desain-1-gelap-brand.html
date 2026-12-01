@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Desain 1 — Brand Gelap</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Segoe UI', Arial, sans-serif; background:#12121a; color:#e8e8f0; display:flex; min-height:100vh; }
+.sidebar { width:230px; background:#1b1b26; border-right:1px solid #2c2c3d; padding:24px 16px; display:flex; flex-direction:column; gap:6px; }
+.logo { display:flex; align-items:center; gap:10px; margin-bottom:22px; }
+.logo img { width:38px; border-radius:10px; }
+.logo b { font-size:14px; color:#fff; }
+.menu a { display:flex; align-items:center; gap:10px; padding:10px 14px; border-radius:10px; color:#a8a8c0; text-decoration:none; font-size:14px; }
+.menu a:hover { background:#262636; color:#fff; }
+.menu a.aktif { background:linear-gradient(135deg,#ff0000,#ff8b23); color:#fff; font-weight:600; }
+.keluar { margin-top:auto; color:#ff6b6b; font-size:13px; padding:10px 14px; }
+.main { flex:1; padding:28px 32px; }
+.topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:26px; }
+.topbar h1 { font-size:22px; }
+.avatar { display:flex; align-items:center; gap:10px; font-size:13px; color:#a8a8c0; }
+.avatar .bulat { width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,#ff0000,#ff8b23); display:flex; align-items:center; justify-content:center; font-weight:700; color:#fff; }
+.stats { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:26px; }
+.stat { background:#1b1b26; border:1px solid #2c2c3d; border-radius:16px; padding:20px; }
+.stat .no { font-size:28px; font-weight:800; background:linear-gradient(90deg,#ff5c5c,#ff8b23); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+.stat .lbl { font-size:12px; color:#8a8a9e; margin-top:4px; }
+.kolom { display:grid; grid-template-columns:1.4fr 1fr; gap:16px; }
+.panel { background:#1b1b26; border:1px solid #2c2c3d; border-radius:16px; padding:20px; }
+.panel h3 { font-size:14px; margin-bottom:14px; color:#c9c9da; }
+.baris { display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid #262636; font-size:13px; }
+.baris:last-child { border:none; }
+.dot { width:8px; height:8px; border-radius:50%; background:#ff8b23; }
+.waktu { margin-left:auto; color:#6d6d82; font-size:11px; }
+.stok { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+.stok .item { background:#262636; border-radius:10px; padding:8px; text-align:center; font-size:11px; color:#a8a8c0; }
+.stok .item .thumbs { height:52px; border-radius:8px; margin-bottom:6px; display:flex; align-items:center; justify-content:center; font-size:22px; }
+.poin { color:#f7b500; font-weight:700; }
+</style>
+</head>
+<body>
+  <div class="sidebar">
+    <div class="logo"><img src="../../images/logo-icon.svg" alt=""><b>Digital Turbine.com</b></div>
+    <div class="menu">
+      <a class="aktif" href="#">📊 Dashboard</a>
+      <a href="#">📋 Kelola Survey</a>
+      <a href="#">⚙️ Pengaturan</a>
+      <a href="#">💰 Top-Up Poin</a>
+      <a href="#">👥 Manajemen User</a>
+      <a href="#">💬 Livechat</a>
+      <a href="#">📜 Log</a>
+      <a href="#">🛡️ Role & Akses</a>
+    </div>
+    <div class="keluar">↩ Keluar</div>
+  </div>
+  <div class="main">
+    <div class="topbar">
+      <h1>Dashboard</h1>
+      <div class="avatar">superadmin — Super Admin <div class="bulat">S</div></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="no">6</div><div class="lbl">Survey Aktif</div></div>
+      <div class="stat"><div class="no">96</div><div class="lbl">Total Survey</div></div>
+      <div class="stat"><div class="no">3</div><div class="lbl">Total User</div></div>
+      <div class="stat"><div class="no">67%</div><div class="lbl">Rata-rata Kesuksesan</div></div>
+    </div>
+    <div class="kolom">
+      <div class="panel">
+        <h3>🖼️ Stok Survey</h3>
+        <div class="stok">
+          <div class="item"><div class="thumbs" style="background:#1fb755;">💬</div>WhatsApp<div class="poin">250</div></div>
+          <div class="item"><div class="thumbs" style="background:#962fbf;">📷</div>Instagram<div class="poin">200</div></div>
+          <div class="item"><div class="thumbs" style="background:#1d4ed8;">⚔️</div>Mobile Legends<div class="poin">500</div></div>
+          <div class="item"><div class="thumbs" style="background:#33691e;">🧱</div>Minecraft<div class="poin">420</div></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>📜 Aktivitas Terbaru</h3>
+        <div class="baris"><div class="dot"></div>superadmin membuat kode top-up<div class="waktu">2 mnt</div></div>
+        <div class="baris"><div class="dot"></div>Pemain menyelesaikan misi<div class="waktu">10 mnt</div></div>
+        <div class="baris"><div class="dot"></div>Pemain mengirim pesan livechat<div class="waktu">15 mnt</div></div>
+        <div class="baris"><div class="dot"></div>superadmin mengaktifkan survey<div class="waktu">1 jam</div></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

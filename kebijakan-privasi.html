@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <script src="demo-api.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kebijakan Privasi — Digital Turbine.com</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="images/logo-huruf-3.svg" type="image/svg+xml">
+    <style>
+        .kp-wrap {
+            max-width: 900px;   /* sejajar dengan lebar footer */
+            margin: 34px auto 50px;
+            background: #191922;
+            border: 1px solid #2c2c38;
+            border-radius: 20px;
+            padding: 38px 34px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+        }
+        .kp-kembali {
+            display: inline-flex; align-items: center; gap: 6px;
+            color: #9a9ab0; text-decoration: none; font-size: 0.88em;
+            margin-bottom: 18px; transition: color .15s ease;
+        }
+        .kp-kembali:hover { color: #ff8b23; }
+        .kp-hero { text-align: center; margin-bottom: 30px; }
+        .kp-hero h1 {
+            font-size: 1.6em; color: #fff; margin-bottom: 8px;
+            background: linear-gradient(90deg, #ff5c5c, #ff8b23);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .kp-hero p { color: #9a9ab0; font-size: 0.85em; }
+        .kp-hero .kp-diperbarui {
+            display: inline-block; margin-top: 10px; padding: 5px 14px;
+            border-radius: 999px; background: #1f1f2b; border: 1px solid #2e2e3c;
+            color: #9a9ab0; font-size: 0.75em;
+        }
+
+        .kp-blok {
+            background: #1f1f2b; border: 1px solid #2e2e3c;
+            border-radius: 14px; padding: 20px 22px; margin-bottom: 14px;
+        }
+        .kp-blok h2 {
+            color: #ff8b23; font-size: 1em; margin-bottom: 10px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .kp-blok p { color: #b9b9c5; font-size: 0.86em; line-height: 1.8; margin-bottom: 8px; }
+        .kp-blok ul { margin: 6px 0 8px; padding-left: 22px; }
+        .kp-blok li { color: #b9b9c5; font-size: 0.86em; line-height: 1.75; margin-bottom: 5px; }
+        .kp-blok b, .kp-blok strong { color: #ffb35c; }
+
+        .kp-penting {
+            background: rgba(255, 139, 35, 0.08); border: 1px dashed rgba(255, 139, 35, 0.45);
+            border-radius: 12px; padding: 14px 18px; margin-top: 10px;
+        }
+        .kp-penting p { color: #d8cfa8; margin: 0; }
+
+        .kp-kontak {
+            margin-top: 24px; padding: 20px 22px; text-align: center;
+            background: #1f1f2b; border: 1px solid #2e2e3c; border-radius: 14px;
+        }
+        .kp-kontak h2 { color: #fff; font-size: 1em; margin-bottom: 6px; }
+        .kp-kontak p { color: #9a9ab0; font-size: 0.85em; margin-bottom: 12px; }
+        .kp-kontak a {
+            display: inline-flex; align-items: center; gap: 8px; margin: 4px 6px 0;
+            padding: 11px 24px; border-radius: 999px; text-decoration: none;
+            font-weight: 700; font-size: 0.9em; transition: transform .15s ease, filter .15s ease;
+        }
+        .kp-kontak a:hover { transform: translateY(-2px); filter: brightness(1.08); }
+        .kp-cta-wa { background: #25d366; color: #fff; }
+        .kp-cta-mail { background: #232332; color: #e8e8f0; border: 1px solid #3a3a4a; }
+
+        @media (max-width: 640px) {
+            .kp-wrap { margin: 18px 12px 34px; padding: 26px 18px; }
+            .kp-hero h1 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <main class="kp-wrap">
+        <a href="index.html" class="kp-kembali">← Kembali ke halaman survey</a>
+
+        <div class="kp-hero">
+            <h1>Kebijakan Privasi</h1>
+            <p>Digital Turbine.com — Perusahaan Pengembang Aplikasi &amp; Software</p>
+            <span class="kp-diperbarui" id="kp-tanggal">🗓️ Terakhir diperbarui: 01 Desember 2026</span>
+        </div>
+
+        <div id="kp-isi">
+        <!-- PRIV-MULAI -->
+        <div class="kp-blok">
+            <h2>1. 📄 Pendahuluan</h2>
+            <p><b>Digital Turbine.com</b> ("Perusahaan") menghargai privasi setiap pengguna. Kebijakan Privasi ini menjelaskan data apa yang kami kumpulkan, mengapa kami mengumpulkannya, bagaimana kami menggunakannya, serta hak-hak Anda — berlaku untuk situs, layanan pengembangan aplikasi &amp; software, dan <b>platform survey panelis</b> kami.</p>
+            <p>Dengan menggunakan layanan kami, Anda menyetujui praktik yang dijelaskan dalam kebijakan ini.</p>
+        </div>
+
+        <div class="kp-blok">
+            <h2>2. 📥 Data yang Kami Kumpulkan</h2>
+            <ul>
+                <li><b>Data pendaftaran akun</b>: nama lengkap, nama pengguna, alamat email, nomor HP — digunakan untuk verifikasi melalui kode OTP.</li>
+                <li><b>Kata sandi</b>: disimpan dalam bentuk yang tidak dapat dibaca langsung oleh pihak manapun.</li>
+                <li><b>Data aktivitas panelis</b>: riwayat survey yang dikerjakan, tingkatan, progres penyelesaian, dan saldo poin.</li>
+                <li><b>Data teknis</b>: preferensi bahasa, sesi masuk, dan pengaturan tampilan yang tersimpan di perangkat Anda.</li>
+            </ul>
+            <p>Kami <b>tidak mengumpulkan</b> data kartu kredit, data sensitif lain, atau memindai informasi dari perangkat Anda di luar yang diperlukan layanan.</p>
+        </div>
+
+        <div class="kp-blok">
+            <h2>3. ⚙️ Cara Kami Menggunakan Data</h2>
+            <ul>
+                <li>Mengelola akun dan <b>verifikasi identitas</b> (OTP email &amp; WhatsApp).</li>
+                <li>Mengoperasikan <b>platform survey</b>: penentuan survey, pencatatan riwayat, dan pengelolaan poin.</li>
+                <li><b>Komunikasi</b>: menjawab pertanyaan, notifikasi aktivasi survey, dan pemberitahuan layanan.</li>
+                <li><b>Keamanan</b>: mendeteksi penyalahgunaan, manipulasi sistem, dan melindungi akun pengguna.</li>
+                <li><b>Penyempurnaan layanan</b>: memahami fitur yang paling dibutuhkan (secara agregat &amp; anonim).</li>
+            </ul>
+        </div>
+
+        <div class="kp-blok">
+            <h2>4. ⚖️ Dasar Pengumpulan Data</h2>
+            <p>Kami memproses data berdasarkan: <b>persetujuan Anda</b> (saat mendaftar), <b>pelaksanaan layanan</b> yang Anda gunakan, dan <b>kewajiban hukum</b> yang berlaku di Republik Indonesia.</p>
+        </div>
+
+        <div class="kp-blok">
+            <h2>5. 🤝 Berbagi Data dengan Pihak Ketiga</h2>
+            <ul>
+                <li>Kami <b>tidak menjual atau menyewakan</b> data pribadi Anda kepada siapa pun.</li>
+                <li>Data dapat dibagikan secara terbatas kepada <b>penyedia layanan pendukung</b>: layanan hosting/server, layanan pengiriman OTP (email &amp; WhatsApp), semata-mata untuk menjalankan layanan.</li>
+                <li>Pengungkapan kepada aparat berwenang hanya jika <b>diwajibkan oleh hukum</b>.</li>
+                <li>Hasil agregat survey dapat dibagikan kepada <b>klien pengembangan</b> dalam bentuk yang tidak mengidentifikasi panelis secara pribadi.</li>
+            </ul>
+        </div>
+
+        <div class="kp-blok">
+            <h2>6. 🗄️ Penyimpanan &amp; Keamanan</h2>
+            <ul>
+                <li>Data tersimpan di <b>server yang dikelola Perusahaan</b> dengan akses terbatas.</li>
+                <li>Kami menerapkan langkah teknis &amp; organisasi yang wajar: pembatasan akses, pencatatan aktivitas admin, dan pemantauan penyalahgunaan.</li>
+                <li>Meskipun demikian, <b>tidak ada sistem yang 100% aman</b> — mohon jaga kerahasiaan kata sandi Anda dan laporkan segera bila terdapat aktivitas mencurigakan.</li>
+            </ul>
+        </div>
+
+        <div class="kp-blok">
+            <h2>7. 🍪 Cookie &amp; Penyimpanan Lokal</h2>
+            <ul>
+                <li>Kami menggunakan <b>penyimpanan lokal browser (localStorage)</b> untuk: sesi masuk, preferensi bahasa, dan data sementara tampilan.</li>
+                <li>Penyimpanan ini <b>tidak digunakan untuk pelacakan iklan</b> atau dibagikan ke situs lain.</li>
+                <li>Anda dapat menghapusnya kapan saja melalui pengaturan browser (data sesi &amp; preferensi akan diatur ulang).</li>
+            </ul>
+        </div>
+
+        <div class="kp-blok">
+            <h2>8. ✅ Hak-Hak Anda</h2>
+            <ul>
+                <li><b>Akses</b> — meminta informasi data pribadi yang kami simpan tentang Anda.</li>
+                <li><b>Koreksi</b> — meminta perbaikan data yang tidak akurat.</li>
+                <li><b>Penghapusan</b> — meminta penghapusan akun dan data pribadi Anda.</li>
+                <li><b>Penarikan persetujuan</b> — berhenti menggunakan layanan kapan saja.</li>
+            </ul>
+            <p>Permintaan dapat disampaikan melalui kanal kontak di bawah; kami memproses dalam waktu yang wajar.</p>
+        </div>
+
+        <div class="kp-blok">
+            <h2>9. 🧒 Data Anak-Anak</h2>
+            <p>Layanan kami <b>tidak ditujukan untuk anak di bawah 13 tahun</b>. Kami tidak dengan sengaja mengumpulkan data anak-anak. Bila Anda meyakini ada akun anak-anak di platform kami, laporkan kepada kami untuk segera dihapus.</p>
+        </div>
+
+        <div class="kp-blok">
+            <h2>10. ⏳ Retensi Data</h2>
+            <p>Data akun dan aktivitas disimpan selama akun aktif atau sesuai kebutuhan operasional. Setelah akun dihapus, data pribadi terkait akan dihapus dari sistem aktif, kecuali yang wajib disimpan oleh hukum.</p>
+        </div>
+
+        <div class="kp-blok">
+            <h2>11. 🔄 Perubahan Kebijakan</h2>
+            <p>Kebijakan Privasi ini dapat diperbarui sewaktu-waktu mengikuti perkembangan layanan dan peraturan. Versi terbaru selalu tersedia di halaman ini beserta tanggal pembaruannya.</p>
+        </div>
+
+        <div class="kp-blok">
+            <h2>12. 📬 Hubungi Kami</h2>
+            <p>Pertanyaan, permintaan akses/koreksi/penghapusan data, atau keluhan privasi — silakan hubungi kami melalui kanal di bawah ini.</p>
+        </div>
+        <!-- PRIV-AKHIR -->
+        </div><!-- /kp-isi -->
+
+        <div class="kp-kontak">
+            <h2>📞 Kontak Privasi</h2>
+            <p>Petugas kami siap membantu urusan data pribadi Anda.</p>
+            <a href="https://wa.me/6281234567890" target="_blank" rel="noopener" class="kp-cta-wa">💬 WhatsApp</a>
+            <a href="mailto:kontak@digitalturbine.example" class="kp-cta-mail">✉️ Email</a>
+        </div>
+    </main>
+
+    <script>
+    (function() {
+        fetch('/api/konten', { headers: { 'ngrok-skip-browser-warning': 'true' } })
+            .then(function(r) { return r.json(); })
+            .then(function(k) {
+                if (!k || !k.privasi || !k.privasi.trim()) return;
+                const isi = document.getElementById('kp-isi');
+                if (isi && k.privasi.trim()) isi.innerHTML = k.privasi;
+                if (k.tanggalPrivasi) {
+                    const t = document.getElementById('kp-tanggal');
+                    if (t) t.textContent = '🗓️ Terakhir diperbarui: ' + k.tanggalPrivasi;
+                }
+            })
+            .catch(function() { /* pakai konten bawaan */ });
+    })();
+    </script>
+
+    <!-- ===== Footer Situs ===== -->
+    <footer class="situs-footer">
+        <div class="sponsor-strip">
+            <p class="sponsor-judul">Didukung oleh teknologi &amp; platform terbaik dunia</p>
+            <div class="sponsor-grid">
+                <span class="sponsor-item"><img src="images/sponsor/unreal-engine.png" alt="Unreal Engine" title="Unreal Engine"></span>
+                <span class="sponsor-item"><img src="images/sponsor/nvidia.png" alt="Nvidia" title="Nvidia"></span>
+                <span class="sponsor-item"><img src="images/sponsor/qualcomm.png" alt="Qualcomm" title="Qualcomm"></span>
+                <span class="sponsor-item"><img src="images/sponsor/amd.png" alt="AMD" title="AMD"></span>
+                <span class="sponsor-item"><img src="images/sponsor/crytek.png" alt="Crytek" title="Crytek"></span>
+                <span class="sponsor-item"><img src="images/sponsor/roblox.png" alt="Roblox" title="Roblox"></span>
+                <span class="sponsor-item"><img src="images/sponsor/electronic-arts.png" alt="Electronic Arts" title="Electronic Arts"></span>
+                <span class="sponsor-item"><img src="images/sponsor/microsoft.png" alt="Microsoft" title="Microsoft"></span>
+                <span class="sponsor-item"><img src="images/sponsor/google.png" alt="Google" title="Google"></span>
+                <span class="sponsor-item"><img src="images/sponsor/apple.png" alt="Apple" title="Apple"></span>
+                <span class="sponsor-item"><img src="images/sponsor/android.png" alt="Android" title="Android"></span>
+            </div>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <img src="images/logo-pil.svg" alt="Digital Turbine.com" class="footer-logo">
+                <p class="footer-tag">Platform survey & pengumpulan poin yang adil — selesaikan survey, kumpulkan poin, tukar dengan hadiah.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navigasi</h4>
+                <a href="index.html">Beranda</a>
+                <a href="login.html">Masuk / Daftar</a>
+                <a href="cara-kerja.html">Cara Kerja</a>
+                <a href="riwayat.html">Riwayat Pengerjaan</a>
+            </div>
+            <div class="footer-col">
+                <h4>Perusahaan</h4>
+                <a href="tentang-kami.html">Tentang Kami</a>
+                <a href="faq.html">FAQ</a>
+                <a href="#">Hubungi Kami</a>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <a href="syarat-ketentuan.html">Syarat & Ketentuan</a>
+                <a href="kebijakan-privasi.html">Kebijakan Privasi</a>
+                <a href="kebijakan-poin.html">Kebijakan Poin</a>
+            </div>
+        </div>
+
+        <div class="footer-bawah">
+            <p>© 2026 Digital Turbine.com. All rights reserved.</p>
+            <p class="footer-tautan">
+                <a href="syarat-ketentuan.html">Terms of Service</a> | <a href="kebijakan-privasi.html">Privacy Policy</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

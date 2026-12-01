@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <script src="demo-api.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 Digital Turbine.com</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="images/logo-huruf-3.svg" type="image/svg+xml">
+</head>
+<body>
+    <!-- ===== Login Pemain ===== -->
+    <div id="pemain-login" class="pemain-login hidden">
+        <div class="pemain-card">
+            <img src="images/logo-icon.svg" alt="" class="pemain-logo">
+            <h2>Selamat Datang</h2>
+            <p class="pemain-sub">Masuk untuk ikut survey &amp; kumpulkan poin</p>
+            <form id="pemain-form">
+                <input type="text" id="pemain-user" placeholder="Nama pengguna" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false">
+                <input type="password" id="pemain-pass" placeholder="Kata sandi" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false">
+                <p id="pemain-error" class="hidden"></p>
+                <button type="submit" class="pemain-btn">Masuk</button>
+                <button type="button" id="pemain-tamu" class="pemain-btn pemain-btn-tamu">Main sebagai Tamu</button>
+            </form>
+            </script>
+            <div class="pemain-demo-hint">Akun demo: <code>pemain-demo</code> / <code>demo123</code></div>
+        </div>
+    </div>
+
+    <div class="game-container">
+        <h1><img src="images/logo-pil.svg" alt="Digital Turbine.com" class="game-logo"></h1>
+        <div class="bahasa-row">
+            <span class="bahasa-ikon">🌐</span>
+            <select id="pilih-bahasa" aria-label="Pilih bahasa"></select>
+        </div>
+        <div id="pemain-bar" class="pemain-bar hidden">
+            👋 <span data-i18n="halo">Halo,</span> <strong id="pemain-nama"></strong>
+            <button type="button" id="pemain-keluar" title="Keluar" data-i18n="keluar">Keluar</button>
+        </div>
+        <div class="points-bar">
+            <span class="points-item">💰 <span data-i18n="saldo_poin">Saldo Poin:</span> <strong id="points">0</strong></span>
+            <span class="points-item">🔥 <span data-i18n="beruntun">Beruntun:</span> <strong id="streak">0</strong></span>
+            <span class="points-item">📋 <span data-i18n="tingkatan">Tingkatan:</span> <strong id="tier-now">—</strong></span>
+        </div>
+
+        <!-- Riwayat Pengerjaan (tampil live) -->
+        <div id="riwayat-box" class="riwayat-box">
+            <div class="riwayat-head"><span class="live-dot"></span> <span data-i18n="riwayat_judul">Riwayat Pengerjaan</span></div>
+            <ul id="riwayat-list" class="riwayat-list"></ul>
+        </div>
+        <div class="topup-row">
+            <input type="text" id="topup-code" placeholder="Masukkan kode top-up (DT-XXXX-XXXX)" autocomplete="off" data-i18n-ph="topup_ph">
+            <button id="topup-btn" data-i18n="tukar_poin">Tukar Poin</button>
+        </div>
+        <!-- LAYAR 1: Pilih Tingkatan Panelis -->
+        <div id="view-gelar" class="view">
+            <h2 class="step-title" data-i18n="pilih_tingkatan">🏆 Pilih Tingkatan Panelismu</h2>
+            <p id="game-sambutan" class="sambutan-pemain hidden"></p>
+            <p class="tier-subtitle"><span data-i18n="tier_sub">Tingkatan panelis tinggi = penyelesaian lebih banyak &amp; lebih sulit, tapi bonus poin lebih besar.</span><br>
+                <strong data-i18n="tier_warn">⚠️ Setelah misi dimulai, tingkatan panelismu terkunci sampai misi selesai.</strong></p>
+            <div class="tier-grid" id="tier-grid"></div>
+        </div>
+
+        <!-- LAYAR 2: Misi (gambar keluar satu per satu) -->
+        <div id="view-game" class="view hidden">
+            <div id="mission-status"></div>
+            <p class="hint-text" data-i18n="hint">Gambar ini muncul untukmu — siap main?</p>
+            <div class="current-image">
+                <img id="current-img" src="" alt="">
+                <div id="badge-overlay" class="badge-overlay hidden">
+                    <span class="bo-star">✦</span>
+                    <span class="bo-nilai" id="badge-nilai">0</span>
+                </div>
+                <p id="current-label"></p>
+            </div>
+            <button id="submit-button" disabled data-i18n="pilih_dulu">Pilih Tingkatan Dulu</button>
+            <div id="result-message" class="hidden"></div>
+        </div>
+
+        <!-- LAYAR 3: Misi Selesai -->
+        <div id="view-done" class="view hidden">
+            <h2 class="step-title" data-i18n="selesai_judul">🎉 Misi Selesai!</h2>
+            <div id="mission-summary"></div>
+            <button id="new-mission-btn" class="submit-style" data-i18n="btn_baru">🏆 Pilih Tingkatan Lagi</button>
+        </div>
+
+        <!-- Section Promosi -->
+        <section class="promo-section">
+            <img src="images/promo-banner.png" alt="Promo jasa pembuatan aplikasi HP dan software" class="promo-banner">
+            <div class="promo-info">
+                <h3>Butuh Aplikasi atau Software?</h3>
+                <p><strong>Digital Turbine.com</strong> melayani pembuatan aplikasi Android/iOS dan software desktop sesuai kebutuhan bisnis Anda. Gratis konsultasi, revisi sampai puas!</p>
+                <div class="promo-buttons">
+                    <a id="promo-wa" href="https://wa.me/6281234567890" target="_blank" rel="noopener" class="promo-btn promo-btn-wa">💬 WhatsApp</a>
+                    <a id="promo-mail" href="mailto:kontak@digitalturbine.example" class="promo-btn promo-btn-mail">✉️ Email</a>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ===== Footer Situs (gaya situs modern) ===== -->
+    <footer class="situs-footer">
+        <div class="sponsor-strip">
+            <p class="sponsor-judul">Didukung oleh teknologi &amp; platform terbaik dunia</p>
+            <div class="sponsor-grid">
+                <span class="sponsor-item"><img src="images/sponsor/unreal-engine.png" alt="Unreal Engine" title="Unreal Engine"></span>
+                <span class="sponsor-item"><img src="images/sponsor/nvidia.png" alt="Nvidia" title="Nvidia"></span>
+                <span class="sponsor-item"><img src="images/sponsor/qualcomm.png" alt="Qualcomm" title="Qualcomm"></span>
+                <span class="sponsor-item"><img src="images/sponsor/amd.png" alt="AMD" title="AMD"></span>
+                <span class="sponsor-item"><img src="images/sponsor/crytek.png" alt="Crytek" title="Crytek"></span>
+                <span class="sponsor-item"><img src="images/sponsor/roblox.png" alt="Roblox" title="Roblox"></span>
+                <span class="sponsor-item"><img src="images/sponsor/electronic-arts.png" alt="Electronic Arts" title="Electronic Arts"></span>
+                <span class="sponsor-item"><img src="images/sponsor/microsoft.png" alt="Microsoft" title="Microsoft"></span>
+                <span class="sponsor-item"><img src="images/sponsor/google.png" alt="Google" title="Google"></span>
+                <span class="sponsor-item"><img src="images/sponsor/apple.png" alt="Apple" title="Apple"></span>
+                <span class="sponsor-item"><img src="images/sponsor/android.png" alt="Android" title="Android"></span>
+            </div>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <img src="images/logo-pil.svg" alt="Digital Turbine.com" class="footer-logo">
+                <p class="footer-tag">Platform survey & pengumpulan poin yang adil — selesaikan survey, kumpulkan poin, tukar dengan hadiah.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navigasi</h4>
+                <a href="index.html">Beranda</a>
+                <a href="login.html">Masuk / Daftar</a>
+                <a href="index.html">Pilih Tingkatan</a>
+                <a href="cara-kerja.html">Cara Kerja</a>
+                <a href="riwayat.html">Riwayat Pengerjaan</a>
+            </div>
+            <div class="footer-col">
+                <h4>Perusahaan</h4>
+                <a href="tentang-kami.html">Tentang Kami</a>
+                <a href="faq.html">FAQ</a>
+                <a href="#">Hubungi Kami</a>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <a href="syarat-ketentuan.html">Syarat & Ketentuan</a>
+                <a href="kebijakan-privasi.html">Kebijakan Privasi</a>
+                <a href="kebijakan-poin.html">Kebijakan Poin</a>
+            </div>
+            
+        </div>
+
+        <div class="footer-bawah">
+            <p>© 2026 Digital Turbine.com. All rights reserved.</p>
+            <p class="footer-tautan">
+                <a href="#">Terms of Service</a> | <a href="kebijakan-privasi.html">Privacy Policy</a>
+            </p>
+        </div>
+    </footer>
+    <!-- ===== Widget Livechat ===== -->
+    <div id="chat-widget">
+        <div id="chat-panel" class="hidden">
+            <div class="chat-head"><span>💬 Livechat</span><span id="chat-min" title="Perkecil">—</span></div>
+            <div id="chat-messages"></div>
+            <form id="chat-send">
+                <input type="text" id="chat-text" placeholder="Tulis pesan..." autocomplete="off">
+                <button type="submit">Kirim</button>
+            </form>
+        </div>
+        <button id="chat-toggle" title="Livechat">💬</button>
+    </div>
+
+<script>
+(function() {
+    var daftar = ['errortrap.js', 'points-codes.js', 'images/config.js', 'bahasa.js', 'script.js'];
+    var antiCache = '?v=' + Date.now();   // paksa muat versi terbaru, bukan cache
+    function viaTag(src) {
+        return new Promise(function(res) {
+            var s = document.createElement('script');
+            s.src = src + antiCache;
+            s.onload = s.onerror = res;
+            document.head.appendChild(s);
+        });
+    }
+    function viaFetch(src) {
+        return fetch(src + antiCache, { headers: { 'ngrok-skip-browser-warning': 'true' } })
+            .then(function(r) { return r.text(); })
+            .then(function(kode) {
+                if (/^\s*</.test(kode)) throw new Error('halaman peringatan');
+                if (src.indexOf('config.js') !== -1 || src.indexOf('points-codes.js') !== -1) {
+                    kode = kode.replace(/^const /gm, 'var ');
+                }
+                (0, eval)(kode + String.fromCharCode(10) + '//# sourceURL=' + src);
+            });
+    }
+    async function jalankan() {
+        for (var i = 0; i < daftar.length; i++) {
+            try { await viaFetch(daftar[i]); }
+            catch (e) { await viaTag(daftar[i]); }
+        }
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function() { jalankan(); });
+    } else {
+        jalankan();
+    }
+})();
+</script>
+<script>
+// Mode demo: semua akses HARUS melalui akun (Masuk/Daftar di login.html).
+// Tanpa sesi → dialihkan ke halaman login. Tidak ada lagi pintu pintas.
+(function() {
+    window.__pemainSiap = true;
+    var overlay = document.getElementById('pemain-login');
+    var bar = document.getElementById('pemain-bar');
+    if (!overlay || !bar) return;
+
+    function tampilkanPemain() {
+        var data = null;
+        try { data = JSON.parse(localStorage.getItem('dt_pemain') || 'null'); } catch (e) { data = null; }
+        var nama = (data && data.nama) || null;
+        if (!nama) {
+            // Tidak ada sesi → ke halaman login (Masuk/Daftar)
+            window.location.href = 'login.html';
+            return;
+        }
+        // Pastikan username tersimpan (dibutuhkan untuk survey khusus per user)
+        if (data && !data.username) {
+            try {
+                var akun = JSON.parse(localStorage.getItem('dt_pemain_akun') || '[]');
+                var cocok = null;
+                for (var i = 0; i < akun.length; i++) {
+                    if (akun[i].nama === nama) { cocok = akun[i]; break; }
+                }
+                data.username = cocok ? cocok.username : nama.toLowerCase().replace(/\s+/g, '-');
+                localStorage.setItem('dt_pemain', JSON.stringify(data));
+            } catch (e3) {}
+        }
+        overlay.classList.add('hidden');   // halaman login disembunyikan permanen
+        bar.classList.remove('hidden');
+        document.getElementById('pemain-nama').textContent = nama;
+    }
+
+    // Keluar: hapus sesi → kembali ke halaman login
+    var keluar = document.getElementById('pemain-keluar');
+    if (keluar) keluar.addEventListener('click', function() {
+        try { localStorage.removeItem('dt_pemain'); } catch (e2) {}
+        window.location.href = 'login.html';
+    });
+
+    tampilkanPemain();
+})();
+</script>
+</body>
+</html>

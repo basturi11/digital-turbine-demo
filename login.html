@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <script src="demo-api.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk / Daftar — Digital Turbine.com</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="auth.css">
+    <link rel="icon" href="images/logo-huruf-3.svg" type="image/svg+xml">
+    <style>
+        .lg-tab {
+            display: flex;
+            background: #f0f1f6;
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 18px;
+        }
+        .lg-tab-btn {
+            flex: 1;
+            font-family: inherit;
+            font-size: 0.9em;
+            font-weight: 700;
+            padding: 10px 0;
+            border: none;
+            border-radius: 9px;
+            background: transparent;
+            color: #6b6b80;
+            cursor: pointer;
+            transition: all .18s ease;
+        }
+        .lg-tab-btn.aktif {
+            background: linear-gradient(90deg, #ff0000, #ff8b23);
+            color: #fff;
+            box-shadow: 0 3px 10px rgba(255, 139, 35, 0.35);
+        }
+        .lg-demo {
+            margin-top: 14px;
+            font-size: 0.78em;
+            color: #8a8a9e;
+            text-align: center;
+        }
+        .lg-demo code {
+            background: #eef0f6;
+            padding: 2px 7px;
+            border-radius: 6px;
+            font-size: 0.95em;
+        }
+        .lg-tamu {
+            margin-top: 10px;
+            width: 100%;
+            font-family: inherit;
+            font-size: 0.9em;
+            font-weight: 600;
+            padding: 11px 0;
+            border-radius: 10px;
+            border: 1px solid #d8dbe6;
+            background: #fff;
+            color: #44445c;
+            cursor: pointer;
+            transition: all .15s ease;
+        }
+        .lg-tamu:hover { border-color: #ff8b23; color: #ff8b23; }
+        .auth-back { text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="auth-card">
+        <div class="auth-logo"><img src="images/logo-pil.svg" alt="Logo Digital Turbine.com"></div>
+        <h1>Digital Turbine.com</h1>
+        <p class="auth-sub">Masuk atau buat akun untuk mengikuti survey &amp; mengumpulkan poin</p>
+
+        <div class="lg-tab">
+            <button type="button" class="lg-tab-btn aktif" data-tab="masuk">Masuk</button>
+            <button type="button" class="lg-tab-btn" data-tab="daftar">Daftar</button>
+        </div>
+
+        <!-- ===== TAB MASUK ===== -->
+        <form id="form-masuk" novalidate>
+            <div class="form-group">
+                <label for="m-user">Nama Pengguna</label>
+                <input type="text" id="m-user" placeholder="nama pengguna Anda" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false">
+            </div>
+            <div class="form-group">
+                <label for="m-pass">Kata Sandi</label>
+                <div class="pass-wrap">
+                    <input type="password" id="m-pass" placeholder="kata sandi" autocomplete="current-password">
+                    <button type="button" class="pass-toggle" data-target="m-pass" title="Lihat / sembunyikan">👁️</button>
+                </div>
+            </div>
+            <div id="pesan-masuk" class="auth-msg"></div>
+            <button type="submit" class="auth-btn">Masuk</button>
+        </form>
+
+        <!-- ===== TAB DAFTAR ===== -->
+        <form id="form-daftar" novalidate style="display:none;">
+            <div id="daftar-langkah-1">
+                <div class="form-group">
+                    <label for="d-nama">Nama Lengkap</label>
+                    <input type="text" id="d-nama" placeholder="nama lengkap Anda" autocomplete="name" autocapitalize="words">
+                </div>
+                <div class="form-group">
+                    <label for="d-user">Nama Pengguna</label>
+                    <input type="text" id="d-user" placeholder="untuk masuk nanti" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false">
+                </div>
+                <div class="form-group">
+                    <label for="d-email">Email</label>
+                    <input type="email" id="d-email" placeholder="nama@email.com" autocomplete="email" autocapitalize="none">
+                </div>
+                <div class="form-group">
+                    <label for="d-hp">Nomor HP (WhatsApp)</label>
+                    <input type="tel" id="d-hp" placeholder="081234567890" inputmode="numeric" autocomplete="tel">
+                </div>
+                <div class="form-group">
+                    <label for="d-pass">Kata Sandi</label>
+                    <div class="pass-wrap">
+                        <input type="password" id="d-pass" placeholder="minimal 6 karakter" autocomplete="new-password">
+                        <button type="button" class="pass-toggle" data-target="d-pass" title="Lihat / sembunyikan">👁️</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="d-pass2">Ulangi Kata Sandi</label>
+                    <input type="password" id="d-pass2" placeholder="ulangi kata sandi" autocomplete="new-password">
+                </div>
+                <div id="pesan-daftar" class="auth-msg"></div>
+                <button type="submit" class="auth-btn">📩 Daftar &amp; Kirim Kode OTP</button>
+            </div>
+
+            <div id="daftar-langkah-2" style="display:none;">
+                <p class="otp-info">Kami mengirim <b>2 kode OTP</b> (berlaku 5 menit) ke:</p>
+                <p class="otp-tujuan">📧 <b id="otp-info-email"></b><br>📱 <b id="otp-info-hp"></b></p>
+                <div class="form-group">
+                    <label for="otp-email">Kode OTP Email</label>
+                    <input type="text" id="otp-email" maxlength="6" inputmode="numeric" placeholder="6 digit" autocomplete="one-time-code" style="letter-spacing:6px;font-size:1.2em;text-align:center;">
+                </div>
+                <div class="form-group">
+                    <label for="otp-hp">Kode OTP Nomor HP</label>
+                    <input type="text" id="otp-hp" maxlength="6" inputmode="numeric" placeholder="6 digit" autocomplete="one-time-code" style="letter-spacing:6px;font-size:1.2em;text-align:center;">
+                </div>
+                <div id="pesan-otp" class="auth-msg"></div>
+                <button type="submit" class="auth-btn">✅ Verifikasi &amp; Buat Akun</button>
+                <button type="button" id="otp-kirim-ulang" class="lg-tamu">📤 Kirim ulang OTP (<span id="otp-hitung">60</span> dtk)</button>
+                <button type="button" id="otp-ubah-data" class="lg-tamu">← Ubah data pendaftaran</button>
+                <div id="otp-demo" class="otp-demo-box hidden"></div>
+            </div>
+        </form>
+
+    </div>
+
+    <script>
+    (function() {
+        var AKUN_KEY = 'dt_pemain_akun';
+        var SESSION_KEY = 'dt_pemain';
+
+        // Semai akun demo sekali — ditandai demo:true dan DATANYA TERPISAHKAN
+        // dari user terdaftar (lihat kunci data per-user di script.js).
+        try {
+            if (!localStorage.getItem(AKUN_KEY)) {
+                localStorage.setItem(AKUN_KEY, JSON.stringify([
+                    { username: 'pemain-demo', password: 'demo123', nama: 'Pemain Demo', demo: true }
+                ]));
+            }
+        } catch (e) { /* abaikan */ }
+
+        function akunSemua() {
+            try { return JSON.parse(localStorage.getItem(AKUN_KEY) || '[]') || []; }
+            catch (e) { return []; }
+        }
+        function simpanAkun(daftar) {
+            try { localStorage.setItem(AKUN_KEY, JSON.stringify(daftar)); } catch (e) {}
+        }
+
+        // ===== Sinkronisasi ke server: akun dari perangkat mana pun terlihat di admin =====
+        function dataServer() {
+            return fetch('/api/data', { headers: { 'ngrok-skip-browser-warning': 'true' } })
+                .then(function(r) { return r.json(); })
+                .catch(function() { return null; });
+        }
+        function kirimDaftarServer(u, p, nama, daftarUlang, sinkron) {
+            return fetch('/api/akun-daftar', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': 'true' },
+                body: JSON.stringify({
+                    username: u, password: p, nama: nama,
+                    daftarUlang: daftarUlang === true,
+                    sinkron: sinkron === true   // kiriman sinkronisasi ≠ pendaftaran disengaja
+                })
+            }).then(function(r) { return r.json(); }).catch(function() { return null; });
+        }
+        function masukSession(akun) {
+            try {
+                localStorage.setItem(SESSION_KEY, JSON.stringify({
+                    nama: akun.nama || akun.username,
+                    username: akun.username
+                }));
+            } catch (e) {}
+            window.location.href = 'index.html';
+        }
+        function pesan(id, teks, jenis) {
+            var el = document.getElementById(id);
+            el.textContent = teks;
+            el.className = 'auth-msg show ' + (jenis || 'error');
+        }
+        function bersihPesan(id) {
+            var el = document.getElementById(id);
+            el.textContent = '';
+            el.className = 'auth-msg';
+        }
+
+        // Sinkronisasi dua arah saat halaman dibuka:
+        // akun lama milik perangkat ini dikirim ke server, akun server diambil.
+        dataServer().then(function(d) {
+            if (!d || !Array.isArray(d.akun)) return;
+            var dihapus = (d.dihapus || []).map(function(x) { return String(x).toLowerCase(); });
+            var lokal = akunSemua().filter(function(a) {
+                return dihapus.indexOf(String(a.username).toLowerCase()) === -1;   // buang yang dihapus admin
+            });
+            var petaS = {};
+            d.akun.forEach(function(a) { petaS[String(a.username).toLowerCase()] = true; });
+            var petaL = {};
+            lokal.forEach(function(a) { petaL[String(a.username).toLowerCase()] = true; });
+            var adaPerubahan = false;
+            lokal.forEach(function(a) {
+                if (!petaS[String(a.username).toLowerCase()]) {
+                    kirimDaftarServer(a.username, a.password, a.nama || a.username, false, true);   // sinkron
+                    adaPerubahan = true;
+                }
+            });
+            d.akun.forEach(function(a) {
+                if (!petaL[String(a.username).toLowerCase()]) { lokal.push(a); adaPerubahan = true; }
+            });
+            if (adaPerubahan) simpanAkun(lokal);
+        });
+
+        // ===== Tab Masuk / Daftar =====
+        var tabBtn = document.querySelectorAll('.lg-tab-btn');
+        tabBtn.forEach(function(b) {
+            b.addEventListener('click', function() {
+                tabBtn.forEach(function(x) { x.classList.remove('aktif'); });
+                b.classList.add('aktif');
+                var tab = b.getAttribute('data-tab');
+                document.getElementById('form-masuk').style.display = tab === 'masuk' ? '' : 'none';
+                document.getElementById('form-daftar').style.display = tab === 'daftar' ? '' : 'none';
+            });
+        });
+        // Buka tab Daftar jika diarahkan (#daftar)
+        if (window.location.hash === '#daftar') {
+            document.querySelector('.lg-tab-btn[data-tab="daftar"]').click();
+        }
+
+        // ===== Lihat / sembunyikan sandi =====
+        document.querySelectorAll('.pass-toggle').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                var t = document.getElementById(btn.getAttribute('data-target'));
+                t.type = t.type === 'password' ? 'text' : 'password';
+            });
+        });
+
+        // ===== MASUK =====
+        document.getElementById('form-masuk').addEventListener('submit', function(e) {
+            e.preventDefault();
+            bersihPesan('pesan-masuk');
+            var u = document.getElementById('m-user').value.trim().toLowerCase();
+            var p = document.getElementById('m-pass').value;
+            if (!u) { pesan('pesan-masuk', 'Isi nama pengguna Anda.'); return; }
+            if (!p) { pesan('pesan-masuk', 'Isi kata sandi Anda.'); return; }
+
+            var akun = null;
+            akunSemua().forEach(function(a) {
+                if (String(a.username).toLowerCase() === u && a.password === p) akun = a;
+            });
+            if (!akun) {
+                // Tidak ada di perangkat ini — cari di data terpusat server
+                // (akun yang mendaftar dari HP/perangkat lain tetap bisa masuk)
+                dataServer().then(function(d) {
+                    var temuan = null;
+                    if (d && Array.isArray(d.akun)) {
+                        d.akun.forEach(function(a) {
+                            if (String(a.username).toLowerCase() === u && a.password === p) temuan = a;
+                        });
+                    }
+                    if (temuan) {
+                        var daftar = akunSemua();
+                        var sudah = daftar.some(function(a) { return String(a.username).toLowerCase() === u; });
+                        if (!sudah) daftar.push(temuan);
+                        simpanAkun(daftar);
+                        masukSession(temuan);
+                    } else {
+                        pesan('pesan-masuk', 'Nama pengguna atau kata sandi salah. Belum punya akun? Daftar dulu ya.');
+                    }
+                });
+                return;
+            }
+            masukSession(akun);
+        });
+
+        // ===== DAFTAR (2 langkah: data → OTP email & HP) =====
+        var uPending = '';
+        var timerHitung = null;
+
+        function keLangkah(n) {
+            document.getElementById('daftar-langkah-1').style.display = n === 1 ? '' : 'none';
+            document.getElementById('daftar-langkah-2').style.display = n === 2 ? '' : 'none';
+        }
+
+        function mulaiHitungMundur() {
+            var sisa = 60;
+            var tombol = document.getElementById('otp-kirim-ulang');
+            tombol.disabled = true;
+            document.getElementById('otp-hitung').textContent = sisa;
+            if (timerHitung) clearInterval(timerHitung);
+            timerHitung = setInterval(function() {
+                sisa--;
+                document.getElementById('otp-hitung').textContent = Math.max(0, sisa);
+                if (sisa <= 0) { clearInterval(timerHitung); tombol.disabled = false; }
+            }, 1000);
+        }
+
+        var lewatiEmail = false, lewatiHp = false;
+
+        function tampilkanOtpDemo(hasil) {
+            var kotak = document.getElementById('otp-demo');
+            lewatiEmail = !!hasil.lewatiEmail;
+            lewatiHp = !!hasil.lewatiHp;
+            // Kanal tanpa gateway disembunyikan (verifikasi otomatis lolos di server)
+            document.getElementById('otp-email').closest('.form-group').style.display = lewatiEmail ? 'none' : '';
+            document.getElementById('otp-hp').closest('.form-group').style.display = lewatiHp ? 'none' : '';
+            document.getElementById('otp-info-email').parentElement.childNodes.forEach(function(n) {
+                if (n.nodeType === 3 && n.textContent.indexOf('📧') === 0) n.textContent = lewatiEmail ? '' : '📧 ';
+            });
+            if (hasil.demoEmail && hasil.demoHp) {
+                kotak.innerHTML = '<b>🧪 Mode pengujian</b> (gateway email/WhatsApp belum diatur):<br>' +
+                    '📧 Kode OTP Email: <b>' + hasil.otpEmailDemo + '</b><br>' +
+                    '📱 Kode OTP HP: <b>' + hasil.otpHpDemo + '</b>';
+            } else if (hasil.demoEmail) {
+                kotak.innerHTML = '<b>🧪 Mode pengujian</b> (gateway email belum diatur):<br>📧 Kode OTP Email: <b>' + hasil.otpEmailDemo + '</b>';
+            } else if (hasil.demoHp) {
+                kotak.innerHTML = '<b>🧪 Mode pengujian</b> (gateway WhatsApp belum diatur):<br>📱 Kode OTP HP: <b>' + hasil.otpHpDemo + '</b>';
+            } else {
+                kotak.classList.add('hidden');
+                kotak.innerHTML = '';
+                return;
+            }
+            kotak.classList.remove('hidden');
+        }
+
+        document.getElementById('form-daftar').addEventListener('submit', function(e) {
+            e.preventDefault();
+            var langkah2Aktif = document.getElementById('daftar-langkah-2').style.display !== 'none';
+            if (langkah2Aktif) { verifikasiOtp(); return; }
+
+            bersihPesan('pesan-daftar');
+            var nama = document.getElementById('d-nama').value.trim();
+            var u = document.getElementById('d-user').value.trim();
+            var email = document.getElementById('d-email').value.trim();
+            var hp = document.getElementById('d-hp').value.trim();
+            var p = document.getElementById('d-pass').value;
+            var p2 = document.getElementById('d-pass2').value;
+
+            if (nama.length < 2) { pesan('pesan-daftar', 'Isi nama lengkap Anda (minimal 2 huruf).'); return; }
+            if (!/^[a-zA-Z0-9_.-]{3,20}$/.test(u)) {
+                pesan('pesan-daftar', 'Nama pengguna: 3–20 karakter, hanya huruf, angka, titik, garis, atau underscore.');
+                return;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { pesan('pesan-daftar', 'Alamat email tidak valid.'); return; }
+            if (!/^[0-9+]{9,16}$/.test(hp.replace(/[^0-9+]/g, ''))) { pesan('pesan-daftar', 'Nomor HP tidak valid (contoh: 081234567890).'); return; }
+            if (p.length < 6) { pesan('pesan-daftar', 'Kata sandi minimal 6 karakter.'); return; }
+            if (p !== p2) { pesan('pesan-daftar', 'Ulangi kata sandi tidak sama.'); return; }
+
+            var tombol = this.querySelector('.auth-btn');
+            tombol.disabled = true; tombol.textContent = '⏳ Mengirim OTP...';
+
+            fetch('/api/daftar-mulai', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': 'true' },
+                body: JSON.stringify({ nama: nama, username: u, password: p, email: email, hp: hp })
+            })
+            .then(function(r) { return r.json(); })
+            .then(function(hasil) {
+                tombol.disabled = false; tombol.textContent = '📩 Daftar & Kirim Kode OTP';
+                if (!hasil || hasil.ok !== true) {
+                    pesan('pesan-daftar', (hasil && hasil.pesan) || 'Gagal mendaftar — coba lagi.');
+                    return;
+                }
+                uPending = u;
+                document.getElementById('otp-info-email').textContent = email;
+                document.getElementById('otp-info-hp').textContent = hp;
+                document.getElementById('otp-email').value = '';
+                document.getElementById('otp-hp').value = '';
+                bersihPesan('pesan-otp');
+                tampilkanOtpDemo(hasil);
+                keLangkah(2);
+                mulaiHitungMundur();
+            })
+            .catch(function() {
+                tombol.disabled = false; tombol.textContent = '📩 Daftar & Kirim Kode OTP';
+                pesan('pesan-daftar', 'Server tidak dapat dihubungi — coba lagi.');
+            });
+        });
+
+        function verifikasiOtp() {
+            bersihPesan('pesan-otp');
+            var oe = document.getElementById('otp-email').value.trim();
+            var oh = document.getElementById('otp-hp').value.trim();
+            if (lewatiEmail) oe = '';
+            if (lewatiHp) oh = '';
+            if ((!lewatiEmail && oe.length !== 6) || (!lewatiHp && oh.length !== 6)) {
+                pesan('pesan-otp', 'Isi kode OTP (6 digit) pada kolom yang tersedia.');
+                return;
+            }
+
+            var tombol = document.querySelector('#daftar-langkah-2 .auth-btn');
+            tombol.disabled = true; tombol.textContent = '⏳ Memverifikasi...';
+            fetch('/api/daftar-verifikasi', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': 'true' },
+                body: JSON.stringify({ username: uPending, otpEmail: oe, otpHp: oh })
+            })
+            .then(function(r) { return r.json(); })
+            .then(function(hasil) {
+                tombol.disabled = false; tombol.textContent = '✅ Verifikasi & Buat Akun';
+                if (!hasil || hasil.ok !== true) {
+                    pesan('pesan-otp', (hasil && hasil.pesan) || 'Verifikasi gagal.');
+                    return;
+                }
+                var akun = hasil.akun || { username: uPending, nama: uPending };
+                try {
+                    var daftar = akunSemua();
+                    var idx = -1;
+                    daftar.forEach(function(a, i) { if (String(a.username).toLowerCase() === String(akun.username).toLowerCase()) idx = i; });
+                    var entri = { username: akun.username, password: '', nama: akun.nama, demo: false };
+                    if (idx >= 0) daftar[idx] = entri; else daftar.push(entri);
+                    simpanAkun(daftar);
+                } catch (e) { /* abaikan */ }
+                masukSession(akun);
+            })
+            .catch(function() {
+                tombol.disabled = false; tombol.textContent = '✅ Verifikasi & Buat Akun';
+                pesan('pesan-otp', 'Server tidak dapat dihubungi — coba lagi.');
+            });
+        }
+
+        document.getElementById('otp-kirim-ulang').addEventListener('click', function() {
+            bersihPesan('pesan-otp');
+            var tombol = document.getElementById('otp-kirim-ulang');
+            tombol.disabled = true;
+            fetch('/api/daftar-kirim-ulang', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': 'true' },
+                body: JSON.stringify({ username: uPending })
+            })
+            .then(function(r) { return r.json(); })
+            .then(function(hasil) {
+                if (!hasil || hasil.ok !== true) {
+                    pesan('pesan-otp', (hasil && hasil.pesan) || 'Gagal mengirim ulang.');
+                    tombol.disabled = false;
+                    return;
+                }
+                tampilkanOtpDemo(hasil);
+                mulaiHitungMundur();
+            })
+            .catch(function() { tombol.disabled = false; });
+        });
+
+        document.getElementById('otp-ubah-data').addEventListener('click', function() {
+            keLangkah(1);
+        });
+
+
+    })();
+    </script>
+</body>
+</html>
