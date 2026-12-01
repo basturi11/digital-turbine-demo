@@ -1,0 +1,338 @@
+/* ============================================================
+   Halaman Masuk & Daftar — Digital Turbine.inc
+   Tema: gelap + gradasi merah-oranye (selaras halaman game)
+   ============================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #16101c 0%, #1c1218 55%, #241410 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    color: #f2f2f6;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Dekorasi langit: bohlam gradasi + bintang kecil */
+body::before,
+body::after {
+    content: '';
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.35;
+    pointer-events: none;
+}
+body::before {
+    width: 420px;
+    height: 420px;
+    background: #ff0000;
+    top: -140px;
+    left: -120px;
+}
+body::after {
+    width: 380px;
+    height: 380px;
+    background: #ff8b23;
+    bottom: -140px;
+    right: -100px;
+}
+
+.auth-card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 420px;
+    background: rgba(27, 27, 38, 0.92);
+    border: 1px solid #3a3a4c;
+    border-radius: 22px;
+    padding: 40px 36px 34px;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(6px);
+}
+
+.auth-logo {
+    text-align: center;
+    margin-bottom: 8px;
+}
+.auth-logo .logo-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 68px;
+    height: 68px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #ff0000 0%, #ff8b23 100%);
+    font-size: 34px;
+    box-shadow: 0 8px 24px rgba(255, 90, 20, 0.4);
+}
+
+.auth-card h1 {
+    text-align: center;
+    font-size: 1.6em;
+    font-weight: 700;
+    margin-bottom: 4px;
+    background: linear-gradient(90deg, #ff5c5c, #ff8b23);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.auth-sub {
+    text-align: center;
+    color: #9a9ab0;
+    font-size: 0.92em;
+    margin-bottom: 26px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.85em;
+    font-weight: 500;
+    color: #c9c9da;
+    margin-bottom: 6px;
+}
+
+.form-group input {
+    width: 100%;
+    background: #26262f;
+    border: 2px solid #3a3a4c;
+    color: #fff;
+    border-radius: 14px;
+    padding: 13px 16px;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.form-group input:focus {
+    border-color: #ff8b23;
+    box-shadow: 0 0 0 4px rgba(255, 139, 35, 0.15);
+}
+.form-group input::placeholder { color: #6d6d82; }
+
+/* Kotak sandi + tombol lihat/sembunyikan */
+.pass-wrap { position: relative; }
+.pass-wrap input { padding-right: 52px; }
+.pass-toggle {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #8a8a9e;
+    cursor: pointer;
+    font-size: 17px;
+    padding: 6px;
+    border-radius: 8px;
+}
+.pass-toggle:hover { color: #ff8b23; }
+
+.hint {
+    font-size: 0.78em;
+    color: #7c7c92;
+    margin-top: 5px;
+}
+
+/* Baris kekuatan sandi */
+.strength-bar {
+    height: 5px;
+    background: #33333f;
+    border-radius: 4px;
+    margin-top: 8px;
+    overflow: hidden;
+}
+.strength-bar span {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 4px;
+    background: #ff4d4d;
+    transition: width 0.25s ease, background 0.25s ease;
+}
+
+/* Baris setuju & lupa sandi */
+.agree-row,
+.forgot-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 4px 0 18px;
+    font-size: 0.85em;
+}
+.agree-row {
+    gap: 8px;
+    align-items: flex-start;
+}
+.agree-row input {
+    width: auto;
+    margin-top: 3px;
+    accent-color: #ff8b23;
+}
+.agree-row label { color: #b9b9ca; }
+.agree-row a, .forgot-row a {
+    color: #ff8b23;
+    text-decoration: none;
+    font-weight: 500;
+}
+.agree-row a:hover, .forgot-row a:hover { text-decoration: underline; }
+
+/* Tombol utama */
+.auth-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #ff0000 0%, #ff8b23 100%);
+    color: #fff;
+    border: none;
+    border-radius: 25px;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(255, 90, 20, 0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.auth-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(255, 90, 20, 0.45);
+}
+.auth-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Pemisah "atau" */
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 18px 0;
+    color: #6d6d82;
+    font-size: 0.8em;
+}
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #3a3a4c;
+}
+
+/* Tombol Google (untuk nanti saat Firebase aktif) */
+.google-btn {
+    width: 100%;
+    background: #fff;
+    color: #333;
+    border: none;
+    border-radius: 25px;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: transform 0.15s ease;
+}
+.google-btn:hover { transform: translateY(-2px); }
+.google-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+/* Pesan status / error */
+.auth-msg {
+    margin-top: 14px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-size: 0.86em;
+    display: none;
+}
+.auth-msg.show { display: block; }
+.auth-msg.error {
+    background: rgba(255, 77, 77, 0.12);
+    border: 1px solid rgba(255, 77, 77, 0.4);
+    color: #ff8a8a;
+}
+.auth-msg.info {
+    background: rgba(255, 139, 35, 0.1);
+    border: 1px solid rgba(255, 139, 35, 0.4);
+    color: #ffc08a;
+}
+
+/* Tautan bawah */
+.auth-switch {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.9em;
+    color: #9a9ab0;
+}
+.auth-switch a {
+    color: #ff8b23;
+    font-weight: 600;
+    text-decoration: none;
+}
+.auth-switch a:hover { text-decoration: underline; }
+
+.auth-back {
+    display: block;
+    text-align: center;
+    margin-top: 10px;
+    font-size: 0.82em;
+    color: #7c7c92;
+    text-decoration: none;
+}
+.auth-back:hover { color: #b9b9ca; }
+
+/* Layar kecil */
+@media (max-width: 480px) {
+    .auth-card { padding: 30px 22px 26px; }
+}
+
+/* Logo ikon di halaman masuk/daftar */
+.auth-logo img {
+    width: 200px;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(255, 90, 20, 0.35);
+}
+
+/* ===== Alur OTP (email & HP) ===== */
+.otp-info { color: #555; font-size: 0.82em; margin-bottom: 4px; }
+.otp-tujuan {
+    background: #eef6ff;
+    border: 1px solid #cfe3ff;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 0.85em;
+    color: #1c4a7a;
+    margin-bottom: 14px;
+    text-align: left;
+}
+
+.otp-demo-box {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #fff8e1;
+    border: 1px dashed #f0b429;
+    color: #6b5200;
+    font-size: 0.8em;
+    text-align: left;
+    line-height: 1.6;
+}
+.otp-demo-box b { color: #a06a00; }

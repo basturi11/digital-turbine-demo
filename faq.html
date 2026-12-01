@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <script src="demo-api.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ — Digital Turbine.com</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="images/logo-huruf-3.svg" type="image/svg+xml">
+    <style>
+        .fq-wrap {
+            max-width: 900px;   /* sejajar dengan lebar footer */
+            margin: 34px auto 50px;
+            background: #191922;
+            border: 1px solid #2c2c38;
+            border-radius: 20px;
+            padding: 38px 34px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+        }
+        .fq-kembali {
+            display: inline-flex; align-items: center; gap: 6px;
+            color: #9a9ab0; text-decoration: none; font-size: 0.88em;
+            margin-bottom: 18px; transition: color .15s ease;
+        }
+        .fq-kembali:hover { color: #ff8b23; }
+        .fq-hero { text-align: center; margin-bottom: 26px; }
+        .fq-hero h1 {
+            font-size: 1.7em; color: #fff; margin-bottom: 8px;
+            background: linear-gradient(90deg, #ff5c5c, #ff8b23);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .fq-hero p { color: #b9b9c5; font-size: 0.95em; }
+
+        .fq-cari {
+            width: 100%; box-sizing: border-box;
+            background: #232330; border: 1px solid #3a3a4a;
+            border-radius: 12px; color: #e8e8f0; font-family: inherit;
+            font-size: 0.95em; padding: 13px 18px; margin-bottom: 24px;
+        }
+        .fq-cari:focus { outline: none; border-color: #ff8b23; }
+
+        .fq-kategori { margin-bottom: 26px; }
+        .fq-kategori h2 {
+            color: #ff8b23; font-size: 1.02em; margin-bottom: 12px;
+            display: flex; align-items: center; gap: 8px;
+        }
+
+        details {
+            background: #1f1f2b; border: 1px solid #2e2e3c;
+            border-radius: 12px; margin-bottom: 10px; overflow: hidden;
+        }
+        details[open] { border-color: #ff8b2355; }
+        summary {
+            cursor: pointer; list-style: none;
+            padding: 15px 44px 15px 18px; color: #e8e8f0;
+            font-weight: 600; font-size: 0.92em; position: relative;
+        }
+        summary::-webkit-details-marker { display: none; }
+        summary::after {
+            content: '+'; position: absolute; right: 16px; top: 50%;
+            transform: translateY(-50%); color: #ff8b23;
+            font-size: 1.3em; font-weight: 700; transition: transform .2s ease;
+        }
+        details[open] summary::after { content: '−'; transform: translateY(-50%) rotate(180deg); }
+        .fq-jawab {
+            padding: 0 18px 16px; color: #b9b9c5;
+            font-size: 0.87em; line-height: 1.75; border-top: 1px solid #2e2e3c;
+            padding-top: 12px; margin-top: 0;
+        }
+        .fq-jawab b { color: #ffb35c; }
+
+        .fq-kosong {
+            text-align: center; color: #9a9ab0; font-size: 0.88em;
+            padding: 30px; background: #1f1f2b; border: 1px dashed #33333f;
+            border-radius: 12px; display: none;
+        }
+
+        .fq-cta {
+            margin-top: 28px; padding: 20px 22px; text-align: center;
+            background: #1f1f2b; border: 1px solid #2e2e3c; border-radius: 14px;
+        }
+        .fq-cta h2 { color: #fff; font-size: 1.02em; margin-bottom: 6px; }
+        .fq-cta p { color: #9a9ab0; font-size: 0.85em; margin-bottom: 14px; }
+        .fq-cta a {
+            display: inline-flex; align-items: center; gap: 8px; margin: 4px 6px 0;
+            padding: 11px 24px; border-radius: 999px; text-decoration: none;
+            font-weight: 700; font-size: 0.9em; transition: transform .15s ease, filter .15s ease;
+        }
+        .fq-cta a:hover { transform: translateY(-2px); filter: brightness(1.08); }
+        .fq-cta-wa { background: #25d366; color: #fff; }
+        .fq-cta-mail { background: #232332; color: #e8e8f0; border: 1px solid #3a3a4a; }
+
+        @media (max-width: 640px) {
+            .fq-wrap { margin: 18px 12px 34px; padding: 26px 18px; }
+            .fq-hero h1 { font-size: 1.35em; }
+        }
+    </style>
+</head>
+<body>
+    <main class="fq-wrap">
+        <a href="index.html" class="fq-kembali">← Kembali ke halaman survey</a>
+
+        <div class="fq-hero">
+            <h1>Pertanyaan yang Sering Diajukan (FAQ)</h1>
+            <p>Segala hal tentang layanan pengembangan kami dan platform survey — ketik kata kunci untuk mencari.</p>
+        </div>
+
+        <input type="text" id="fq-cari" class="fq-cari" placeholder="🔍 Cari pertanyaan… (contoh: biaya, garansi, poin)">
+
+        <!-- ===== UMUM ===== -->
+        <div class="fq-kategori" data-kategori="umum">
+            <h2>🏢 Umum</h2>
+            <details>
+                <summary>Apa itu Digital Turbine.com?</summary>
+                <div class="fq-jawab">Digital Turbine.com adalah <b>perusahaan pengembang aplikasi dan software</b>. Kami membangun aplikasi Android &amp; iOS, software desktop, dan sistem bisnis digital — lalu menguji setiap produk melalui platform survey bersama jaringan panelis sebelum dirilis.</div>
+            </details>
+            <details>
+                <summary>Layanan apa saja yang tersedia?</summary>
+                <div class="fq-jawab">Pengembangan <b>aplikasi mobile</b> (Android/iOS), <b>software desktop</b> (Windows/macOS), desain UI/UX, integrasi sistem, pemeliharaan &amp; dukungan, serta konsultasi digital — konsultasi awal <b>gratis</b>.</div>
+            </details>
+            <details>
+                <summary>Apakah melayani klien di luar kota atau luar negeri?</summary>
+                <div class="fq-jawab">Ya. Seluruh proses bisa berjalan <b>jarak jauh</b> — konsultasi, demo, dan penyerahan dilakukan lewat panggilan online, sehingga lokasi bukan kendala.</div>
+            </details>
+        </div>
+
+        <!-- ===== PEMESANAN & BIAYA ===== -->
+        <div class="fq-kategori" data-kategori="pemesanan">
+            <h2>💼 Pemesanan &amp; Biaya</h2>
+            <details>
+                <summary>Bagaimana cara memulai sebuah proyek?</summary>
+                <div class="fq-jawab">Cukup hubungi kami via <b>WhatsApp</b> atau <b>Email</b> (tombol di bawah halaman ini). Alurnya: konsultasi gratis → penawaran &amp; estimasi → kesepakatan → pengerjaan dimulai.</div>
+            </details>
+            <details>
+                <summary>Berapa biaya pembuatan aplikasi atau software?</summary>
+                <div class="fq-jawab">Biaya bergantung pada <b>fitur dan kompleksitas</b> — tidak ada harga tunggal. Setelah konsultasi, kami berikan <b>estimasi biaya &amp; waktu secara gratis</b> sebelum Anda memutuskan apa pun.</div>
+            </details>
+            <details>
+                <summary>Berapa lama waktu pengerjaan?</summary>
+                <div class="fq-jawab">Aplikasi sederhana umumnya <b>2–4 minggu</b>; proyek kompleks disepakati di awal. Anda menerima <b>laporan progres berkala</b> selama pengerjaan.</div>
+            </details>
+            <details>
+                <summary>Bagaimana sistem pembayarannya?</summary>
+                <div class="fq-jawab">Umumnya <b>DP di awal + termin per tahap</b> pekerjaan. Setiap pembayaran diikuti bukti kemajuan yang jelas — transparan dari awal sampai akhir.</div>
+            </details>
+            <details>
+                <summary>Apakah ada garansi setelah serah terima?</summary>
+                <div class="fq-jawab">Ya. Ada <b>masa garansi perbaikan bug</b> sesuai kesepakatan kontrak. Revisi kecil dalam masa garansi tidak dikenakan biaya.</div>
+            </details>
+        </div>
+
+        <!-- ===== TEKNIS ===== -->
+        <div class="fq-kategori" data-kategori="teknis">
+            <h2>🛠️ Teknis</h2>
+            <details>
+                <summary>Teknologi apa yang digunakan?</summary>
+                <div class="fq-jawab">Kami memilih teknologi <b>sesuai kebutuhan proyek</b> — native atau lintas platform untuk mobile, serta stack yang tepat untuk desktop/web. Rekomendasi lengkap diberikan saat konsultasi.</div>
+            </details>
+            <details>
+                <summary>Apakah source code diberikan kepada klien?</summary>
+                <div class="fq-jawab">Ya — <b>source code &amp; dokumentasi</b> diserahkan sesuai kesepakatan kontrak, sehingga Anda sepenuhnya memiliki produk yang dibayar.</div>
+            </details>
+            <details>
+                <summary>Bisakah diintegrasikan dengan sistem yang sudah ada?</summary>
+                <div class="fq-jawab">Bisa. Kami berpengalaman mengintegrasikan dengan <b>API, database, payment gateway, dan sistem internal</b> yang sudah berjalan di bisnis Anda.</div>
+            </details>
+            <details>
+                <summary>Bagaimana keamanan data kami?</summary>
+                <div class="fq-jawab">Kami menerapkan praktik keamanan standar industri, dan <b>NDA (perjanjian kerahasiaan)</b> dapat disiapkan sebelum diskusi proyek.</div>
+            </details>
+        </div>
+
+        <!-- ===== PLATFORM SURVEY & PANELIS ===== -->
+        <div class="fq-kategori" data-kategori="panelis">
+            <h2>📋 Platform Survey &amp; Panelis</h2>
+            <details>
+                <summary>Untuk apa platform survey ini?</summary>
+                <div class="fq-jawab">Setiap aplikasi/software yang kami bangun diuji oleh <b>panelis sungguhan di perangkat nyata</b> sebelum dirilis — memastikan kualitas dari sisi pengguna, bukan hanya dari sisi teknis.</div>
+            </details>
+            <details>
+                <summary>Bagaimana cara menjadi panelis?</summary>
+                <div class="fq-jawab">Daftarkan akun di halaman <b>login/daftar</b> (dengan verifikasi email &amp; nomor HP). Setelah admin meluncurkan survey untuk Anda, halaman survey akan aktif otomatis.</div>
+            </details>
+            <details>
+                <summary>Bagaimana sistem poin panelis bekerja?</summary>
+                <div class="fq-jawab">Setiap survey memiliki nilai poin. Poin dikelola admin melalui <b>kode top-up sekali pakai</b> (format DT-XXXX-XXXX) yang ditukarkan di halaman utama. Semakin tinggi tingkatan panelis, semakin besar keuntungan per survey.</div>
+            </details>
+            <details>
+                <summary>Apakah ikut sebagai panelis berbayar?</summary>
+                <div class="fq-jawab"><b>Tidak — gratis.</b> Mendaftar dan mengikuti survey tidak dikenakan biaya apa pun.</div>
+            </details>
+            <details>
+                <summary>Mengapa survey saya belum aktif?</summary>
+                <div class="fq-jawab">Akses survey <b>diaktifkan oleh admin</b> setelah pengaturan selesai. Halaman survey Anda memeriksa status otomatis setiap 20 detik — begitu diluncurkan, survey langsung terbuka.</div>
+            </details>
+        </div>
+
+        <div class="fq-kosong" id="fq-kosong">🔍 Tidak ada pertanyaan yang cocok dengan pencarian Anda.<br>Coba kata kunci lain, atau hubungi kami langsung di bawah.</div>
+
+        <div class="fq-cta">
+            <h2>Masih ada pertanyaan?</h2>
+            <p>Tim kami siap menjawab — konsultasi selalu gratis.</p>
+            <a href="https://wa.me/6281234567890" target="_blank" rel="noopener" class="fq-cta-wa">💬 Tanya via WhatsApp</a>
+            <a href="mailto:kontak@digitalturbine.example" class="fq-cta-mail">✉️ Email Kami</a>
+        </div>
+    </main>
+
+    <!-- ===== Footer Situs ===== -->
+    <footer class="situs-footer">
+        <div class="sponsor-strip">
+            <p class="sponsor-judul">Didukung oleh teknologi &amp; platform terbaik dunia</p>
+            <div class="sponsor-grid">
+                <span class="sponsor-item"><img src="images/sponsor/unreal-engine.png" alt="Unreal Engine" title="Unreal Engine"></span>
+                <span class="sponsor-item"><img src="images/sponsor/nvidia.png" alt="Nvidia" title="Nvidia"></span>
+                <span class="sponsor-item"><img src="images/sponsor/qualcomm.png" alt="Qualcomm" title="Qualcomm"></span>
+                <span class="sponsor-item"><img src="images/sponsor/amd.png" alt="AMD" title="AMD"></span>
+                <span class="sponsor-item"><img src="images/sponsor/crytek.png" alt="Crytek" title="Crytek"></span>
+                <span class="sponsor-item"><img src="images/sponsor/roblox.png" alt="Roblox" title="Roblox"></span>
+                <span class="sponsor-item"><img src="images/sponsor/electronic-arts.png" alt="Electronic Arts" title="Electronic Arts"></span>
+                <span class="sponsor-item"><img src="images/sponsor/microsoft.png" alt="Microsoft" title="Microsoft"></span>
+                <span class="sponsor-item"><img src="images/sponsor/google.png" alt="Google" title="Google"></span>
+                <span class="sponsor-item"><img src="images/sponsor/apple.png" alt="Apple" title="Apple"></span>
+                <span class="sponsor-item"><img src="images/sponsor/android.png" alt="Android" title="Android"></span>
+            </div>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <img src="images/logo-pil.svg" alt="Digital Turbine.com" class="footer-logo">
+                <p class="footer-tag">Platform survey & pengumpulan poin yang adil — selesaikan survey, kumpulkan poin, tukar dengan hadiah.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navigasi</h4>
+                <a href="index.html">Beranda</a>
+                <a href="login.html">Masuk / Daftar</a>
+                <a href="cara-kerja.html">Cara Kerja</a>
+                <a href="riwayat.html">Riwayat Pengerjaan</a>
+            </div>
+            <div class="footer-col">
+                <h4>Perusahaan</h4>
+                <a href="tentang-kami.html">Tentang Kami</a>
+                <a href="faq.html">FAQ</a>
+                <a href="#">Hubungi Kami</a>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <a href="syarat-ketentuan.html">Syarat & Ketentuan</a>
+                <a href="kebijakan-privasi.html">Kebijakan Privasi</a>
+                <a href="kebijakan-poin.html">Kebijakan Poin</a>
+            </div>
+        </div>
+
+        <div class="footer-bawah">
+            <p>© 2026 Digital Turbine.com. All rights reserved.</p>
+            <p class="footer-tautan">
+                <a href="#">Terms of Service</a> | <a href="kebijakan-privasi.html">Privacy Policy</a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+    (function() {
+        var input = document.getElementById('fq-cari');
+        var grup = document.querySelectorAll('.fq-kategori');
+        var kosong = document.getElementById('fq-kosong');
+
+        input.addEventListener('input', function() {
+            var q = this.value.toLowerCase().trim();
+            var adaHasil = false;
+            grup.forEach(function(g) {
+                var tampil = 0;
+                g.querySelectorAll('details').forEach(function(d) {
+                    var teks = (d.querySelector('summary').textContent + ' ' + d.querySelector('.fq-jawab').textContent).toLowerCase();
+                    var cocok = !q || teks.indexOf(q) !== -1;
+                    d.style.display = cocok ? '' : 'none';
+                    if (cocok) { tampil++; adaHasil = true; }
+                });
+                g.style.display = tampil ? '' : 'none';
+            });
+            kosong.style.display = adaHasil ? 'none' : 'block';
+        });
+    })();
+    </script>
+</body>
+</html>

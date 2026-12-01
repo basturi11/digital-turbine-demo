@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <script src="demo-api.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kebijakan Poin — Digital Turbine.com</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="images/logo-huruf-3.svg" type="image/svg+xml">
+    <style>
+        .kb-wrap {
+            max-width: 900px;   /* sejajar dengan lebar footer */
+            margin: 34px auto 50px;
+            background: #191922;
+            border: 1px solid #2c2c38;
+            border-radius: 20px;
+            padding: 38px 34px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+        }
+        .kb-kembali {
+            display: inline-flex; align-items: center; gap: 6px;
+            color: #9a9ab0; text-decoration: none; font-size: 0.88em;
+            margin-bottom: 18px; transition: color .15s ease;
+        }
+        .kb-kembali:hover { color: #ff8b23; }
+        .kb-hero { text-align: center; margin-bottom: 28px; }
+        .kb-hero h1 {
+            font-size: 1.6em; color: #fff; margin-bottom: 8px;
+            background: linear-gradient(90deg, #ff5c5c, #ff8b23);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .kb-hero p { color: #9a9ab0; font-size: 0.85em; }
+        .kb-hero .kb-diperbarui {
+            display: inline-block; margin-top: 10px; padding: 5px 14px;
+            border-radius: 999px; background: #1f1f2b; border: 1px solid #2e2e3c;
+            color: #9a9ab0; font-size: 0.75em;
+        }
+
+        .kb-nilai {
+            text-align: center;
+            background: linear-gradient(135deg, rgba(255,183,60,0.15), rgba(255,139,35,0.08));
+            border: 1px solid #ffb35c;
+            border-radius: 16px;
+            padding: 26px 20px;
+            margin-bottom: 16px;
+        }
+        .kb-nilai .angka {
+            font-size: 2em; font-weight: 800; color: #ffd65a; margin-bottom: 4px;
+        }
+        .kb-nilai .ket { color: #d8cfa8; font-size: 0.88em; }
+        .kb-konversi {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 10px; margin-top: 16px;
+        }
+        .kb-konversi div {
+            background: rgba(0,0,0,0.25); border-radius: 10px; padding: 12px 8px;
+        }
+        .kb-konversi b { display: block; color: #ffd65a; font-size: 1.05em; }
+        .kb-konversi span { color: #b9b9c5; font-size: 0.75em; }
+
+        .kb-blok {
+            background: #1f1f2b; border: 1px solid #2e2e3c;
+            border-radius: 14px; padding: 20px 22px; margin-bottom: 14px;
+        }
+        .kb-blok h2 {
+            color: #ff8b23; font-size: 1em; margin-bottom: 10px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .kb-blok p { color: #b9b9c5; font-size: 0.86em; line-height: 1.8; margin-bottom: 8px; }
+        .kb-blok ul { margin: 6px 0 8px; padding-left: 22px; }
+        .kb-blok li { color: #b9b9c5; font-size: 0.86em; line-height: 1.75; margin-bottom: 5px; }
+        .kb-blok b, .kb-blok strong { color: #ffb35c; }
+
+        .kb-tabel { width: 100%; border-collapse: collapse; margin-top: 8px; }
+        .kb-tabel th, .kb-tabel td {
+            padding: 9px 12px; border: 1px solid #2e2e3c;
+            color: #b9b9c5; font-size: 0.82em; text-align: left;
+        }
+        .kb-tabel th { color: #fff; background: #232330; }
+        .kb-tabel td b { color: #ffd65a; }
+
+        .kb-penting {
+            background: rgba(255, 139, 35, 0.08); border: 1px dashed rgba(255, 139, 35, 0.45);
+            border-radius: 12px; padding: 14px 18px; margin-top: 10px;
+        }
+        .kb-penting p { color: #d8cfa8; margin: 0; }
+
+        .kb-kontak {
+            margin-top: 24px; padding: 20px 22px; text-align: center;
+            background: #1f1f2b; border: 1px solid #2e2e3c; border-radius: 14px;
+        }
+        .kb-kontak h2 { color: #fff; font-size: 1em; margin-bottom: 6px; }
+        .kb-kontak p { color: #9a9ab0; font-size: 0.85em; margin-bottom: 12px; }
+        .kb-kontak a {
+            display: inline-flex; align-items: center; gap: 8px; margin: 4px 6px 0;
+            padding: 11px 24px; border-radius: 999px; text-decoration: none;
+            font-weight: 700; font-size: 0.9em; transition: transform .15s ease, filter .15s ease;
+        }
+        .kb-kontak a:hover { transform: translateY(-2px); filter: brightness(1.08); }
+        .kb-cta-wa { background: #25d366; color: #fff; }
+        .kb-cta-mail { background: #232332; color: #e8e8f0; border: 1px solid #3a3a4a; }
+
+        @media (max-width: 640px) {
+            .kb-wrap { margin: 18px 12px 34px; padding: 26px 18px; }
+            .kb-hero h1 { font-size: 1.3em; }
+            .kb-konversi { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+            .kb-nilai .angka { font-size: 1.5em; }
+        }
+    </style>
+</head>
+<body>
+    <main class="kb-wrap">
+        <a href="index.html" class="kb-kembali">← Kembali ke halaman survey</a>
+
+        <div class="kb-hero">
+            <h1>Kebijakan Poin</h1>
+            <p>Digital Turbine.com — Perusahaan Pengembang Aplikasi &amp; Software</p>
+            <span class="kb-diperbarui" id="kb-tanggal">🗓️ Terakhir diperbarui: 01 Desember 2026</span>
+        </div>
+
+        <div id="kb-isi">
+        <!-- POIN-MULAI -->
+        <div class="kb-nilai">
+            <div class="angka">🪙 1 Koin = Rp 8.700</div>
+            <div class="ket">Nilai tukar resmi koin pada platform Digital Turbine.com</div>
+            <div class="kb-konversi">
+                <div><b>5 Koin</b><span>= Rp 43.500</span></div>
+                <div><b>10 Koin</b><span>= Rp 87.000</span></div>
+                <div><b>50 Koin</b><span>= Rp 435.000</span></div>
+            </div>
+        </div>
+
+        <div class="kb-blok">
+            <h2>1. 📄 Pendahuluan</h2>
+            <p>Kebijakan ini mengatur segala hal mengenai <b>koin/poin</b> pada platform survey Digital Turbine.com: cara memperoleh, cara digunakan, nilai, serta batasan-batasannya. Dengan berpartisipasi sebagai panelis, Anda dianggap menyetujui kebijakan ini.</p>
+        </div>
+
+        <div class="kb-blok">
+            <h2>2. 💰 Nilai Koin</h2>
+            <ul>
+                <li>Nilai resmi: <b>1 koin = Rp 8.700</b> (delapan ribu tujuh ratus rupiah).</li>
+                <li>Nilai ini menjadi dasar <b>penilaian hadiah</b> dan pelaporan internal.</li>
+                <li>Nilai koin <b>dapat disesuaikan</b> oleh Perusahaan mengikuti kebijakan operasional; nilai yang berlaku adalah nilai saat transaksi/penukaran.</li>
+                <li>Koin <b>bukan mata uang</b>, bukan aset kripto, dan tidak dapat diperdagangkan di luar sistem.</li>
+            </ul>
+        </div>
+
+        <div class="kb-blok">
+            <h2>3. 🎁 Cara Memperoleh Koin</h2>
+            <ul>
+                <li><b>Kode top-up</b> dari admin (format DT-XXXX-XXXX) — ditukarkan di kolom "Tukar Poin" pada halaman utama.</li>
+                <li><b>Keuntungan tingkatan</b>: setelah menyelesaikan survey, panelis menerima keuntungan sesuai tingkatannya — 🌱 Pemula <b>+10%</b>, 🧭 Aktif <b>+15%</b>, ⚔️ Andal <b>+20%</b>, 🛡️ Senior <b>+25%</b>, 👑 Elite <b>+35%</b> dari nilai survey.</li>
+                <li>Contoh: menyelesaikan survey bernilai 250 poin sebagai 🧭 Panelis Aktif (+15%) menghasilkan keuntungan <b>+38 poin</b>.</li>
+            </ul>
+        </div>
+
+        <div class="kb-blok">
+            <h2>4. 💸 Pemakaian Koin</h2>
+            <ul>
+                <li>Setiap <b>pengerjaan survey memotong saldo</b> sesuai nilai poin survey tersebut.</li>
+                <li>Survey hanya dapat diselesaikan jika <b>saldo mencukupi</b>; jika tidak, survey ditolak dan dapat diulang setelah saldo terisi.</li>
+                <li>Setelah penyelesaian, saldo kembali ditambah biaya <b>ditambah keuntungan</b> tingkatan (lihat poin 3).</li>
+            </ul>
+        </div>
+
+        <div class="kb-blok">
+            <h2>5. 🎟️ Ketentuan Kode Top-Up</h2>
+            <ul>
+                <li>Kode <b>hanya berlaku 1 kali</b> — global, untuk semua pengguna.</li>
+                <li>Kode <b>tidak dapat dijual, dibeli, atau dipindahtangankan</b> antar pengguna.</li>
+                <li>Kode yang dibagikan admin kepada Anda adalah <b>tanggung jawab Anda</b> menyimpannya.</li>
+                <li>Kode yang tidak valid/sudah dipakai akan ditolak sistem secara otomatis.</li>
+            </ul>
+        </div>
+
+        <div class="kb-blok">
+            <h2>6. 🏅 Tingkatan Panelis &amp; Keuntungan</h2>
+            <table class="kb-tabel">
+                <tr><th>Tingkatan</th><th>Penyelesaian</th><th>Keuntungan</th></tr>
+                <tr><td>🌱 Panelis Pemula</td><td>17 survey</td><td><b>+10%</b></td></tr>
+                <tr><td>🧭 Panelis Aktif</td><td>24 survey</td><td><b>+15%</b></td></tr>
+                <tr><td>⚔️ Panelis Andal</td><td>18 survey</td><td><b>+20%</b></td></tr>
+                <tr><td>🛡️ Panelis Senior</td><td>25 survey</td><td><b>+25%</b></td></tr>
+                <tr><td>👑 Panelis Elite</td><td>25 survey</td><td><b>+35%</b></td></tr>
+            </table>
+            <p style="margin-top:10px;">Akses survey diaktifkan oleh admin; panelis menunggu hingga survey diluncurkan untuk akunnya.</p>
+        </div>
+
+        <div class="kb-blok">
+            <h2>7. 🎊 Penukaran Hadiah</h2>
+            <ul>
+                <li>Pertukaran hadiah mengikuti <b>nilai koin</b> yang berlaku (1 koin = Rp 8.700).</li>
+                <li>Proses penukaran melalui admin; <b>saldo minimum dan ketentuan</b> akan diinformasikan saat tersedia.</li>
+                <li>Perusahaan berhak memverifikasi keabsahan saldo sebelum penukaran diproses.</li>
+            </ul>
+        </div>
+
+        <div class="kb-blok">
+            <h2>8. ⛔ Larangan</h2>
+            <ul>
+                <li>Manipulasi sistem, bot/otomatisasi, atau eksploitasi celah.</li>
+                <li>Membuat <b>multi-akun</b> untuk kepentingan yang sama.</li>
+                <li>Jual-beli <b>akun, koin, atau kode top-up</b> antar pengguna.</li>
+                <li>Penyalahgunaan dalam bentuk apa pun.</li>
+            </ul>
+            <div class="kb-penting">
+                <p><b>⚠️ Sanksi:</b> pelanggaran menyebabkan pembekuan/penghapusan akun dan pembatalan saldo tanpa pemberitahuan.</p>
+            </div>
+        </div>
+
+        <div class="kb-blok">
+            <h2>9. 🔄 Perubahan Kebijakan</h2>
+            <p>Kebijakan Poin ini dapat diperbarui sewaktu-waktu — termasuk nilai koin. Versi terbaru selalu tersedia di halaman ini dengan tanggal pembaruannya.</p>
+        </div>
+
+        <div class="kb-blok">
+            <h2>10. 📬 Pertanyaan</h2>
+            <p>Pertanyaan tentang koin, saldo, atau penukaran — hubungi kami melalui kanal kontak di bawah.</p>
+        </div>
+        <!-- POIN-AKHIR -->
+        </div><!-- /kb-isi -->
+
+        <div class="kb-kontak">
+            <h2>📞 Hubungi Kami</h2>
+            <p>Tim kami siap membantu pertanyaan seputar koin & poin Anda.</p>
+            <a href="https://wa.me/6281234567890" target="_blank" rel="noopener" class="kb-cta-wa">💬 WhatsApp</a>
+            <a href="mailto:kontak@digitalturbine.example" class="kb-cta-mail">✉️ Email</a>
+        </div>
+    </main>
+
+    <script>
+    (function() {
+        fetch('/api/konten', { headers: { 'ngrok-skip-browser-warning': 'true' } })
+            .then(function(r) { return r.json(); })
+            .then(function(k) {
+                if (!k || !k.poin || !k.poin.trim()) return;
+                const isi = document.getElementById('kb-isi');
+                if (isi && k.poin.trim()) isi.innerHTML = k.poin;
+                if (k.tanggalPoin) {
+                    const t = document.getElementById('kb-tanggal');
+                    if (t) t.textContent = '🗓️ Terakhir diperbarui: ' + k.tanggalPoin;
+                }
+            })
+            .catch(function() { /* pakai konten bawaan */ });
+    })();
+    </script>
+
+    <!-- ===== Footer Situs ===== -->
+    <footer class="situs-footer">
+        <div class="sponsor-strip">
+            <p class="sponsor-judul">Didukung oleh teknologi &amp; platform terbaik dunia</p>
+            <div class="sponsor-grid">
+                <span class="sponsor-item"><img src="images/sponsor/unreal-engine.png" alt="Unreal Engine" title="Unreal Engine"></span>
+                <span class="sponsor-item"><img src="images/sponsor/nvidia.png" alt="Nvidia" title="Nvidia"></span>
+                <span class="sponsor-item"><img src="images/sponsor/qualcomm.png" alt="Qualcomm" title="Qualcomm"></span>
+                <span class="sponsor-item"><img src="images/sponsor/amd.png" alt="AMD" title="AMD"></span>
+                <span class="sponsor-item"><img src="images/sponsor/crytek.png" alt="Crytek" title="Crytek"></span>
+                <span class="sponsor-item"><img src="images/sponsor/roblox.png" alt="Roblox" title="Roblox"></span>
+                <span class="sponsor-item"><img src="images/sponsor/electronic-arts.png" alt="Electronic Arts" title="Electronic Arts"></span>
+                <span class="sponsor-item"><img src="images/sponsor/microsoft.png" alt="Microsoft" title="Microsoft"></span>
+                <span class="sponsor-item"><img src="images/sponsor/google.png" alt="Google" title="Google"></span>
+                <span class="sponsor-item"><img src="images/sponsor/apple.png" alt="Apple" title="Apple"></span>
+                <span class="sponsor-item"><img src="images/sponsor/android.png" alt="Android" title="Android"></span>
+            </div>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <img src="images/logo-pil.svg" alt="Digital Turbine.com" class="footer-logo">
+                <p class="footer-tag">Platform survey & pengumpulan poin yang adil — selesaikan survey, kumpulkan poin, tukar dengan hadiah.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navigasi</h4>
+                <a href="index.html">Beranda</a>
+                <a href="login.html">Masuk / Daftar</a>
+                <a href="cara-kerja.html">Cara Kerja</a>
+                <a href="riwayat.html">Riwayat Pengerjaan</a>
+            </div>
+            <div class="footer-col">
+                <h4>Perusahaan</h4>
+                <a href="tentang-kami.html">Tentang Kami</a>
+                <a href="faq.html">FAQ</a>
+                <a href="#">Hubungi Kami</a>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <a href="syarat-ketentuan.html">Syarat & Ketentuan</a>
+                <a href="kebijakan-privasi.html">Kebijakan Privasi</a>
+                <a href="kebijakan-poin.html">Kebijakan Poin</a>
+            </div>
+        </div>
+
+        <div class="footer-bawah">
+            <p>© 2026 Digital Turbine.com. All rights reserved.</p>
+            <p class="footer-tautan">
+                <a href="syarat-ketentuan.html">Terms of Service</a> | <a href="kebijakan-privasi.html">Privacy Policy</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

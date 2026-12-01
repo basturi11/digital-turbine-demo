@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <script src="demo-api.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Survey — Digital Turbine.com</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="images/logo-huruf-3.svg" type="image/svg+xml">
+    <style>
+        .rw-wrap {
+            max-width: 900px;   /* sejajar dengan lebar footer */
+            margin: 34px auto 50px;
+            background: #191922;
+            border: 1px solid #2c2c38;
+            border-radius: 20px;
+            padding: 34px 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+        }
+        .rw-kembali {
+            display: inline-flex; align-items: center; gap: 6px;
+            color: #9a9ab0; text-decoration: none; font-size: 0.88em;
+            margin-bottom: 16px; transition: color .15s ease;
+        }
+        .rw-kembali:hover { color: #ff8b23; }
+        .rw-hero { text-align: center; margin-bottom: 22px; }
+        .rw-hero h1 { color: #fff; font-size: 1.5em; margin-bottom: 6px; }
+        .rw-hero p { color: #9a9ab0; font-size: 0.88em; }
+
+        .rw-ringkasan {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 10px; margin-bottom: 20px;
+        }
+        .rw-kartu {
+            background: #1f1f2b; border: 1px solid #2e2e3c;
+            border-radius: 14px; padding: 16px 14px; text-align: center;
+        }
+        .rw-kartu .angka { font-size: 1.7em; font-weight: 800; color: #fff; }
+        .rw-kartu.ok .angka { color: #35d07f; }
+        .rw-kartu.gagal .angka { color: #ff5c5c; }
+        .rw-kartu .ket { color: #9a9ab0; font-size: 0.76em; margin-top: 4px; }
+
+        .rw-filter { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+        .rw-filter button {
+            font-family: inherit; font-size: 0.8em; font-weight: 600;
+            padding: 8px 16px; border-radius: 999px; cursor: pointer;
+            background: #232330; color: #cfcfdc; border: 1px solid #33333f;
+            transition: all .15s ease;
+        }
+        .rw-filter button.aktif {
+            background: linear-gradient(90deg, #ff0000, #ff8b23);
+            color: #fff; border-color: transparent;
+        }
+
+        .rw-daftar { list-style: none; margin: 0; padding: 0; }
+        .rw-item {
+            display: flex; align-items: center; gap: 10px;
+            padding: 11px 14px; border-radius: 12px;
+            background: #1f1f2b; border: 1px solid #2e2e3c;
+            border-left: 4px solid #33333f; margin-bottom: 8px;
+            animation: rw-masuk .3s ease;
+        }
+        @keyframes rw-masuk {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .rw-item.ok { border-left-color: #35d07f; }
+        .rw-item.gagal { border-left-color: #ff5c5c; }
+        .rw-status { font-size: 1.05em; width: 26px; text-align: center; flex-shrink: 0; }
+        .rw-nama { flex: 1; min-width: 0; }
+        .rw-nama b { color: #e8e8f0; font-size: 0.88em; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .rw-nama span { color: #8b8b9c; font-size: 0.74em; }
+        .rw-tier { color: #5ce1ff; font-size: 0.76em; white-space: nowrap; }
+        .rw-waktu { color: #8b8b9c; font-size: 0.74em; text-align: right; white-space: nowrap; }
+        .rw-waktu b { display: block; color: #cfcfdc; font-weight: 600; font-size: 0.95em; }
+
+        .rw-kosong {
+            text-align: center; color: #9a9ab0; font-size: 0.88em;
+            padding: 40px 16px; background: #1f1f2b;
+            border: 1px dashed #33333f; border-radius: 14px;
+        }
+        .rw-kosong .ikon { font-size: 2.2em; display: block; margin-bottom: 10px; }
+        .rw-kosong a { color: #ff8b23; text-decoration: none; font-weight: 600; }
+
+        .rw-atas {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 18px; flex-wrap: wrap; gap: 10px;
+        }
+        .rw-refresh {
+            font-family: inherit; font-size: 0.78em; font-weight: 600;
+            padding: 8px 16px; border-radius: 999px; cursor: pointer;
+            background: #232330; color: #cfcfdc; border: 1px solid #33333f;
+            transition: all .15s ease;
+        }
+        .rw-refresh:hover { border-color: #ff8b23; color: #ff8b23; }
+
+        @media (max-width: 640px) {
+            .rw-wrap { margin: 18px auto 34px;   /* sisi dari padding body (12px) */ padding: 24px 16px; }
+            .rw-ringkasan { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+            .rw-kartu .angka { font-size: 1.3em; }
+            .rw-tier { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <main class="rw-wrap">
+        <a href="index.html" class="rw-kembali">← Kembali ke halaman survey</a>
+
+        <div class="rw-hero">
+            <h1>📋 Riwayat Survey Saya</h1>
+            <p>Semua catatan pengerjaan survey Anda, dari yang terbaru.</p>
+        </div>
+
+        <div class="rw-ringkasan">
+            <div class="rw-kartu">
+                <div class="angka" id="rj-total">0</div>
+                <div class="ket">Total Pengerjaan</div>
+            </div>
+            <div class="rw-kartu ok">
+                <div class="angka" id="rj-ok">0</div>
+                <div class="ket">Berhasil ✅</div>
+            </div>
+            <div class="rw-kartu gagal">
+                <div class="angka" id="rj-gagal">0</div>
+                <div class="ket">Belum Berhasil ❌</div>
+            </div>
+        </div>
+
+        <div class="rw-atas">
+            <div class="rw-filter">
+                <button type="button" class="aktif" data-filter="semua">Semua</button>
+                <button type="button" data-filter="ok">Berhasil</button>
+                <button type="button" data-filter="gagal">Belum Berhasil</button>
+            </div>
+            <button type="button" class="rw-refresh" id="rw-refresh">🔄 Muat Ulang</button>
+        </div>
+
+        <ul class="rw-daftar" id="rw-daftar"></ul>
+
+        <div class="rw-kosong hidden" id="rw-kosong">
+            <span class="ikon">📭</span>
+            Belum ada catatan pengerjaan.<br>
+            Mulai dari <a href="index.html">halaman survey</a> — setiap pengerjaan akan tercatat di sini.
+        </div>
+    </main>
+
+    <!-- ===== Footer Situs ===== -->
+    <footer class="situs-footer">
+        <div class="sponsor-strip">
+            <p class="sponsor-judul">Didukung oleh teknologi &amp; platform terbaik dunia</p>
+            <div class="sponsor-grid">
+                <span class="sponsor-item"><img src="images/sponsor/unreal-engine.png" alt="Unreal Engine" title="Unreal Engine"></span>
+                <span class="sponsor-item"><img src="images/sponsor/nvidia.png" alt="Nvidia" title="Nvidia"></span>
+                <span class="sponsor-item"><img src="images/sponsor/qualcomm.png" alt="Qualcomm" title="Qualcomm"></span>
+                <span class="sponsor-item"><img src="images/sponsor/amd.png" alt="AMD" title="AMD"></span>
+                <span class="sponsor-item"><img src="images/sponsor/crytek.png" alt="Crytek" title="Crytek"></span>
+                <span class="sponsor-item"><img src="images/sponsor/roblox.png" alt="Roblox" title="Roblox"></span>
+                <span class="sponsor-item"><img src="images/sponsor/electronic-arts.png" alt="Electronic Arts" title="Electronic Arts"></span>
+                <span class="sponsor-item"><img src="images/sponsor/microsoft.png" alt="Microsoft" title="Microsoft"></span>
+                <span class="sponsor-item"><img src="images/sponsor/google.png" alt="Google" title="Google"></span>
+                <span class="sponsor-item"><img src="images/sponsor/apple.png" alt="Apple" title="Apple"></span>
+                <span class="sponsor-item"><img src="images/sponsor/android.png" alt="Android" title="Android"></span>
+            </div>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <img src="images/logo-pil.svg" alt="Digital Turbine.com" class="footer-logo">
+                <p class="footer-tag">Platform survey & pengumpulan poin yang adil — selesaikan survey, kumpulkan poin, tukar dengan hadiah.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navigasi</h4>
+                <a href="index.html">Beranda</a>
+                <a href="index.html">Pilih Tingkatan</a>
+                <a href="cara-kerja.html">Cara Kerja</a>
+                <a href="riwayat.html">Riwayat Pengerjaan</a>
+            </div>
+            <div class="footer-col">
+                <h4>Perusahaan</h4>
+                <a href="tentang-kami.html">Tentang Kami</a>
+                <a href="faq.html">FAQ</a>
+                <a href="#">Hubungi Kami</a>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <a href="syarat-ketentuan.html">Syarat & Ketentuan</a>
+                <a href="kebijakan-privasi.html">Kebijakan Privasi</a>
+                <a href="kebijakan-poin.html">Kebijakan Poin</a>
+            </div>
+            
+        </div>
+
+        <div class="footer-bawah">
+            <p>© 2026 Digital Turbine.com. All rights reserved.</p>
+            <p class="footer-tautan">
+                <a href="#">Terms of Service</a> | <a href="kebijakan-privasi.html">Privacy Policy</a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+    (function() {
+        var filterAktif = 'semua';
+
+        // Riwayat per-user: data demo & tiap user terpisah penuh
+        function kunciRiwayat() {
+            var u = 'tamu';
+            try {
+                var p = JSON.parse(localStorage.getItem('dt_pemain') || 'null') || {};
+                u = p.username || p.nama || 'tamu';
+            } catch (e) { u = 'tamu'; }
+            return 'dt_u_' + String(u).toLowerCase().replace(/[^a-z0-9_-]/g, '') + '__riwayat';
+        }
+
+        function muat() {
+            try { return JSON.parse(localStorage.getItem(kunciRiwayat()) || '[]') || []; }
+            catch (e) { return []; }
+        }
+
+        function fmtAngka(n) {
+            return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        }
+
+        function render() {
+            var daftar = muat();
+            var total = daftar.length;
+            var ok = daftar.filter(function(r) { return r.ok; }).length;
+
+            document.getElementById('rj-total').textContent = fmtAngka(total);
+            document.getElementById('rj-ok').textContent = fmtAngka(ok);
+            document.getElementById('rj-gagal').textContent = fmtAngka(total - ok);
+
+            var tampil = daftar.filter(function(r) {
+                if (filterAktif === 'ok') return r.ok;
+                if (filterAktif === 'gagal') return !r.ok;
+                return true;
+            });
+
+            var ul = document.getElementById('rw-daftar');
+            var kosong = document.getElementById('rw-kosong');
+            ul.innerHTML = '';
+
+            if (!tampil.length) {
+                kosong.classList.remove('hidden');
+                return;
+            }
+            kosong.classList.add('hidden');
+
+            tampil.forEach(function(r) {
+                var li = document.createElement('li');
+                li.className = 'rw-item ' + (r.ok ? 'ok' : 'gagal');
+
+                var st = document.createElement('span');
+                st.className = 'rw-status';
+                st.textContent = r.ok ? '✅' : '❌';
+
+                var nm = document.createElement('div');
+                nm.className = 'rw-nama';
+                var b = document.createElement('b');
+                b.textContent = r.label || 'Survey';
+                var s = document.createElement('span');
+                s.textContent = (r.tanggal ? r.tanggal + ' • ' : '') + 'Pengerjaan survey';
+                nm.appendChild(b); nm.appendChild(s);
+
+                var tr = document.createElement('span');
+                tr.className = 'rw-tier';
+                tr.textContent = r.tier || '';
+
+                var wk = document.createElement('span');
+                wk.className = 'rw-waktu';
+                var wb = document.createElement('b');
+                wb.textContent = r.waktu || '';
+                var ws = document.createElement('span');
+                ws.textContent = 'waktu';
+                wk.appendChild(wb); wk.appendChild(ws);
+
+                li.appendChild(st); li.appendChild(nm); li.appendChild(tr); li.appendChild(wk);
+                ul.appendChild(li);
+            });
+        }
+
+        // Tombol filter
+        var tombol = document.querySelectorAll('.rw-filter button');
+        tombol.forEach(function(b) {
+            b.addEventListener('click', function() {
+                tombol.forEach(function(x) { x.classList.remove('aktif'); });
+                b.classList.add('aktif');
+                filterAktif = b.getAttribute('data-filter');
+                render();
+            });
+        });
+
+        document.getElementById('rw-refresh').addEventListener('click', render);
+
+        render();
+    })();
+    </script>
+</body>
+</html>

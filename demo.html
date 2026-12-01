@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <script src="demo-api.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo — Digital Turbine.com</title>
+<link rel="icon" href="images/logo-huruf-3.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+    font-family:'Poppins', 'Segoe UI', sans-serif;
+    background: radial-gradient(1200px 600px at 20% -10%, #3a1030 0%, transparent 60%),
+                radial-gradient(1000px 500px at 90% 110%, #10263a 0%, transparent 60%),
+                #12121a;
+    color:#f2f2f6;
+    min-height:100vh;
+    padding:48px 20px 60px;
+}
+.wrap { max-width:900px; margin:0 auto; }
+.hero { text-align:center; margin-bottom:44px; }
+.hero img { width:110px; border-radius:24px; margin-bottom:18px;
+    box-shadow:0 16px 50px rgba(255,90,20,.35); }
+.hero h1 { font-size:2em; font-weight:800;
+    background:linear-gradient(90deg,#ff5c5c,#ff8b23);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+.hero p { color:#9a9ab0; margin-top:8px; }
+.hero .tag {
+    display:inline-block; margin-top:14px; padding:6px 18px; border-radius:20px;
+    background:rgba(255,139,35,.12); border:1px solid rgba(255,139,35,.4);
+    color:#ffb35c; font-size:.8em; font-weight:600;
+}
+.grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:20px; margin-bottom:40px; }
+.kartu {
+    background:rgba(27,27,38,.85);
+    border:1px solid #3a3a4c;
+    border-radius:20px;
+    padding:28px 26px;
+    transition:transform .2s ease, border-color .2s ease;
+}
+.kartu:hover { transform:translateY(-4px); border-color:#ff8b23; }
+.kartu .ikon { font-size:40px; margin-bottom:12px; }
+.kartu h2 { font-size:1.15em; margin-bottom:8px; }
+.kartu p { color:#9a9ab0; font-size:.9em; margin-bottom:16px; }
+.kredensial {
+    background:rgba(0,0,0,.3);
+    border:1px dashed #3a3a4c;
+    border-radius:12px;
+    padding:10px 14px;
+    font-size:.82em;
+    color:#c9c9da;
+    margin-bottom:16px;
+    line-height:1.9;
+}
+.kredensial code {
+    background:rgba(0,0,0,.4); padding:2px 8px; border-radius:6px;
+    color:#5ce1ff; font-size:.95em;
+}
+.tombol {
+    display:inline-block;
+    background:linear-gradient(135deg,#ff0000,#ff8b23);
+    color:#fff; text-decoration:none;
+    padding:12px 28px; border-radius:24px;
+    font-weight:600; font-size:.95em;
+    box-shadow:0 6px 18px rgba(255,90,20,.35);
+}
+.tombol:hover { transform:translateY(-2px); }
+.tombol.biru { background:linear-gradient(135deg,#6a3bff,#00c2ff); box-shadow:0 6px 18px rgba(106,59,255,.35); }
+.fitur { background:rgba(27,27,38,.85); border:1px solid #3a3a4c; border-radius:20px; padding:26px 28px; }
+.fitur h3 { font-size:1.05em; margin-bottom:14px; }
+.fitur ul { list-style:none; }
+.fitur li { color:#b9b9ca; font-size:.9em; padding:7px 0 7px 28px; position:relative; }
+.fitur li::before { content:'✔'; position:absolute; left:0; color:#ff8b23; font-weight:700; }
+.footer { text-align:center; margin-top:44px; color:#6d6d82; font-size:.8em; }
+</style>
+</head>
+<body>
+<div class="wrap">
+    <div class="hero">
+        <img src="images/logo-icon.svg" alt="Logo Digital Turbine.com">
+        <h1>Digital Turbine.com</h1>
+        <p>Halaman demo — silakan coba semua fiturnya dengan akun demo di bawah</p>
+        <span class="tag">🧪 MODE DEMO</span>
+    </div>
+
+    <div class="grid">
+        <div class="kartu">
+            <div class="ikon">🎮</div>
+            <h2>Coba Survey (sebagai Pemain)</h2>
+            <p>Rasakan alurnya: pilih tingkatan panelis, jalankan misi, selesaikan survey, dan kumpulkan poin.</p>
+            <div class="kredensial">
+                Akun demo:<br>
+                <code>pemain-demo</code> / <code>demo123</code><br>
+                atau klik <b>Main sebagai Tamu</b>
+            </div>
+            <a class="tombol" href="index.html">🎮 Buka Halaman Survey</a>
+        </div>
+
+        <div class="kartu">
+            <div class="ikon">🛠️</div>
+            <h2>Panel Admin (sebagai Pengelola)</h2>
+            <p>Kelola stok survey, buat kode top-up poin, atur tingkatan, dan lihat log aktivitas.</p>
+            <div class="kredensial">
+                <b>Admin</b>: <code>admin-demo</code> / <code>demo123</code><br>
+                <b>Layanan Pelanggan</b>: <code>cs-demo</code> / <code>demo123</code>
+            </div>
+            <a class="tombol biru" href="Admin/">🛠️ Buka Panel Admin</a>
+        </div>
+    </div>
+
+    <div class="fitur">
+        <h3>✨ Fitur yang bisa dicoba dalam demo ini</h3>
+        <ul>
+            <li>5 tingkatan panelis — Panelis Pemula (+10%) hingga Panelis Elite (+35%)</li>
+            <li>Stok 100+ survey: aplikasi HP, software komputer, dan game populer</li>
+            <li>Sistem poin dengan kode top-up manual (format DT-XXXX-XXXX)</li>
+            <li>Livechat pemain ↔ layanan pelanggan (coba dari dua tab di browser yang sama)</li>
+            <li>Log aktivitas otomatis untuk semua aksi admin &amp; pemain</li>
+            <li>Sistem role: Admin dan Layanan Pelanggan dengan hak akses berbeda</li>
+        </ul>
+    </div>
+
+    <div class="footer">
+        © Digital Turbine.com — Jasa pembuatan aplikasi HP, software, dan game
+    </div>
+</div>
+
+<style>
+@media (max-width: 640px) {
+    body { padding: 32px 14px 44px; }
+    .wrap { max-width: 100%; }
+    .hero h1 { font-size: 1.5em; }
+    .hero img { width: 84px; }
+    .grid { grid-template-columns: 1fr; gap: 14px; }
+    .kartu { padding: 20px 18px; }
+    .btn, .kartu a, button { font-size: 16px; }
+}
+</style>
+</body>
+</html>
