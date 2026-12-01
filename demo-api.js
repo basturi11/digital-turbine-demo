@@ -340,7 +340,33 @@
     function json(obj, status) { return { status: status || 200, body: JSON.stringify(obj) }; }
 
     // ===== Alikan window.fetch untuk URL /api/... =====
+    // Urutan: 1) server sungguhan (server-demo.js) bila ada → data tersinkron
+    //         antar perangkat. 2) bila tidak ada server (GitHub Pages murni),
+    //         pakai simulasi localStorage di bawah.
     var fetchAsli = window.fetch ? window.fetch.bind(window) : null;
+
+    function jawabanSimulasi(opts, path) {
+        var kunci = (opts.method || 'GET').toUpperCase() + ' ' + path;
+        var fn = ENDPOINT[kunci];
+        if (!fn) {
+            return { status: 404, body: '{"ok":false,"pesan":"API tidak dikenal (demo)"}' };
+        }
+        var body = {};
+        try { body = JSON.parse(opts.body || '{}'); } catch (e) { body = {}; }
+        var d = baca();
+        var hasil = fn(body, d);
+        tulis(d);
+        return hasil;
+    }
+
+    function bungkus(hasil) {
+        var status = hasil.status, teks = hasil.body;
+        return {
+            status: status, ok: status >= 200 && status < 300,
+            json: function () { return Promise.resolve(JSON.parse(teks)); },
+            text: function () { return Promise.resolve(teks); }
+        };
+    }
 
     window.fetch = function (url, opts) {
         opts = opts || {};
@@ -349,22 +375,13 @@
         var path = m ? m[1] : (u.indexOf('/api/') === 0 ? u.split('?')[0] : null);
         if (!path || !fetchAsli) return fetchAsli ? fetchAsli(url, opts) : Promise.reject(new Error('fetch tidak tersedia'));
 
-        var kunci = (opts.method || 'GET').toUpperCase() + ' ' + path;
-        var fn = ENDPOINT[kunci];
-        if (!fn) {
-            return Promise.resolve({ status: 404, ok: false, json: function () { return Promise.resolve({ ok: false, pesan: 'API tidak dikenal (demo)' }); }, text: function () { return Promise.resolve('{"ok":false,"pesan":"API tidak dikenal (demo)"}'); } });
-        }
-        var body = {};
-        try { body = JSON.parse(opts.body || '{}'); } catch (e) { body = {}; }
-        var d = baca();
-        var hasil = fn(body, d);
-        // Simpan DB hanya jika endpoint berubah (semua handler di atas menyimpan bila perlu)
-        tulis(d);
-        var status = hasil.status, teks = hasil.body;
-        return Promise.resolve({
-            status: status, ok: status >= 200 && status < 300,
-            json: function () { return Promise.resolve(JSON.parse(teks)); },
-            text: function () { return Promise.resolve(teks); }
+        // 1) Coba server sungguhan dulu
+        return fetchAsli(url, opts).then(function (r) {
+            if (r.status === 404) throw new Error('tanpa-api');   // server tak kenal API → shim
+            return r;
+        }).catch(function () {
+            // 2) Tidak ada server / API tak dikenal → simulasi lokal
+            return bungkus(jawabanSimulasi(opts, path));
         });
     };
 

@@ -30,6 +30,29 @@ Catatan: berkas demo-api.js WAJIB ikut — itulah "server demo"-nya.
 Berkas .nojekyll juga jangan dihapus.
 
 ------------------------------------------------------------
+1b. MODE SINKRON (disarankan untuk demo ke klien!)
+------------------------------------------------------------
+Secara bawaan demo GitHub Pages menyimpan data per browser —
+akun yang didaftar di PC lain TIDAK muncul di panel admin Anda.
+
+Solusi: jalankan server demo (butuh Node.js di komputer):
+     node server-demo.js
+lalu buka http://localhost:8900 — data tersimpan di SERVER
+(berkas demo-db.json), sehingga:
+  • Akun yang didaftar dari HP/PC lain LANGSUNG MUNCUL di
+    Manajemen User
+  • Luncurkan survey dari HP, dikerjakan di PC — nyambung
+  • Livechat user ↔ CS antar perangkat jadi nyata
+
+Untuk diakses lintas perangkat, jalankan di sebuah komputer yang
+selalu menyala dan buka portnya (atau terowongan seperti localtunnel):
+     lt --port 8900
+
+Halaman demo OTOMATIS memakai server bila tersedia, dan kembali
+ke mode per-browser (GitHub Pages) bila server tidak ada —
+tanpa perlu mengubah apa pun.
+
+------------------------------------------------------------
 2. AKUN DEMO (kredensial untuk klien)
 ------------------------------------------------------------
 PANEL ADMIN   : https://.../Admin/
