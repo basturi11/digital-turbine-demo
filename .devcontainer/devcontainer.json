@@ -1,0 +1,17 @@
+{
+    "name": "Digital Turbine Demo",
+    "image": "mcr.microsoft.com/devcontainers/javascript-node:18",
+    "forwardPorts": [8900],
+    "portsAttributes": {
+        "8900": {
+            "label": "Demo Server Digital Turbine",
+            "visibility": "public"
+        }
+    },
+    "postStartCommand": "nohup node server-demo.js > /tmp/demo-server.log 2>&1 & sleep 1 && echo '' && echo '✅ Server demo berjalan! Buka tab PORTS di panel bawah → klik ikon 🌐 di port 8900.'",
+    "customizations": {
+        "vscode": {
+            "extensions": []
+        }
+    }
+}
