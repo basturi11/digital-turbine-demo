@@ -315,10 +315,30 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=u
 const TERLARANG = ['/.git', '/node_modules', '/.env'];
 const EKST_TERLARANG = ['.bat', '.zip'];
 
+// ===== Pelindung proses: server tidak boleh mati karena URL/permintaan aneh =====
+process.on('uncaughtException', function (err) {
+    console.error('[DILINDUNGI] Error tidak tertangani (server tetap hidup):', err && err.message);
+});
+process.on('unhandledRejection', function (err) {
+    console.error('[DILINDUNGI] Promise ditolak (server tetap hidup):', err && err.message);
+});
+
 http.createServer((req, res) => {
-    let urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
+    // Decode aman: URL dengan encoding rusak tidak boleh merusak proses
+    let urlPath;
+    try {
+        urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
+    } catch (e) {
+        res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+        return res.end('400 - URL tidak valid');
+    }
     if (urlPath === '/') urlPath = '/index.html';
     if (urlPath === '/Admin' || urlPath === '/Admin/') urlPath = '/Admin/index.html';
+    // Terima juga huruf kecil: /admin → /Admin/
+    if (urlPath === '/admin' || urlPath === '/admin/') {
+        res.writeHead(301, { Location: '/Admin/' });
+        return res.end();
+    }
 
     // ===== API =====
     if (urlPath.indexOf('/api/') === 0) {
@@ -362,6 +382,9 @@ http.createServer((req, res) => {
         res.writeHead(200, { 'Content-Type': MIME[path.extname(filePath).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
         res.end(data);
     });
+}).on('clientError', function (err, socket) {
+    // Klien buruk jangan sampai merusak server
+    try { if (socket.writable) socket.end('HTTP/1.1 400 Bad Request\r\n\r\n'); } catch (e) { /* abaikan */ }
 }).listen(PORT, () => {
     console.log('');
     console.log('==============================================');
