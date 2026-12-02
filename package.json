@@ -1,0 +1,14 @@
+{
+  "name": "digital-turbine-demo",
+  "version": "1.0.0",
+  "description": "Demo Digital Turbine.com — server demo ringan (server-demo.js)",
+  "main": "server-demo.js",
+  "scripts": {
+    "start": "node server-demo.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}
