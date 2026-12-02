@@ -205,7 +205,7 @@
             if (sekarang < biaya) return json({ ok: false, pesan: 'Saldo poin tidak cukup', butuh: biaya, saldo: sekarang });
             var tierS = (d.misi[u] && d.misi[u].tier) || 'Panelis Pemula';
             var bonus = TIER_BONUS[tierS] !== undefined ? TIER_BONUS[tierS] : 10;
-            var keuntungan = Math.round(biaya * bonus / 100);
+            var keuntungan = Math.max(1, Math.round(biaya * bonus / 100));
             d.saldo[u] = sekarang - biaya + (biaya + keuntungan);
             return json({ ok: true, keuntungan: keuntungan, bonus: bonus, saldo: d.saldo[u] });
         },

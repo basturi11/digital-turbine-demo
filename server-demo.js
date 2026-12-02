@@ -185,7 +185,9 @@ const API = {
         if (sekarang < biaya) return { s: 200, j: { ok: false, pesan: 'Saldo poin tidak cukup', butuh: biaya, saldo: sekarang } };
         const tierS = (db.misi[u] && db.misi[u].tier) || 'Panelis Pemula';
         const bonus = TIER_BONUS[tierS] !== undefined ? TIER_BONUS[tierS] : 10;
-        const keuntungan = Math.round(biaya * bonus / 100);
+        // Minimal +1 poin per survey sukses — nilai satuan (1-9) jangan sampai
+        // dibulatkan menjadi 0 (itulah sebabnya poin terlihat tidak bertambah)
+        const keuntungan = Math.max(1, Math.round(biaya * bonus / 100));
         db.saldo[u] = sekarang - biaya + (biaya + keuntungan);
         return { s: 200, j: { ok: true, keuntungan: keuntungan, bonus: bonus, saldo: db.saldo[u] } };
     },

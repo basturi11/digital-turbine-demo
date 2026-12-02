@@ -784,11 +784,11 @@ function mulaiSurvey() {
                         }
                     })
                     .catch(() => {
-                        const keu = Math.round(biaya * (selectedTier.bonus || 0) / 100);
+                        const keu = Math.max(1, Math.round(biaya * (selectedTier.bonus || 0) / 100));
                         selesaiTahap(keu, points - biaya + biaya + keu);
                     });
                 } else {
-                    const keu = Math.round(biaya * (selectedTier.bonus || 0) / 100);
+                    const keu = Math.max(1, Math.round(biaya * (selectedTier.bonus || 0) / 100));
                     selesaiTahap(keu, points - biaya + biaya + keu);
                 }
             } else {
