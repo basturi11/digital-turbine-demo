@@ -196,7 +196,13 @@
                     username: akun.username
                 }));
             } catch (e) {}
-            window.location.href = 'index.html';
+            // Kembali ke halaman yang dituju sebelum login (?arah=), hanya nama berkas sederhana
+            var arah = 'index.html';
+            try {
+                var q = new URLSearchParams(location.search).get('arah');
+                if (q && /^[A-Za-z0-9._-]+.html$/.test(q)) arah = q;
+            } catch (e) {}
+            window.location.href = arah;
         }
         function pesan(id, teks, jenis) {
             var el = document.getElementById(id);
