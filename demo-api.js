@@ -1,6 +1,6 @@
 /* ============================================================
    DEMO-API.JS — Simulasi server untuk demo di GitHub Pages
-   Digital Turbine.com — versi DEMO (tanpa server asli)
+   Digital Turbine.ink — versi DEMO (tanpa server asli)
    ------------------------------------------------------------
    Semua data tersimpan di localStorage browser ("database demo").
    TIDAK untuk produksi: di versi asli, data tersimpan di server.
@@ -386,5 +386,5 @@
     };
 
     // Info kecil di console agar jelas ini versi demo
-    try { console.info('%cDigital Turbine.com — MODE DEMO (data tersimpan di browser ini)', 'color:#ff8b23;font-weight:bold'); } catch (e) {}
+    try { console.info('%cDigital Turbine.ink — MODE DEMO (data tersimpan di browser ini)', 'color:#ff8b23;font-weight:bold'); } catch (e) {}
 })();

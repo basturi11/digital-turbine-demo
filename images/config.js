@@ -1,5 +1,5 @@
 // ============================================================
-// KONFIGURASI GAMBAR GAME - Digital Turbine.com
+// KONFIGURASI GAMBAR GAME - Digital Turbine.ink
 // Terakhir diperbarui otomatis: 11/10/2026, 23.23.38
 // ============================================================
 

@@ -1643,7 +1643,7 @@ function mulaiAdmin() {
                    ', enabled: ' + !!x.enabled + ' },';
         });
         const content = '// ============================================================\n' +
-            '// KONFIGURASI GAMBAR GAME - Digital Turbine.com\n' +
+            '// KONFIGURASI GAMBAR GAME - Digital Turbine.ink\n' +
             '// Terakhir diperbarui otomatis: ' + new Date().toLocaleString('id-ID') + '\n' +
             '// ============================================================\n\n' +
             'const GAME_IMAGES = [\n' + lines.join('\n') + '\n];\n';
@@ -2059,7 +2059,7 @@ function mulaiAdmin() {
         });
 
         const content = '// ============================================================\n' +
-            '// KONFIGURASI GAMBAR GAME - Digital Turbine.com\n' +
+            '// KONFIGURASI GAMBAR GAME - Digital Turbine.ink\n' +
             '// Dihasilkan otomatis dari Panel Admin pada ' + new Date().toLocaleString('id-ID') + '\n' +
             '// ============================================================\n\n' +
             'const GAME_IMAGES = [\n' + lines.join('\n') + '\n];\n';
@@ -2098,7 +2098,7 @@ function mulaiAdmin() {
 
     function isiFormPengaturan() {
         const st = loadJSON(SETTINGS_KEY, {});
-        document.getElementById('game-title').value = st.judul || 'Digital Turbine.com';
+        document.getElementById('game-title').value = st.judul || 'Digital Turbine.ink';
         document.getElementById('game-description').value = st.deskripsi || 'Pilih tingkatan, jalankan misi, selesaikan survey, kumpulkan poin!';
         document.getElementById('game-sambutan').value = st.sambutan || 'Selamat datang! Pilih tingkatan panelismu, selesaikan misi, dan kumpulkan poin!';
         document.getElementById('kontak-wa').value = st.wa || '';

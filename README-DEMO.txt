@@ -1,5 +1,5 @@
 ============================================================
- PANDUAN DEMO — Digital Turbine.com (versi GitHub Pages)
+ PANDUAN DEMO — Digital Turbine.ink (versi GitHub Pages)
 ============================================================
 
 Folder ini khusus untuk DEMO ke klien di GitHub Pages.
@@ -17,7 +17,7 @@ b. Unggah SELURUH isi folder ini ke repositori (bukan foldernya,
    Cara cepat via web: upload file satu per satu, atau via Git:
      git init
      git add .
-     git commit -m "Demo Digital Turbine.com"
+     git commit -m "Demo Digital Turbine.ink"
      git branch -M main
      git remote add origin https://github.com/USERNAME/digital-turbine-demo.git
      git push -u origin main
@@ -89,5 +89,5 @@ HALAMAN USER  : https://.../login.html
   paket "Digital-Turbine-Siap-Unggah.zip" dari folder proyek.
 
 ============================================================
- Digital Turbine.com — berkas demo, bukan untuk produksi
+ Digital Turbine.ink — berkas demo, bukan untuk produksi
 ============================================================

@@ -1,5 +1,5 @@
 // ============================================================
-// Sistem Bahasa — Digital Turbine.com
+// Sistem Bahasa — Digital Turbine.ink
 // 16 negara. Prioritas: Indonesia, Inggris, China, Thailand,
 // India (Hindi), Malaysia. Kunci disimpan di localStorage
 // ('dt_bahasa'). Default: Indonesia.

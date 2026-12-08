@@ -42,7 +42,7 @@
     <circle cx="256" cy="256" r="20" fill="#1b1b26"/>
   </g>
 
-  <!-- Tulisan DT.COM -->
+  <!-- Tulisan DT.INK -->
   <g font-family="Poppins, Arial, sans-serif" font-weight="800">
     <text x="170" y="306" font-size="104" fill="#000" opacity="0.5"
           filter="url(#blur11a)" transform="translate(0,8)">DT</text>
@@ -51,7 +51,7 @@
     <text x="170" y="302" font-size="104" fill="none" stroke="#ffd9ae" stroke-width="2.5"
           opacity="0.65" transform="translate(0,-3)">DT</text>
 
-    <text x="320" y="302" font-size="44" font-weight="700" fill="#ff8b23">.COM</text>
+    <text x="320" y="302" font-size="44" font-weight="700" fill="#ff8b23">.INK</text>
   </g>
 
   <!-- Garis kecepatan bawah -->

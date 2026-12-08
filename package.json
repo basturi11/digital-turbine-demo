@@ -1,7 +1,7 @@
 {
   "name": "digital-turbine-demo",
   "version": "1.0.0",
-  "description": "Demo Digital Turbine.com — server demo ringan (server-demo.js)",
+  "description": "Demo Digital Turbine.ink — server demo ringan (server-demo.js)",
   "main": "server-demo.js",
   "scripts": {
     "start": "node server-demo.js"

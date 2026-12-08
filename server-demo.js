@@ -1,5 +1,5 @@
 /* ============================================================
-   SERVER-DEMO.JS — Server demo ringan untuk Digital Turbine.com
+   SERVER-DEMO.JS — Server demo ringan untuk Digital Turbine.ink
    ------------------------------------------------------------
    • Tanpa dependensi eksternal — cukup Node.js 18+
    • Jalankan:  node server-demo.js
@@ -390,7 +390,7 @@ http.createServer((req, res) => {
 }).listen(PORT, () => {
     console.log('');
     console.log('==============================================');
-    console.log('  SERVER DEMO Digital Turbine.com BERJALAN');
+    console.log('  SERVER DEMO Digital Turbine.ink BERJALAN');
     console.log('  Lokal    : http://localhost:' + PORT);
     console.log('  Panel    : http://localhost:' + PORT + '/Admin/');
     console.log('  Perangkat lain (Wi-Fi sama): http://' + alamatLokal() + ':' + PORT);

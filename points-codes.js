@@ -1,5 +1,5 @@
 // ============================================================
-// Utilitas Kode Top-Up Poin - Digital Turbine.com
+// Utilitas Kode Top-Up Poin - Digital Turbine.ink
 // Dipakai bersama oleh: index.html (game) dan Admin/index.html
 //
 // Format kode: DT-XXXX-XXXX
