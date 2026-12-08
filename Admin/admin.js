@@ -191,14 +191,10 @@ function mulaiAdmin() {
     }
     segarkanAkunAdmin();   // tarik berkas → perubahan Notepad langsung berlaku
 
-    let session = loadJSON(SESSION_KEY, null);
-
-    // Mode demo: TANPA halaman login — masuk otomatis sebagai admin-demo.
-    // Halaman login hanya tampil lagi setelah menekan tombol Keluar.
-    if (!session) {
-        session = { username: 'admin-demo', role: 'Admin' };
-        saveJSON(SESSION_KEY, session);
-    }
+    // Opsi C: sesi TIDAK disimpan & TIDAK ada masuk otomatis —
+    // panel SELALU meminta login setiap kali dibuka.
+    try { localStorage.removeItem(SESSION_KEY); } catch (e) { /* abaikan */ }
+    let session = null;
 
     function getRole(name) { return roles.find(r => r.name === name); }
 
@@ -304,7 +300,6 @@ function mulaiAdmin() {
                     if (idx >= 0) accounts[idx] = entri; else accounts.push(entri);
                     saveJSON(ACCOUNTS_KEY, accounts);
                     session = { username: a.username, role: a.role };
-                    saveJSON(SESSION_KEY, session);
                     addLog(a.username, 'Masuk ke panel admin (role: ' + a.role + ')');
                     applySession();
                     renderLogs(); renderRoles(); renderAdminChat();
@@ -321,7 +316,6 @@ function mulaiAdmin() {
         }
         err.classList.add('hidden');
         session = { username: acc.username, role: acc.role };
-        saveJSON(SESSION_KEY, session);
         addLog(acc.username, 'Masuk ke panel admin (role: ' + acc.role + ')');
         applySession();
         renderLogs();
