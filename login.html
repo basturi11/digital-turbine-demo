@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+    <script src="captcha-manusia.js" defer></script>
     <script src="demo-api.js?v=2"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -278,24 +279,32 @@
                 if (String(a.username).toLowerCase() === u && a.password === p) akun = a;
             });
             if (!akun) {
-                // Tidak ada di perangkat ini — cari di data terpusat server
-                // (akun yang mendaftar dari HP/perangkat lain tetap bisa masuk)
-                dataServer().then(function(d) {
-                    var temuan = null;
-                    if (d && Array.isArray(d.akun)) {
-                        d.akun.forEach(function(a) {
-                            if (String(a.username).toLowerCase() === u && a.password === p) temuan = a;
-                        });
+                // Verifikasi lewat server (sandi ter-hash) + tiket verifikasi manusia
+                fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': 'true' },
+                    body: JSON.stringify({ username: u, password: p, tiket: dtTiket() })
+                })
+                .then(function(r) { return r.json(); })
+                .then(function(hasil) {
+                    if (hasil && hasil.perluCaptcha) {
+                        try { sessionStorage.removeItem('dt_tiket_manusia'); } catch (e) {}
+                        window.dtTampilkanCaptcha();
+                        return;
                     }
-                    if (temuan) {
+                    if (hasil && hasil.ok && hasil.akun) {
+                        var temuan = hasil.akun;
                         var daftar = akunSemua();
                         var sudah = daftar.some(function(a) { return String(a.username).toLowerCase() === u; });
-                        if (!sudah) daftar.push(temuan);
+                        if (!sudah) daftar.push({ username: temuan.username, password: '', nama: temuan.nama || temuan.username, demo: !!temuan.demo });
                         simpanAkun(daftar);
                         masukSession(temuan);
                     } else {
-                        pesan('pesan-masuk', 'Nama pengguna atau kata sandi salah. Belum punya akun? Daftar dulu ya.');
+                        pesan('pesan-masuk', (hasil && hasil.pesan) || 'Nama pengguna atau kata sandi salah. Belum punya akun? Daftar dulu ya.');
                     }
+                })
+                .catch(function() {
+                    pesan('pesan-masuk', 'Server tidak dapat dihubungi — coba lagi.');
                 });
                 return;
             }
@@ -381,10 +390,16 @@
             fetch('/api/daftar-mulai', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': 'true' },
-                body: JSON.stringify({ nama: nama, username: u, password: p, email: email, hp: hp })
+                body: JSON.stringify({ nama: nama, username: u, password: p, email: email, hp: hp, tiket: dtTiket() })
             })
             .then(function(r) { return r.json(); })
             .then(function(hasil) {
+                if (hasil && hasil.perluCaptcha) {
+                    try { sessionStorage.removeItem('dt_tiket_manusia'); } catch (e) {}
+                    window.dtTampilkanCaptcha();
+                    tombol.disabled = false; tombol.textContent = '📩 Daftar & Kirim Kode OTP';
+                    return;
+                }
                 tombol.disabled = false; tombol.textContent = '📩 Daftar & Kirim Kode OTP';
                 if (!hasil || hasil.ok !== true) {
                     pesan('pesan-daftar', (hasil && hasil.pesan) || 'Gagal mendaftar — coba lagi.');

@@ -81,6 +81,15 @@
         'GET /api/admin-akun': function (p, d) {
             return json({ akun: bacaAdmin().map(function (a) { return { username: a.username, role: a.role }; }) });
         },
+        'GET /api/captcha-baru': function () {
+            return json({ ok: true, id: 'demo', svg: '<svg xmlns="http://www.w3.org/2000/svg" width="220" height="70"><rect width="220" height="70" fill="#f4f6ff" rx="10"/><text x="34" y="50" font-size="34" font-weight="700" fill="#ff8b23">DEMO</text></svg>' });
+        },
+        'POST /api/captcha-cek': function (p, d) {
+            var tiket = 'tiket-demo-' + Date.now();
+            if (!d.captcha) d.captcha = {};
+            d.captcha[tiket] = { lulus: 1, dibuat: Date.now() };
+            return json({ ok: true, tiket: tiket });
+        },
         'GET /api/gateway-lihat': function () {
             return json({ smtp: { host: '', port: '', user: '', dari: '', passAda: false }, fonnte: { tokenAda: false }, demo: true });
         },

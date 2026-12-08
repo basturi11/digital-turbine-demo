@@ -35,7 +35,7 @@ function dbBaru() {
         urutan: {}, kode: {}, kodeTerpakai: {},
         saldo: { 'pemain-demo': 5000, budi: 3000 },
         riwayat: {}, misi: {}, tier_aktif: {}, urutan_tingkatan: {},
-        dihapus: [], daftarPending: {}, log_aktivitas: [], konten: {}
+        dihapus: [], daftarPending: {}, sandiPending: {}, captcha: {}, log_aktivitas: [], konten: {}
     };
 }
 let db;
@@ -63,11 +63,50 @@ function kirimJson(res, status, obj) {
 // ============================================================
 // Endpoint API demo — perilaku sama dengan server asli
 // ============================================================
+// ===== Verifikasi manusia (captcha server) =====
+const CAPTCHA_AZ = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function captchaTiketValid(tiket) {
+    if (!tiket) return false;
+    const now = Date.now();
+    for (const k in db.captcha) {
+        const c = db.captcha[k];
+        if (now - (c.dibuat || 0) > 15 * 60 * 1000) { delete db.captcha[k]; continue; }
+        if (c.lulus && c.tiket === String(tiket)) { delete db.captcha[k]; return true; }   // sekali pakai
+    }
+    return false;
+}
+function captchaBuat() {
+    const now = Date.now();
+    for (const k in db.captcha) { if (now - (db.captcha[k].dibuat || 0) > 10 * 60 * 1000) delete db.captcha[k]; }
+    let kode = '';
+    for (let i = 0; i < 5; i++) kode += CAPTCHA_AZ[Math.floor(Math.random() * CAPTCHA_AZ.length)];
+    const id = require('crypto').randomBytes(12).toString('hex');
+    db.captcha[id] = { kode: kode, dibuat: now };
+    let huruf = '';
+    for (let i = 0; i < kode.length; i++) {
+        const x = 20 + i * 42 + Math.floor(Math.random() * 10);
+        const y = 46 + Math.floor(Math.random() * 12);
+        const rot = (Math.random() * 44 - 22).toFixed(1);
+        const warna = ['#ff8b23', '#00c2ff', '#6a3bff', '#1d8a53', '#d64550'][Math.floor(Math.random() * 5)];
+        huruf += '<text x="' + x + '" y="' + y + '" font-size="36" font-weight="700" fill="' + warna + '" transform="rotate(' + rot + ' ' + x + ' ' + y + ')">' + kode[i] + '</text>';
+    }
+    let garis = '';
+    for (let i = 0; i < 5; i++) {
+        garis += '<line x1="' + Math.floor(Math.random() * 220) + '" y1="' + Math.floor(Math.random() * 70) + '" x2="' + Math.floor(Math.random() * 220) + '" y2="' + Math.floor(Math.random() * 70) + '" stroke="#8892b0" stroke-width="1" opacity="0.55"/>';
+    }
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="220" height="70" viewBox="0 0 220 70"><rect width="220" height="70" fill="#f4f6ff" rx="10"/>' + garis + huruf + '</svg>';
+    return { id: id, svg: svg };
+}
+
 const API = {
     'GET /api/publik': (p) => ({ s: 200, j: { urutan: db.urutan || {}, tier_aktif: db.tier_aktif || {}, urutan_tingkatan: db.urutan_tingkatan || {} } }),
     'GET /api/data': () => ({ s: 200, j: db }),
     'GET /api/konten': () => ({ s: 200, j: { syarat: db.konten.syarat || '', tanggal: db.konten.tanggal || '', privasi: db.konten.privasi || '', tanggalPrivasi: db.konten.tanggalPrivasi || '', poin: db.konten.poin || '', tanggalPoin: db.konten.tanggalPoin || '' } }),
     'GET /api/admin-akun': () => ({ s: 200, j: { akun: db.admin.map(a => ({ username: a.username, role: a.role })) } }),
+    'GET /api/captcha-baru': () => {
+        const c = captchaBuat();
+        return { s: 200, j: { ok: true, id: c.id, svg: c.svg } };
+    },
     'GET /api/gateway-lihat': () => ({ s: 200, j: { smtp: { host: '', port: '', user: '', dari: '', passAda: false }, fonnte: { tokenAda: false }, demo: true } }),
     'GET /api/log-lihat': () => ({ s: 200, j: { ok: true, logs: db.log_aktivitas || [] } }),
 
@@ -93,6 +132,7 @@ const API = {
         return { s: 200, j: { ok: true } };
     },
     'POST /api/login': (p) => {
+        if (!captchaTiketValid(p.tiket)) return { s: 403, j: { ok: false, pesan: 'Verifikasi manusia diperlukan', perluCaptcha: true } };
         const u = jstr(p.username).toLowerCase();
         const a = db.akun.find(x => x.username.toLowerCase() === u);
         if (!a || String(p.password || '') !== (a.password || '')) return { s: 200, j: { ok: false, pesan: 'Nama pengguna atau kata sandi salah' } };
@@ -120,6 +160,7 @@ const API = {
 
     // ===== Pendaftaran OTP (mode demo: kode dikembalikan utk ditampilkan) =====
     'POST /api/daftar-mulai': (p) => {
+        if (!captchaTiketValid(p.tiket)) return { s: 403, j: { ok: false, pesan: 'Verifikasi manusia diperlukan', perluCaptcha: true } };
         const u = jstr(p.username), nama = jstr(p.nama), sandi = String(p.password || '');
         const email = jstr(p.email).toLowerCase();
         let hp = jstr(p.hp).replace(/[^0-9+]/g, '');
@@ -300,6 +341,18 @@ const API = {
         return { s: 200, j: { ok: true } };
     },
     'POST /api/gateway-simpan': () => ({ s: 200, j: { ok: true, demo: true } }),
+    'POST /api/captcha-cek': (p) => {
+        const baris = db.captcha[String(p.id || '')];
+        if (!baris || baris.lulus) return { s: 400, j: { ok: false, pesan: 'Captcha tidak valid — ambil kode baru', perluCaptcha: true } };
+        if (Date.now() - baris.dibuat > 10 * 60 * 1000) { delete db.captcha[p.id]; return { s: 400, j: { ok: false, pesan: 'Captcha kedaluwarsa — ambil kode baru', perluCaptcha: true } }; }
+        if (String(p.jawab || '').trim().toUpperCase() !== String(baris.kode).toUpperCase()) {
+            delete db.captcha[p.id];
+            return { s: 400, j: { ok: false, pesan: 'Kode verifikasi salah — ambil kode baru', perluCaptcha: true } };
+        }
+        const tiket = require('crypto').randomBytes(16).toString('hex');
+        db.captcha[p.id] = { lulus: 1, tiket: tiket, dibuat: Date.now() };
+        return { s: 200, j: { ok: true, tiket: tiket } };
+    },
     'POST /api/log-tambah': (p) => {
         const actor = jstr(p.actor) || 'sistem', action = jstr(p.action);
         if (!action) return { s: 400, j: { ok: false } };
