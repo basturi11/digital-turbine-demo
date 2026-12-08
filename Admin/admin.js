@@ -566,11 +566,17 @@ function mulaiAdmin() {
             return true;
         });
         list.innerHTML = terlihat.map(function(a) {
+            // Super Admin tidak bisa dihapus — tanpa tombol Hapus
+            const roleA = getRole(a.role);
+            const terkunci = roleA && roleA.locked;
+            const tombol = terkunci ? '' :
+                ' <button type="button" class="role-delete" data-account="' +
+                escapeHtml(a.username) + '">Hapus</button>';
             return '<div class="account-item"><strong>' + escapeHtml(a.username) +
                 '</strong> — role: ' + escapeHtml(a.role) +
                 (session && a.username === session.username ? ' <span class="role-badge">(kamu)</span>' : '') +
-                ' <button type="button" class="role-delete" data-account="' +
-                escapeHtml(a.username) + '">Hapus</button></div>';
+                (terkunci ? ' <span class="role-badge">🔒 permanen</span>' : '') +
+                tombol + '</div>';
         }).join('');
         // Pilihan role: hanya Admin, Layanan Pelanggan & role buatan admin (tanpa Super Admin)
         const sel = document.getElementById('account-role');
@@ -596,6 +602,11 @@ function mulaiAdmin() {
             const uname = e.target.getAttribute('data-account');
             if (session && uname === session.username) {
                 showNotification('Tidak bisa menghapus akun yang sedang dipakai!', 'error');
+                return;
+            }
+            if (uname.toLowerCase() === 'superadmin' ||
+                (getRole((accounts.find(function(a) { return a.username === uname; }) || {}).role) || {}).locked) {
+                showNotification('Akun Super Admin tidak bisa dihapus!', 'error');
                 return;
             }
             if (!confirm('Hapus akun "' + uname + '"?')) return;
