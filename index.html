@@ -2,7 +2,6 @@
 <html lang="id">
 <head>
     <script src="auth-guard.js"></script>
-    <script src="demo-api.js?v=2"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>🎮 Digital Turbine.ink</title>
@@ -26,7 +25,7 @@
                 <button type="submit" class="pemain-btn">Masuk</button>
                 <button type="button" id="pemain-tamu" class="pemain-btn pemain-btn-tamu">Main sebagai Tamu</button>
             </form>
-            <a href="login.html#daftar" class="pemain-btn pemain-btn-tamu" style="display:block;text-align:center;text-decoration:none;">📝 Daftar Akun Baru</a>
+            </script>
         </div>
     </div>
 
@@ -54,6 +53,26 @@
         <div class="topup-row">
             <input type="text" id="topup-code" placeholder="Masukkan kode top-up (DT-XXXX-XXXX)" autocomplete="off" data-i18n-ph="topup_ph">
             <button id="topup-btn" data-i18n="tukar_poin">Tukar Poin</button>
+        </div>
+
+        <!-- ===== PENARIKAN POIN + AKUN BANK ===== -->
+        <div id="tarik-kartu" class="summary-card" style="margin-top:14px;padding:18px;text-align:left;">
+            <h3 style="margin:0 0 10px;font-size:16px;">🏦 Penarikan Poin</h3>
+            <p style="margin:0 0 12px;font-size:12.5px;color:#9aa3c0;">1 poin = Rp 8.700. Pastikan akun bank terikat sebelum mengajukan penarikan.</p>
+            <div id="tarik-bank-info" style="margin-bottom:10px;font-size:13px;color:#cdd3ea;"></div>
+            <div id="tarik-bank-form">
+                <input type="text" id="tarik-bank" placeholder="Nama bank (contoh: BCA)" autocomplete="off" style="width:100%;box-sizing:border-box;margin-bottom:8px;padding:10px 12px;border-radius:10px;border:1px solid #3a4162;background:#0e1220;color:#fff;">
+                <input type="text" id="tarik-norek" placeholder="Nomor rekening" inputmode="numeric" autocomplete="off" style="width:100%;box-sizing:border-box;margin-bottom:8px;padding:10px 12px;border-radius:10px;border:1px solid #3a4162;background:#0e1220;color:#fff;">
+                <input type="text" id="tarik-nama" placeholder="Nama pemilik rekening" autocomplete="off" style="width:100%;box-sizing:border-box;margin-bottom:8px;padding:10px 12px;border-radius:10px;border:1px solid #3a4162;background:#0e1220;color:#fff;">
+                <button type="button" id="tarik-bank-btn" style="width:100%;padding:10px 0;border:none;border-radius:10px;background:#2a3050;color:#fff;font-weight:600;cursor:pointer;">💾 Ikat Akun Bank</button>
+            </div>
+            <div id="tarik-ajukan-form" style="margin-top:12px;">
+                <input type="number" id="tarik-jumlah" placeholder="Jumlah poin ditarik (min. 100)" inputmode="numeric" min="100" style="width:100%;box-sizing:border-box;margin-bottom:8px;padding:10px 12px;border-radius:10px;border:1px solid #3a4162;background:#0e1220;color:#fff;">
+                <div id="tarik-rupiah" style="margin-bottom:8px;font-size:12.5px;color:#9aa3c0;"></div>
+                <button type="button" id="tarik-ajukan-btn" style="width:100%;padding:11px 0;border:none;border-radius:10px;background:linear-gradient(135deg,#6a3bff,#00c2ff);color:#fff;font-weight:700;cursor:pointer;">💸 Ajukan Penarikan</button>
+            </div>
+            <div id="tarik-status" style="margin-top:12px;font-size:13px;color:#cdd3ea;"></div>
+            <div id="tarik-pesan" style="margin-top:8px;font-size:13px;color:#ff9b9b;min-height:16px;"></div>
         </div>
         <!-- LAYAR 1: Pilih Tingkatan Panelis -->
         <div id="view-gelar" class="view">
@@ -171,7 +190,7 @@
 
 <script>
 (function() {
-    var daftar = ['errortrap.js', 'points-codes.js', 'images/config.js', 'bahasa.js', 'script.js?v=2'];
+    var daftar = ['errortrap.js', 'points-codes.js', 'images/config.js', 'bahasa.js', 'script.js'];
     var antiCache = '?v=' + Date.now();   // paksa muat versi terbaru, bukan cache
     function viaTag(src) {
         return new Promise(function(res) {

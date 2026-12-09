@@ -1147,6 +1147,7 @@ function mulaiAdmin() {
                 saveJSON('dt_user_urutan', urL);
                 // Simpan SALDO server (untuk kolom Saldo Poin di Manajemen User)
                 saveJSON('dt_server_saldo', d.saldo || {});
+                saveJSON('dt_server_tarik', d.tarik || {});
                 // Simpan RIWAYAT & PROGRES MISI server (hasil nyata per user)
                 saveJSON('dt_server_riwayat', d.riwayat || {});
                 saveJSON('dt_server_misi', d.misi || {});

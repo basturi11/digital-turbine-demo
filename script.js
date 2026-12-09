@@ -837,6 +837,111 @@ function mulaiSurvey() {
         }, 800);
     }
 
+
+    // ===== 💸 Penarikan poin + akun bank =====
+    function tarikPesan(txt) {
+        const el = document.getElementById('tarik-pesan');
+        if (el) el.textContent = txt || '';
+    }
+    function fmtRupiah(n) { return 'Rp ' + fmtAngka(n); }
+    function tarikRender(bank, daftar) {
+        const info = document.getElementById('tarik-bank-info');
+        const form = document.getElementById('tarik-bank-form');
+        if (info && form) {
+            if (bank) {
+                info.innerHTML = '🏦 Terikat: <b>' + (bank.bank || '') + '</b> • ' + (bank.norek || '') + ' • ' + (bank.nama || '') +
+                    ' <button type="button" id="tarik-bank-ubah" style="margin-left:8px;padding:3px 10px;font-size:11px;border-radius:6px;border:1px solid #3a4162;background:transparent;color:#9aa3c0;cursor:pointer;">ubah</button>';
+                form.style.display = 'none';
+                const ubah = document.getElementById('tarik-bank-ubah');
+                if (ubah) ubah.addEventListener('click', function() { form.style.display = ''; info.innerHTML = ''; });
+            } else {
+                info.innerHTML = '🔓 Akun bank belum terikat.';
+                form.style.display = '';
+            }
+        }
+        const st = document.getElementById('tarik-status');
+        if (st) {
+            st.innerHTML = (daftar && daftar.length) ? daftar.map(function(r) {
+                return '<div style="padding:6px 10px;background:rgba(255,255,255,.04);border-radius:8px;margin-bottom:5px;">' +
+                    (r.status === 'menunggu' ? '🟡 Menunggu' : '🟢 Diterima') + ' — <b>' + fmtAngka(r.jumlah) + ' poin</b> ≈ ' + fmtRupiah(r.jumlah * 8700) +
+                    ' — ' + (r.waktu || '') + '</div>';
+            }).join('') : '';
+        }
+    }
+    function tarikMuat() {
+        const u = userAktif();
+        if (!u || typeof fetch !== 'function') return;
+        fetch('/api/tarik-saya', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': 'true' },
+            body: JSON.stringify({ username: u })
+        })
+        .then(function(r) { return r.json(); })
+        .then(function(hasil) {
+            if (hasil && hasil.ok) tarikRender(hasil.bank, hasil.daftar || []);
+        })
+        .catch(function() { /* offline */ });
+    }
+    (function pasangTarik() {
+        const bankBtn = document.getElementById('tarik-bank-btn');
+        const ajukanBtn = document.getElementById('tarik-ajukan-btn');
+        const jumlahEl = document.getElementById('tarik-jumlah');
+        if (jumlahEl) jumlahEl.addEventListener('input', function() {
+            const n = parseInt(jumlahEl.value, 10) || 0;
+            const rp = document.getElementById('tarik-rupiah');
+            if (rp) rp.textContent = n > 0 ? '≈ ' + fmtRupiah(n * 8700) : '';
+        });
+        if (bankBtn) bankBtn.addEventListener('click', function() {
+            tarikPesan('');
+            const u = userAktif();
+            const bank = (document.getElementById('tarik-bank').value || '').trim();
+            const norek = (document.getElementById('tarik-norek').value || '').trim();
+            const nama = (document.getElementById('tarik-nama').value || '').trim();
+            if (!u) { tarikPesan('Masuk dulu untuk mengikat akun bank.'); return; }
+            if (!bank || !norek || !nama) { tarikPesan('Lengkapi semua data bank.'); return; }
+            fetch('/api/bank-simpan', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': 'true' },
+                body: JSON.stringify({ username: u, bank: bank, norek: norek, nama: nama })
+            })
+            .then(function(r) { return r.json(); })
+            .then(function(hasil) {
+                if (hasil && hasil.ok) { tarikMuat(); showNotification('🏦 Akun bank terikat.', 'success'); }
+                else tarikPesan((hasil && hasil.pesan) || 'Gagal menyimpan data bank.');
+            })
+            .catch(function() { tarikPesan('Server tidak dapat dihubungi.'); });
+        });
+        if (ajukanBtn) ajukanBtn.addEventListener('click', function() {
+            tarikPesan('');
+            const u = userAktif();
+            const jumlah = parseInt((document.getElementById('tarik-jumlah').value || ''), 10) || 0;
+            if (!u) { tarikPesan('Masuk dulu untuk mengajukan penarikan.'); return; }
+            if (jumlah < 100) { tarikPesan('Penarikan minimal 100 poin.'); return; }
+            fetch('/api/tarik-ajukan', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': 'true' },
+                body: JSON.stringify({ username: u, jumlah: jumlah })
+            })
+            .then(function(r) { return r.json(); })
+            .then(function(hasil) {
+                if (hasil && hasil.ok) {
+                    points = hasil.saldo;
+                    savePoints();
+                    updatePointsDisplay();
+                    document.getElementById('tarik-jumlah').value = '';
+                    document.getElementById('tarik-rupiah').textContent = '';
+                    showNotification('💸 Permintaan penarikan diajukan — menunggu persetujuan admin.', 'success');
+                    tarikMuat();
+                } else {
+                    tarikPesan((hasil && hasil.pesan) || 'Gagal mengajukan penarikan.');
+                }
+            })
+            .catch(function() { tarikPesan('Server tidak dapat dihubungi.'); });
+        });
+        // muat saat halaman siap (setelah login)
+        document.addEventListener('DOMContentLoaded', function() { setTimeout(tarikMuat, 600); });
+    })();
+
     // ===== Pesan =====
     function showMessage(text, type) {
         messageElement.textContent = text;
