@@ -838,6 +838,24 @@ function mulaiSurvey() {
     }
 
 
+    function tarikKirim(url, isi, coba) {
+        coba = coba || 0;
+        return fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': 'true' },
+            body: JSON.stringify(isi)
+        })
+        .then(function(r) { return r.json(); })
+        .catch(function(e) {
+            if (coba < 2) {
+                return new Promise(function(res) { setTimeout(res, 1500); }).then(function() {
+                    return tarikKirim(url, isi, coba + 1);
+                });
+            }
+            e.pesanDetail = (e && e.message) ? e.message : 'kesalahan jaringan';
+            throw e;
+        });
+    }
     // ===== 💸 Penarikan poin + akun bank =====
     function tarikPesan(txt) {
         const el = document.getElementById('tarik-pesan');
@@ -899,17 +917,14 @@ function mulaiSurvey() {
             const nama = (document.getElementById('tarik-nama').value || '').trim();
             if (!u) { tarikPesan('Masuk dulu untuk mengikat akun bank.'); return; }
             if (!bank || !norek || !nama) { tarikPesan('Lengkapi semua data bank.'); return; }
-            fetch('/api/bank-simpan', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': 'true' },
-                body: JSON.stringify({ username: u, bank: bank, norek: norek, nama: nama })
-            })
-            .then(function(r) { return r.json(); })
+            tarikKirim('/api/bank-simpan', { username: u, bank: bank, norek: norek, nama: nama })
             .then(function(hasil) {
                 if (hasil && hasil.ok) { tarikMuat(); showNotification('🏦 Akun bank terikat.', 'success'); }
                 else tarikPesan((hasil && hasil.pesan) || 'Gagal menyimpan data bank.');
             })
-            .catch(function() { tarikPesan('Server tidak dapat dihubungi.'); });
+            .catch(function(e) {
+                tarikPesan('Server tidak dapat dihubungi (' + ((e && e.message) || 'kesalahan jaringan') + ') — sudah 3 percobaan. Coba lagi sebentar.');
+            });
         });
         if (ajukanBtn) ajukanBtn.addEventListener('click', function() {
             tarikPesan('');
@@ -917,12 +932,7 @@ function mulaiSurvey() {
             const jumlah = parseInt((document.getElementById('tarik-jumlah').value || ''), 10) || 0;
             if (!u) { tarikPesan('Masuk dulu untuk mengajukan penarikan.'); return; }
             if (jumlah < 100) { tarikPesan('Penarikan minimal 100 poin.'); return; }
-            fetch('/api/tarik-ajukan', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': 'true' },
-                body: JSON.stringify({ username: u, jumlah: jumlah })
-            })
-            .then(function(r) { return r.json(); })
+            tarikKirim('/api/tarik-ajukan', { username: u, jumlah: jumlah })
             .then(function(hasil) {
                 if (hasil && hasil.ok) {
                     points = hasil.saldo;
@@ -936,7 +946,9 @@ function mulaiSurvey() {
                     tarikPesan((hasil && hasil.pesan) || 'Gagal mengajukan penarikan.');
                 }
             })
-            .catch(function() { tarikPesan('Server tidak dapat dihubungi.'); });
+            .catch(function(e) {
+                tarikPesan('Server tidak dapat dihubungi (' + ((e && e.message) || 'kesalahan jaringan') + ') — sudah 3 percobaan. Coba lagi sebentar.');
+            });
         });
         // muat saat halaman siap (setelah login)
         document.addEventListener('DOMContentLoaded', function() { setTimeout(tarikMuat, 600); });
