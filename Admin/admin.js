@@ -255,6 +255,7 @@ function mulaiAdmin() {
             }
             if (sectionId === 'livechat') { markChatRead(); renderAdminChat(); }
             if (sectionId === 'logs') segarkanLog();
+            if (sectionId === 'users') renderTarik();
             if (sectionId === 'roles') renderRoles();
             if (sectionId === 'users') {
                 users = muatUserTerdaftar();   // selalu segar saat menu dibuka
@@ -2558,6 +2559,51 @@ function mulaiAdmin() {
         if (tutup) tutup.addEventListener('click', function() { modal.remove(); });
     }
 
+    // 💸 Daftar permintaan penarikan poin (dari semua user)
+    function renderTarik() {
+        const kotak = document.getElementById('tarik-daftar');
+        if (!kotak) return;
+        const semua = loadJSON('dt_server_tarik', {});
+        const baris = [];
+        Object.keys(semua).forEach(function(u) {
+            (semua[u] || []).forEach(function(r) {
+                baris.push({ u: u, r: r });
+            });
+        });
+        if (!baris.length) { kotak.innerHTML = '<p style="color:#777;font-size:13px;">Belum ada permintaan penarikan.</p>'; return; }
+        kotak.innerHTML = baris.map(function(x) {
+            const r = x.r;
+            const menunggu = r.status === 'menunggu';
+            const rupiah = fmtPoin(parseInt(r.jumlah, 10) * 8700);
+            return '<div style="padding:10px 14px;background:#f5f6fa;border-radius:10px;margin-bottom:8px;font-size:13px;color:#222;">' +
+                '<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">' +
+                '<span><b>@' + escapeHtml(x.u) + '</b> menarik <b>' + fmtPoin(r.jumlah) + ' poin</b> ≈ Rp ' + rupiah + '</span>' +
+                '<span>' + (menunggu ? '🟡 Menunggu' : '🟢 Diterima ' + escapeHtml(r.waktuProses || '')) + '</span>' +
+                '</div>' +
+                '<div style="color:#555;margin-top:3px;">🏦 ' + escapeHtml(r.bank || '-') + ' • ' + escapeHtml(r.norek || '-') + ' • ' + escapeHtml(r.nama || '-') +
+                ' — ' + escapeHtml(r.waktu || '') + '</div>' +
+                (menunggu ? '<button type="button" class="save-btn" data-tarik-user="' + escapeHtml(x.u) + '" data-tarik-id="' + escapeHtml(r.id) + '" style="margin-top:8px;padding:7px 14px;font-size:13px;">✅ Accept</button>' +
+                    ' <button type="button" data-tolak-user="' + escapeHtml(x.u) + '" data-tolak-id="' + escapeHtml(r.id) + '" style="margin-top:8px;padding:7px 14px;font-size:13px;border:none;border-radius:8px;background:#dc3545;color:#fff;font-weight:600;cursor:pointer;font-family:inherit;">❌ Tolak</button>' : '') +
+                '</div>';
+        }).join('');
+    }
+    document.addEventListener('click', function(e) {
+        const b = e.target.closest('button[data-tarik-id]');
+        if (!b) return;
+        const u = b.getAttribute('data-tarik-user');
+        const id = b.getAttribute('data-tarik-id');
+        if (!confirm('Tandai permintaan penarikan ' + id + ' dari @' + u + ' sebagai DITERIMA?\nPastikan transfer bank sudah dilakukan.')) return;
+        fetch('/api/tarik-terima', { method: 'POST', headers: kepalaAdmin(), body: JSON.stringify({ username: u, id: id }) })
+            .then(function(r) { return r.json(); })
+            .then(function(hasil) {
+                if (hasil && hasil.ok) {
+                    showNotification('✅ Penarikan ' + id + ' ditandai DITERIMA.', 'success');
+                    addLog(session ? session.username : 'admin', '💸 Menerima penarikan poin ' + id + ' (@' + u + ')');
+                    segarkanDariServer(function() { renderTarik(); users = muatUserTerdaftar(); updateUserTable(); });
+                } else showNotification((hasil && hasil.pesan) || 'Gagal memproses.', 'error');
+            })
+            .catch(function() { showNotification('Server tidak tersedia.', 'error'); });
+    });
     // Tutup semua menu Atur saat klik di luar / saat tabel di-scroll
     document.addEventListener('click', function(e) {
         if (!e.target.closest || !e.target.closest('.atur-wrap')) {

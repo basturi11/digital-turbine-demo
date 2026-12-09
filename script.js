@@ -872,7 +872,7 @@ function mulaiSurvey() {
         if (st) {
             st.innerHTML = (daftar && daftar.length) ? daftar.map(function(r) {
                 return '<div style="padding:6px 10px;background:rgba(255,255,255,.04);border-radius:8px;margin-bottom:5px;">' +
-                    (r.status === 'menunggu' ? '🟡 Menunggu' : '🟢 Diterima') + ' — <b>' + fmtAngka(r.jumlah) + ' poin</b> ≈ ' + fmtRupiah(r.jumlah * 8700) +
+                    (r.status === 'menunggu' ? '🟡 Menunggu' : (r.status === 'ditolak' ? '🔴 Ditolak — poin dikembalikan ke saldo' : '🟢 Diterima')) + ' — <b>' + fmtAngka(r.jumlah) + ' poin</b> ≈ ' + fmtRupiah(r.jumlah * 8700) +
                     ' — ' + (r.waktu || '') + '</div>';
             }).join('') : '';
         }

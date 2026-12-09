@@ -142,6 +142,18 @@ const API = {
         r.status = 'diterima'; r.waktuProses = waktu();
         return { s: 200, j: { ok: true } };
     },
+    'POST /api/tarik-tolak': (p) => {
+        const u = jstr(p.username), idA = jstr(p.id);
+        const arr = (db.tarik && db.tarik[u]) || [];
+        const r = arr.filter(function(x) { return x.id === idA; })[0];
+        if (!r) return { s: 404, j: { ok: false, pesan: 'Permintaan tidak ditemukan' } };
+        if (r.status !== 'menunggu') return { s: 200, j: { ok: false, pesan: 'Permintaan sudah diproses' } };
+        r.status = 'ditolak'; r.waktuProses = waktu();
+        db.saldo[u] = jint(db.saldo[u]) + r.jumlah;   // kembalikan poin ditahan
+        if (!db.riwayatPoin) db.riwayatPoin = [];
+        db.riwayatPoin.unshift({ username: u, waktu: waktu(), jenis: 'Penarikan ditolak (dikembalikan)', jumlah: '+' + r.jumlah, saldo: db.saldo[u], ket: idA + ' oleh admin' });
+        return { s: 200, j: { ok: true, saldo: db.saldo[u] } };
+    },
     'POST /api/riwayat-poin': (p) => {
         const u = jstr(p.username);
         const daftar = (db.riwayatPoin || []).filter(function(r) { return r.username === u; }).slice(0, 60);

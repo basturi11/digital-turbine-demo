@@ -123,6 +123,18 @@
             r.status = 'diterima'; r.waktuProses = waktu();
             return json({ ok: true });
         },
+        'POST /api/tarik-tolak': function (p, d) {
+            var u = jstr(p.username), idA = jstr(p.id);
+            var arr = (d.tarik && d.tarik[u]) || [];
+            var r = arr.filter(function(x) { return x.id === idA; })[0];
+            if (!r) return json({ ok: false, pesan: 'Permintaan tidak ditemukan' }, 404);
+            if (r.status !== 'menunggu') return json({ ok: false, pesan: 'Permintaan sudah diproses' });
+            r.status = 'ditolak'; r.waktuProses = waktu();
+            d.saldo[u] = jint(d.saldo[u]) + r.jumlah;
+            if (!d.riwayatPoin) d.riwayatPoin = [];
+            d.riwayatPoin.unshift({ username: u, waktu: waktu(), jenis: 'Penarikan ditolak (dikembalikan)', jumlah: '+' + r.jumlah, saldo: d.saldo[u], ket: idA + ' oleh admin' });
+            return json({ ok: true, saldo: d.saldo[u] });
+        },
         'POST /api/riwayat-poin': function (p, d) {
             var u = jstr(p.username);
             var daftar = (d.riwayatPoin || []).filter(function(r) { return r.username === u; }).slice(0, 60);
