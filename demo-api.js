@@ -81,6 +81,14 @@
         'GET /api/admin-akun': function (p, d) {
             return json({ akun: bacaAdmin().map(function (a) { return { username: a.username, role: a.role }; }) });
         },
+        'POST /api/saldo-saya': function (p, d) {
+            return json({ ok: true, saldo: jint(d.saldo[jstr(p.username)]) });
+        },
+        'POST /api/riwayat-poin': function (p, d) {
+            var u = jstr(p.username);
+            var daftar = (d.riwayatPoin || []).filter(function(r) { return r.username === u; }).slice(0, 60);
+            return json({ ok: true, daftar: daftar });
+        },
         'GET /api/captcha-baru': function () {
             return json({ ok: true, id: 'demo', svg: '<svg xmlns="http://www.w3.org/2000/svg" width="220" height="70"><rect width="220" height="70" fill="#f4f6ff" rx="10"/><text x="34" y="50" font-size="34" font-weight="700" fill="#ff8b23">DEMO</text></svg>' });
         },
@@ -213,16 +221,21 @@
             var sekarang = jint(d.saldo[u]);
             if (sekarang < biaya) return json({ ok: false, pesan: 'Saldo poin tidak cukup', butuh: biaya, saldo: sekarang });
             var tierS = (d.misi[u] && d.misi[u].tier) || 'Panelis Pemula';
-            var bonus = TIER_BONUS[tierS] !== undefined ? TIER_BONUS[tierS] : 10;
-            var keuntungan = Math.max(1, Math.round(biaya * bonus / 100));
-            d.saldo[u] = sekarang - biaya + (biaya + keuntungan);
-            return json({ ok: true, keuntungan: keuntungan, bonus: bonus, saldo: d.saldo[u] });
+            d.saldo[u] = sekarang - biaya;
+            if (!d.potongan) d.potongan = {};
+            if (!d.potongan[u]) d.potongan[u] = {};
+            d.potongan[u][tierS] = (parseInt(d.potongan[u][tierS], 10) || 0) + biaya;
+            if (!d.riwayatPoin) d.riwayatPoin = [];
+            d.riwayatPoin.unshift({ waktu: waktu(), jenis: 'Potong survey', jumlah: '-' + biaya, saldo: d.saldo[u], ket: 'Tingkatan ' + tierS });
+            return json({ ok: true, potong: biaya, saldo: d.saldo[u], tier: tierS });
         },
         'POST /api/saldo-ubah': function (p, d) {
             var u = jstr(p.username), delta = jint(p.delta);
             if (!u || !delta) return json({ ok: false, pesan: 'Data tidak lengkap' }, 400);
             var sekarang = jint(d.saldo[u]);
             d.saldo[u] = Math.max(0, sekarang + delta);
+            if (!d.riwayatPoin) d.riwayatPoin = [];
+            d.riwayatPoin.unshift({ waktu: waktu(), jenis: delta > 0 ? 'Tambah oleh admin' : 'Kurangi oleh admin', jumlah: (delta > 0 ? '+' : '−') + Math.abs(d.saldo[u] - sekarang), saldo: d.saldo[u], ket: 'Panel admin' });
             return json({ ok: true, saldo: d.saldo[u], sebelum: sekarang, berubah: Math.abs(d.saldo[u] - sekarang) });
         },
         'POST /api/saldo-set': function (p, d) {
@@ -347,6 +360,8 @@
             d.saldo[u] = jint(d.saldo[u]) + dibayar;
             if (d.potongan[u]) delete d.potongan[u][tier];
             if (d.misi) delete d.misi[u];
+            if (!d.riwayatPoin) d.riwayatPoin = [];
+            d.riwayatPoin.unshift({ waktu: waktu(), jenis: 'Pembayaran tingkatan', jumlah: '+' + dibayar, saldo: d.saldo[u], ket: tier });
             return json({ ok: true, selesai: true, tier: tier, dipakai: dipakai, keuntungan: keuntungan, dibayar: dibayar, bonus: bonus, saldo: d.saldo[u] });
         },
         'POST /api/log-tambah': function (p, d) {

@@ -2233,6 +2233,7 @@ function mulaiAdmin() {
                             <div class="atur-pisah"></div>
                             <button data-aksi="${aksiLuncur}" data-user="${escapeHtml(user.username)}">${teksLuncur}</button>
                             <button data-aksi="riwayat" data-user="${escapeHtml(user.username)}">📜 Riwayat Survey</button>
+                            <button data-aksi="riwayat_poin" data-user="${escapeHtml(user.username)}">📜 Riwayat Poin</button>
                             <div class="atur-pisah"></div>
                             <button data-aksi="${beku ? 'buka' : 'bekukan'}" data-user="${escapeHtml(user.username)}">${beku ? '🔓 Buka Bekuan' : '🧊 Bekukan akun'}</button>
                             ${bisaHapus ? '<button data-aksi="hapus" data-user="' + escapeHtml(user.username) + '" class="bahaya">🗑️ Hapus akun</button>' : ''}
@@ -2461,6 +2462,17 @@ function mulaiAdmin() {
             return;
         }
 
+        if (aksi === 'riwayat_poin') {
+            fetch('/api/riwayat-poin', { method: 'POST', headers: kepalaAdmin(), body: JSON.stringify({ username: uname }) })
+            .then(function(r) { return r.json(); })
+            .then(function(hasil) {
+                if (hasil && hasil.ok) tampilRiwayatPoin(uname, hasil.daftar || []);
+                else showNotification('Gagal memuat riwayat poin.', 'error');
+            })
+            .catch(function() { showNotification('Server tidak tersedia.', 'error'); });
+            return;
+        }
+
         if (aksi === 'hapus') {
             // HANYA role dengan izin khusus "Hapus User" yang boleh menghapus
             if (!hasPerm('hapus_user')) {
@@ -2482,6 +2494,35 @@ function mulaiAdmin() {
             showNotification('Akun dihapus.', 'success');
         }
     });
+
+    // 📜 Modal riwayat POIN seorang user
+    function tampilRiwayatPoin(uname, daftar) {
+        const lama = document.getElementById('riwayat-poin-modal');
+        if (lama) lama.remove();
+        const modal = document.createElement('div');
+        modal.id = 'riwayat-poin-modal';
+        modal.style.cssText = 'position:fixed;inset:0;background:rgba(10,10,18,.65);z-index:3000;display:flex;align-items:center;justify-content:center;';
+        const isi = daftar.length ? daftar.map(function(r) {
+            const warna = String(r.jumlah || '').charAt(0) === '−' || String(r.jumlah || '').charAt(0) === '-' ? '#b23b3b' : '#1d8a53';
+            return '<div style="padding:8px 12px;background:#f5f6fa;border-radius:8px;margin-bottom:6px;font-size:13px;color:#222;display:flex;justify-content:space-between;gap:10px;">' +
+                '<span>' + escapeHtml(r.waktu || '') + ' — <b>' + escapeHtml(r.jenis || '') + '</b>' +
+                ((r.ket && r.ket !== r.jenis) ? ' <span style="color:#889;">(' + escapeHtml(r.ket) + ')</span>' : '') + '</span>' +
+                '<span style="font-weight:700;color:' + warna + ';white-space:nowrap;">' + escapeHtml(r.jumlah || '') +
+                ' <span style="color:#555;font-weight:400;">(saldo ' + escapeHtml(r.saldo || '') + ')</span></span>' +
+                '</div>';
+        }).join('') : '<p style="color:#777;font-size:13px;">Belum ada pergerakan poin untuk user ini.</p>';
+        modal.innerHTML =
+            '<div style="background:#fff;border-radius:14px;max-width:640px;width:94%;max-height:80vh;overflow:auto;padding:20px 22px;">' +
+              '<h3 style="margin:0 0 4px;color:#111;font-size:16px;">📜 Riwayat Poin — @' + escapeHtml(uname) + '</h3>' +
+              '<p style="margin:0 0 12px;color:#777;font-size:12px;">' + daftar.length + ' pergerakan terakhir (potongan survey, pembayaran tingkatan, ubah admin, tukar kode)</p>' +
+              isi +
+              '<button id="rp-modal-tutup" style="margin-top:12px;padding:9px 18px;border:none;border-radius:8px;background:#232332;color:#fff;font-weight:600;cursor:pointer;font-family:inherit;">Tutup</button>' +
+            '</div>';
+        document.body.appendChild(modal);
+        modal.addEventListener('click', function(ev) { if (ev.target === modal) modal.remove(); });
+        const tutupP = document.getElementById('rp-modal-tutup');
+        if (tutupP) tutupP.addEventListener('click', function() { modal.remove(); });
+    }
 
     // 📜 Modal riwayat survey seorang user
     function tampilRiwayatUser(uname) {

@@ -103,6 +103,12 @@ const API = {
     'GET /api/data': () => ({ s: 200, j: db }),
     'GET /api/konten': () => ({ s: 200, j: { syarat: db.konten.syarat || '', tanggal: db.konten.tanggal || '', privasi: db.konten.privasi || '', tanggalPrivasi: db.konten.tanggalPrivasi || '', poin: db.konten.poin || '', tanggalPoin: db.konten.tanggalPoin || '' } }),
     'GET /api/admin-akun': () => ({ s: 200, j: { akun: db.admin.map(a => ({ username: a.username, role: a.role })) } }),
+    'POST /api/saldo-saya': (p) => ({ s: 200, j: { ok: true, saldo: jint(db.saldo[jstr(p.username)]) } }),
+    'POST /api/riwayat-poin': (p) => {
+        const u = jstr(p.username);
+        const daftar = (db.riwayatPoin || []).filter(function(r) { return r.username === u; }).slice(0, 60);
+        return { s: 200, j: { ok: true, daftar: daftar } };
+    },
     'GET /api/captcha-baru': () => {
         const c = captchaBuat();
         return { s: 200, j: { ok: true, id: c.id, svg: c.svg } };
@@ -225,18 +231,21 @@ const API = {
         const sekarang = jint(db.saldo[u]);
         if (sekarang < biaya) return { s: 200, j: { ok: false, pesan: 'Saldo poin tidak cukup', butuh: biaya, saldo: sekarang } };
         const tierS = (db.misi[u] && db.misi[u].tier) || 'Panelis Pemula';
-        const bonus = TIER_BONUS[tierS] !== undefined ? TIER_BONUS[tierS] : 10;
-        // Minimal +1 poin per survey sukses — nilai satuan (1-9) jangan sampai
-        // dibulatkan menjadi 0 (itulah sebabnya poin terlihat tidak bertambah)
-        const keuntungan = Math.max(1, Math.round(biaya * bonus / 100));
-        db.saldo[u] = sekarang - biaya + (biaya + keuntungan);
-        return { s: 200, j: { ok: true, keuntungan: keuntungan, bonus: bonus, saldo: db.saldo[u] } };
+        db.saldo[u] = sekarang - biaya;
+        if (!db.potongan) db.potongan = {};
+        if (!db.potongan[u]) db.potongan[u] = {};
+        db.potongan[u][tierS] = (parseInt(db.potongan[u][tierS], 10) || 0) + biaya;
+        if (!db.riwayatPoin) db.riwayatPoin = [];
+        db.riwayatPoin.unshift({ waktu: waktu(), jenis: 'Potong survey', jumlah: '-' + biaya, saldo: db.saldo[u], ket: 'Tingkatan ' + tierS });
+        return { s: 200, j: { ok: true, potong: biaya, saldo: db.saldo[u], tier: tierS } };
     },
     'POST /api/saldo-ubah': (p) => {
         const u = jstr(p.username), delta = jint(p.delta);
         if (!u || !delta) return { s: 400, j: { ok: false, pesan: 'Data tidak lengkap' } };
         const sekarang = jint(db.saldo[u]);
         db.saldo[u] = Math.max(0, sekarang + delta);
+        if (!db.riwayatPoin) db.riwayatPoin = [];
+        db.riwayatPoin.unshift({ waktu: waktu(), jenis: delta > 0 ? 'Tambah oleh admin' : 'Kurangi oleh admin', jumlah: (delta > 0 ? '+' : '−') + Math.abs(db.saldo[u] - sekarang), saldo: db.saldo[u], ket: 'Panel admin' });
         return { s: 200, j: { ok: true, saldo: db.saldo[u], sebelum: sekarang, berubah: Math.abs(db.saldo[u] - sekarang) } };
     },
     'POST /api/saldo-set': (p) => {
@@ -353,6 +362,7 @@ const API = {
         db.saldo[u] = sekarang + dibayar;
         if (db.potongan[u]) delete db.potongan[u][tier];
         if (db.misi) delete db.misi[u];
+        db.riwayatPoin.unshift({ waktu: waktu(), jenis: 'Pembayaran tingkatan', jumlah: '+' + dibayar, saldo: db.saldo[u], ket: tier });
         return { s: 200, j: { ok: true, selesai: true, tier: tier, dipakai: dipakai, keuntungan: keuntungan, dibayar: dibayar, bonus: bonus, saldo: db.saldo[u] } };
     },
     'POST /api/gateway-simpan': () => ({ s: 200, j: { ok: true, demo: true } }),

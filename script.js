@@ -468,6 +468,22 @@ function mulaiSurvey() {
                 const p = (JSON.parse(localStorage.getItem('dt_pemain') || 'null') || {});
                 const u = String(p.username || p.nama || '');
                 if (!u) return;
+                // Sinkronkan saldo user dari server — perubahan dari panel admin
+                // (tambah/kurangi) langsung terlihat setelah login/muat ulang
+                fetch('/api/saldo-saya', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': 'true' },
+                    body: JSON.stringify({ username: u })
+                })
+                .then(function(r) { return r.json(); })
+                .then(function(sd) {
+                    if (sd && typeof sd.saldo === 'number') {
+                        points = sd.saldo;
+                        savePoints();
+                        updatePointsDisplay();
+                    }
+                })
+                .catch(function() { /* offline */ });
                 let asgS = d.urutan[u] || d.urutan[u.toLowerCase()] || null;
                 if (!asgS) {
                     for (var k in d.urutan) {
