@@ -519,15 +519,6 @@ function mulaiSurvey() {
                         try { localStorage.setItem(kUser('points'), String(points)); } catch (e2) {}
                         updatePointsDisplay();
                     }
-                } else if (points > 0) {
-                    // Server belum punya saldo user ini — kirim saldo lokal
-                    try {
-                        fetch('/api/saldo-set', {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': 'true' },
-                            body: JSON.stringify({ username: u, nilai: points })
-                        });
-                    } catch (e3) { /* offline */ }
                 }
             })
             .catch(function() { /* offline — pakai status lokal */ });
