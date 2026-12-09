@@ -301,7 +301,8 @@ h2 {
 .user-table {
     min-width: 900px;
     width: 100%;
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0;
     background: white;
     border-radius: 10px;
     overflow: hidden;
@@ -1689,3 +1690,20 @@ nav .nav-btn.active {
 
 .sk-editor-tombol { display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
 
+
+/* ===== Kolom Aksi menempel (selalu terlihat tanpa scroll) ===== */
+.user-table th:last-child,
+.user-table td:last-child {
+    position: sticky;
+    right: 0;
+    background: #ffffff;
+    z-index: 2;
+    box-shadow: -8px 0 14px rgba(20,25,50,.12);
+}
+.user-table thead th:last-child {
+    background: #f2f3f8;
+    z-index: 3;
+}
+.user-table tr:hover td:last-child {
+    background: #f5f7fa;
+}
