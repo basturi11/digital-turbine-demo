@@ -2314,24 +2314,42 @@ function mulaiAdmin() {
         const aksi = btn.getAttribute('data-aksi');
 
         if (aksi === 'luncur' || aksi === 'tarik') {
-            const urutan = loadJSON('dt_user_urutan', {});
-            const asg = urutan[uname] || { tier: TIERS_ADMIN[0].name, seq: [], total: 0 };
-            const terisi = (asg.seq || []).filter(f => f && stock.some(x => x.file === f)).length;
             const luncur = aksi === 'luncur';
-            if (luncur && terisi === 0) {
-                showNotification('Isi dulu slot survey user ini di Kelola Survey → 👤 Per User, lalu Luncurkan.', 'error');
-                return;
-            }
-            urutan[uname] = { tier: asg.tier, seq: asg.seq || [], total: parseInt(asg.total, 10) || 0, luncur: luncur };
-            saveJSON('dt_user_urutan', urutan);
-            addLog(session ? session.username : 'admin',
-                (luncur ? '🚀 Meluncurkan survey user @' + uname + ' (' + terisi + ' slot)' : '⏸️ Menarik akses survey user @' + uname));
-            showNotification(luncur ?
-                '🚀 Survey @' + uname + ' diluncurkan — akses pengerjaan survey user ini AKTIF.' :
-                '⏸️ Akses survey @' + uname + ' ditarik.', 'success');
-            users = muatUserTerdaftar();
-            updateUserTable();
-            updateDashboard();
+            // Ambil penugasan TERBARU dari server (bukan hanya memori browser ini),
+            // gabungkan dengan lokal, lalu SINKRONKAN ke server — agar berlaku
+            // untuk user di perangkat mana pun.
+            fetch('/api/data', { headers: kepalaAdmin() })
+                .then(function(r) { return r.json(); })
+                .then(function(d) {
+                    const urutan = loadJSON('dt_user_urutan', {});
+                    const dariServer = (d && d.urutan && (d.urutan[uname] || d.urutan[uname.toLowerCase()])) || null;
+                    const asg = urutan[uname] || dariServer || { tier: TIERS_ADMIN[0].name, seq: [], total: 0 };
+                    const seqGabungan = (asg.seq && asg.seq.length) ? asg.seq : ((dariServer && dariServer.seq) ? dariServer.seq : []);
+                    const terisi = seqGabungan.filter(f => f && stock.some(x => x.file === f)).length;
+                    if (luncur && terisi === 0) {
+                        showNotification('Isi dulu slot survey user ini di Kelola Survey → 👤 Per User, lalu Luncurkan.', 'error');
+                        return;
+                    }
+                    const asgBaru = {
+                        tier: asg.tier || TIERS_ADMIN[0].name,
+                        seq: seqGabungan,
+                        total: parseInt(asg.total, 10) || 0,
+                        luncur: luncur,
+                        beku: asg.beku === true || (dariServer && dariServer.beku === true)
+                    };
+                    urutan[uname] = asgBaru;
+                    saveJSON('dt_user_urutan', urutan);
+                    kirimUserUrutanServer(uname, asgBaru);   // SINKRON ke server → user terkunci/aktif di semua perangkat
+                    addLog(session ? session.username : 'admin',
+                        (luncur ? '🚀 Meluncurkan survey user @' + uname + ' (' + terisi + ' slot)' : '⏸️ Menarik akses survey user @' + uname));
+                    showNotification(luncur ?
+                        '🚀 Survey @' + uname + ' diluncurkan — akses pengerjaan survey user ini AKTIF.' :
+                        '⏸️ Akses survey @' + uname + ' ditarik.', 'success');
+                    users = muatUserTerdaftar();
+                    updateUserTable();
+                    updateDashboard();
+                })
+                .catch(function() { showNotification('Server tidak tersedia — aksi gagal.', 'error'); });
             return;
         }
 
@@ -2383,19 +2401,32 @@ function mulaiAdmin() {
 
         if (aksi === 'bekukan' || aksi === 'buka') {
             const urutan = loadJSON('dt_user_urutan', {});
-            const asg = urutan[uname] || { tier: TIERS_ADMIN[0].name, seq: [], total: 0 };
-            asg.beku = (aksi === 'bekukan');
-            urutan[uname] = asg;
-            saveJSON('dt_user_urutan', urutan);
-            kirimUserUrutanServer(uname, asg);   // sinkron ke server → user terkunci
+            const asgLokal = urutan[uname] || null;
+            fetch('/api/data', { headers: kepalaAdmin() })
+                .then(function(r) { return r.json(); })
+                .then(function(d) {
+                    const dariServer = (d && d.urutan && (d.urutan[uname] || d.urutan[uname.toLowerCase()])) || null;
+                    const dasar = asgLokal || dariServer || { tier: TIERS_ADMIN[0].name, seq: [], total: 0 };
+                    const asg = {
+                        tier: dasar.tier || TIERS_ADMIN[0].name,
+                        seq: (dasar.seq && dasar.seq.length) ? dasar.seq : ((dariServer && dariServer.seq) ? dariServer.seq : []),
+                        total: parseInt(dasar.total, 10) || 0,
+                        luncur: (dariServer && dariServer.luncur === true) || dasar.luncur === true,
+                        beku: (aksi === 'bekukan')
+                    };
+                    urutan[uname] = asg;
+                    saveJSON('dt_user_urutan', urutan);
+                    kirimUserUrutanServer(uname, asg);   // sinkron ke server → user terkunci
             addLog(session ? session.username : 'admin',
                 (asg.beku ? '🧊 Membekukan akun @' + uname : '🔓 Membuka bekuan akun @' + uname));
-            showNotification(asg.beku ?
-                '🧊 Akun @' + uname + ' dibekukan — user tidak bisa mengerjakan survey.' :
-                '🔓 Bekuan @' + uname + ' dibuka.', 'success');
-            users = muatUserTerdaftar();
-            updateUserTable();
-            updateDashboard();
+                showNotification(asg.beku ?
+                    '🧊 Akun @' + uname + ' dibekukan — user tidak bisa mengerjakan survey.' :
+                    '🔓 Bekuan @' + uname + ' dibuka.', 'success');
+                users = muatUserTerdaftar();
+                updateUserTable();
+                updateDashboard();
+                })
+                .catch(function() { showNotification('Server tidak tersedia — aksi gagal.', 'error'); });
             return;
         }
 
