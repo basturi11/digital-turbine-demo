@@ -12,19 +12,19 @@
     <!-- ===== Layar Login ===== -->
     <div id="login-overlay" class="login-overlay">
         <div class="login-card">
-            <h1>🎮 Panel Admin</h1>
+            <h1 data-i18n="login_judul">🎮 Panel Admin</h1>
             <p class="login-sub">Digital Turbine.ink</p>
             <form id="login-form">
                 <div class="form-group">
-                    <label for="login-username">Nama Pengguna</label>
+                    <label for="login-username" data-i18n="login_user">Nama Pengguna</label>
                     <input type="text" id="login-username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
                 </div>
                 <div class="form-group">
-                    <label for="login-password">Kata Sandi</label>
+                    <label for="login-password" data-i18n="login_sandi">Kata Sandi</label>
                     <input type="password" id="login-password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
                 </div>
                 <p id="login-error" class="login-error hidden"></p>
-                <button type="submit" class="save-btn login-btn">Masuk</button>
+                <button type="submit" class="save-btn login-btn" data-i18n="btn_masuk">Masuk</button>
             </form>
 
         </div>
@@ -52,7 +52,7 @@
             </div>
             <div class="side-bottom">
                 <span id="session-info"></span>
-                <button id="logout-btn" class="logout-btn">Keluar</button>
+                <button id="logout-btn" class="logout-btn" data-i18n="btn_keluar">Keluar</button>
             </div>
         </aside>
 
@@ -227,9 +227,9 @@
                 <!-- Editor Kebijakan Privasi -->
                 <div class="gateway-box">
                     <h2 data-i18n="priv_judul">📝 Editor Kebijakan Privasi</h2>
-                    <p class="section-note">Edit isi halaman Kebijakan Privasi. Mendukung format HTML. Klik "Muat Konten" untuk mengambil isi saat ini.</p>
+                    <p class="section-note" data-i18n="priv_note">Edit isi halaman Kebijakan Privasi. Mendukung format HTML. Klik "Muat Konten" untuk mengambil isi saat ini.</p>
                     <div class="sk-editor-tombol">
-                        <button type="button" id="kp-muat" class="save-btn" style="background:#3a3a55;">📥 Muat Konten</button>
+                        <button type="button" id="kp-muat" class="save-btn" style="background:#3a3a55;" data-i18n="btn_muat">📥 Muat Konten</button>
                         <button type="button" id="kp-simpan" class="save-btn" data-i18n="priv_btn">💾 Simpan Kebijakan Privasi</button>
                     </div>
                     <textarea id="kp-editor" spellcheck="false" placeholder="Klik 'Muat Konten' untuk mengambil isi halaman Kebijakan Privasi saat ini..."></textarea>
@@ -252,7 +252,7 @@
                     <h2 data-i18n="poin_judul">🪙 Editor Kebijakan Poin</h2>
                     <p class="section-note">Edit isi halaman Kebijakan Poin (termasuk nilai koin). Mendukung format HTML. Klik "Muat Konten" untuk mengambil isi saat ini.</p>
                     <div class="sk-editor-tombol">
-                        <button type="button" id="pp-muat" class="save-btn" style="background:#3a3a55;">📥 Muat Konten</button>
+                        <button type="button" id="pp-muat" class="save-btn" style="background:#3a3a55;" data-i18n="btn_muat">📥 Muat Konten</button>
                         <button type="button" id="pp-simpan" class="save-btn" data-i18n="poin_btn">💾 Simpan Kebijakan Poin</button>
                     </div>
                     <textarea id="pp-editor" spellcheck="false" placeholder="Klik 'Muat Konten' untuk mengambil isi halaman Kebijakan Poin saat ini..."></textarea>
@@ -343,7 +343,7 @@
             <!-- Livechat Section -->
             <section id="livechat-section" class="admin-section">
                 <h2 data-i18n="nav_livechat">💬 Livechat</h2>
-                <p class="section-note">Pesan dari pemain di halaman survey muncul di sini. Balas agar pemain melihat jawabanmu.</p>
+                <p class="section-note" data-i18n="lc_note">Pesan dari pemain di halaman survey muncul di sini. Balas agar pemain melihat jawabanmu.</p>
 
                 <div class="chat-settings">
                     <h3 data-i18n="lc_judul">⚙️ Pengaturan Livechat</h3>
