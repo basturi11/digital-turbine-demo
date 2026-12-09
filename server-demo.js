@@ -235,8 +235,9 @@ const API = {
     'POST /api/saldo-ubah': (p) => {
         const u = jstr(p.username), delta = jint(p.delta);
         if (!u || !delta) return { s: 400, j: { ok: false, pesan: 'Data tidak lengkap' } };
-        db.saldo[u] = Math.max(0, jint(db.saldo[u]) + delta);
-        return { s: 200, j: { ok: true, saldo: db.saldo[u] } };
+        const sekarang = jint(db.saldo[u]);
+        db.saldo[u] = Math.max(0, sekarang + delta);
+        return { s: 200, j: { ok: true, saldo: db.saldo[u], sebelum: sekarang, berubah: Math.abs(db.saldo[u] - sekarang) } };
     },
     'POST /api/saldo-set': (p) => {
         const u = jstr(p.username);

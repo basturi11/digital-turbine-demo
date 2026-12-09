@@ -2350,10 +2350,23 @@ function mulaiAdmin() {
             .then(function(r) { return r.json(); })
             .then(function(hasil) {
                 if (hasil && hasil.ok) {
+                    // Umpan balik transparan: berapa yang benar-benar berubah
+                    const sebelum = (hasil.sebelum !== undefined) ? hasil.sebelum : null;
+                    const berubah = (hasil.berubah !== undefined) ? hasil.berubah : jumlah;
+                    const macet = (aksi === 'kurangi' && berubah < jumlah);
+                    let pesan;
+                    if (macet) {
+                        pesan = '⚠️ Saldo @' + uname + ' hanya ' + fmtPoin(sebelum !== null ? sebelum : 0) +
+                            ' poin — pengurangan berhenti di 0 (terpotong ' + fmtPoin(berubah) + ').' +
+                            ' Saldo sekarang: ' + fmtPoin(hasil.saldo) + ' poin.' +
+                            ' Isi dulu lewat kode top-up atau Tambah Poin.';
+                    } else {
+                        pesan = '✅ Saldo @' + uname + ' sekarang: ' + fmtPoin(hasil.saldo) + ' poin';
+                    }
                     addLog(session ? session.username : 'admin',
                         (aksi === 'tambah' ? '➕ Menambah ' : '➖ Mengurangi ') + jumlah + ' poin untuk @' + uname +
                         ' — saldo sekarang: ' + fmtPoin(hasil.saldo));
-                    showNotification('✅ Saldo @' + uname + ' sekarang: ' + fmtPoin(hasil.saldo) + ' poin', 'success');
+                    showNotification(pesan, macet ? 'info' : 'success');
                     // Segarkan saldo dari server lalu perbarui tabel
                     segarkanDariServer(function() {
                         users = muatUserTerdaftar();

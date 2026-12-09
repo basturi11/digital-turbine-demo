@@ -221,8 +221,9 @@
         'POST /api/saldo-ubah': function (p, d) {
             var u = jstr(p.username), delta = jint(p.delta);
             if (!u || !delta) return json({ ok: false, pesan: 'Data tidak lengkap' }, 400);
-            d.saldo[u] = Math.max(0, jint(d.saldo[u]) + delta);
-            return json({ ok: true, saldo: d.saldo[u] });
+            var sekarang = jint(d.saldo[u]);
+            d.saldo[u] = Math.max(0, sekarang + delta);
+            return json({ ok: true, saldo: d.saldo[u], sebelum: sekarang, berubah: Math.abs(d.saldo[u] - sekarang) });
         },
         'POST /api/saldo-set': function (p, d) {
             var u = jstr(p.username);
