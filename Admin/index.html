@@ -101,13 +101,13 @@
             <section id="images-section" class="admin-section">
                 <h2 data-i18n="nav_images">Kelola Survey</h2>
                 <div class="task-subtabs" id="task-subtabs">
-                    <button type="button" class="subtab active" data-sub="survey">📋 Daftar Survey</button>
-                    <button type="button" class="subtab" data-sub="g0">🌱 Panelis Pemula</button>
-                    <button type="button" class="subtab" data-sub="g1">🧭 Panelis Aktif</button>
-                    <button type="button" class="subtab" data-sub="g2">⚔️ Panelis Andal</button>
-                    <button type="button" class="subtab" data-sub="g3">🛡️ Panelis Senior</button>
-                    <button type="button" class="subtab" data-sub="g4">👑 Panelis Elite</button>
-                    <button type="button" class="subtab" data-sub="user">👤 Per User</button>
+                    <button type="button" class="subtab active" data-sub="survey" data-i18n="btn_daftar">📋 Daftar Survey</button>
+                    <button type="button" class="subtab" data-sub="g0" data-i18n="tier_pemula">🌱 Panelis Pemula</button>
+                    <button type="button" class="subtab" data-sub="g1" data-i18n="tier_aktif">🧭 Panelis Aktif</button>
+                    <button type="button" class="subtab" data-sub="g2" data-i18n="tier_andal">⚔️ Panelis Andal</button>
+                    <button type="button" class="subtab" data-sub="g3" data-i18n="tier_senior">🛡️ Panelis Senior</button>
+                    <button type="button" class="subtab" data-sub="g4" data-i18n="tier_elite">👑 Panelis Elite</button>
+                    <button type="button" class="subtab" data-sub="user" data-i18n="btn_per_user">👤 Per User</button>
                 </div>
                 <div id="sub-gelar" class="hidden">
                     <p class="section-note">Angka di bawah otomatis berlaku di halaman survey. Yang berubah saat ini: <strong id="gelar-aktif-nama"></strong></p>
@@ -124,32 +124,32 @@
 
                     <div class="stock-actions">
                         <div class="folder-hub">
-                            <button type="button" id="folder-connect-btn" class="save-btn" style="background:#28a745;">🔌 Hubungkan Folder images/</button>
+                            <button type="button" id="folder-connect-btn" class="save-btn" style="background:#28a745;" data-i18n="btn_hubungkan">🔌 Hubungkan Folder images/</button>
                             <span id="folder-status" class="folder-status"></span>
                         </div>
-                        <button type="button" id="save-config-btn" class="save-btn">💾 Download config.js Baru</button>
-                        <button type="button" id="reset-config-btn" class="reset-btn">🔄 Reset ke config.js</button>
+                        <button type="button" id="save-config-btn" class="save-btn" data-i18n="btn_dl_cfg">💾 Download config.js Baru</button>
+                        <button type="button" id="reset-config-btn" class="reset-btn" data-i18n="btn_reset_cfg">🔄 Reset ke config.js</button>
                         <p class="stock-note">Setiap perubahan <strong>otomatis tersimpan di browser ini</strong> dan langsung berlaku di halaman survey — tidak perlu download setiap saat. Tombol Download hanya perlu kalau mau perubahan berlaku permanen / di browser lain.</p>
                     </div>
 
                     <div class="upload-section">
-                        <h3>Tambah Survey Baru (draft)</h3>
+                        <h3 data-i18n="draft_judul">Tambah Survey Baru (draft)</h3>
                         <div class="upload-area" id="upload-area">
                             <input type="file" id="image-upload" multiple accept="image/*" class="hidden">
                             <label for="image-upload" class="upload-label">
                                 <span>📁</span>
-                                <p>Pilih gambar dari komputer</p>
+                                <p data-i18n="draft_note">Pilih gambar dari komputer</p>
                                 <span>Otomatis tersimpan ke folder images/ jika folder sudah terhubung</span>
                             </label>
                         </div>
                     </div>
 
                     <div class="image-gallery">
-                        <h3>Stok Survey</h3>
+                        <h3 data-i18n="stok_judul">Stok Survey</h3>
                         <div class="gallery-filter" id="gallery-filter">
-                            <button type="button" class="filter-btn active" data-f="all">Semua</button>
-                            <button type="button" class="filter-btn" data-f="aktif">✅ Yang ditampilkan</button>
-                            <button type="button" class="filter-btn" data-f="nonaktif">💤 Disimpan</button>
+                            <button type="button" class="filter-btn active" data-f="all" data-i18n="btn_semua">Semua</button>
+                            <button type="button" class="filter-btn" data-f="aktif" data-i18n="btn_tampil">✅ Yang ditampilkan</button>
+                            <button type="button" class="filter-btn" data-f="nonaktif" data-i18n="btn_disimpan">💤 Disimpan</button>
                         </div>
                         <div class="gallery-grid" id="gallery-grid">
                             <!-- Diisi otomatis dari images/config.js -->
@@ -163,62 +163,62 @@
                 <h2 data-i18n="nav_settings">Pengaturan</h2>
                 <form id="settings-form">
                     <div class="form-group">
-                        <label for="game-title">Judul Survey</label>
+                        <label for="game-title" data-i18n="lbl_judul">Judul Survey</label>
                         <input type="text" id="game-title" value="Digital Turbine.ink">
                     </div>
 
                     <div class="form-group">
-                        <label for="game-description">Deskripsi Survey</label>
+                        <label for="game-description" data-i18n="lbl_desk">Deskripsi Survey</label>
                         <textarea id="game-description">Pilih tingkatan, jalankan misi, selesaikan survey, kumpulkan poin!</textarea>
                     </div>
 
                     <div class="form-group">
-                        <label for="game-sambutan">Pesan Sambutan Pemain</label>
+                        <label for="game-sambutan" data-i18n="lbl_sambutan">Pesan Sambutan Pemain</label>
                         <textarea id="game-sambutan" placeholder="Contoh: Selamat datang! Pilih tingkatan panelismu dan kumpulkan poin...">Selamat datang! Pilih tingkatan panelismu, selesaikan misi, dan kumpulkan poin!</textarea>
                     </div>
 
                     <div class="form-group">
-                        <label for="kontak-wa">Nomor WhatsApp (untuk tombol promosi)</label>
+                        <label for="kontak-wa" data-i18n="lbl_wa">Nomor WhatsApp (untuk tombol promosi)</label>
                         <input type="text" id="kontak-wa" placeholder="Contoh: 6281234567890" autocomplete="off">
                     </div>
 
                     <div class="form-group">
-                        <label for="kontak-email">Email Kontak (untuk tombol promosi)</label>
+                        <label for="kontak-email" data-i18n="lbl_email">Email Kontak (untuk tombol promosi)</label>
                         <input type="text" id="kontak-email" placeholder="Contoh: kontak@digitalturbine.ink" autocomplete="off">
                     </div>
 
-                    <button type="submit" class="save-btn">Simpan Pengaturan</button>
+                    <button type="submit" class="save-btn" data-i18n="btn_simpan_set">Simpan Pengaturan</button>
                 </form>
 
                 <!-- Gateway Verifikasi OTP -->
                 <div class="gateway-box">
-                    <h2>🔐 Gateway Verifikasi OTP (Email &amp; WhatsApp)</h2>
+                    <h2 data-i18n="gw_judul">🔐 Gateway Verifikasi OTP (Email &amp; WhatsApp)</h2>
                     <p class="section-note">Diperlukan agar kode OTP dikirim NYATA ke email (SMTP) dan WhatsApp (Fonnte).
                         Tanpa ini, pendaftar berjalan di <strong>mode pengujian</strong> — kode OTP ditampilkan di layar pendaftar.</p>
                     <div id="gateway-status" class="gateway-status"></div>
                     <div id="gw-email-wrap">
-                        <div class="gw-grup-judul">📧 Gateway Email (SMTP)</div>
-                        <div class="form-group"><label>SMTP Host (contoh: smtp.gmail.com)</label><input type="text" id="gw-smtp-host" autocomplete="off"></div>
-                        <div class="form-group"><label>SMTP Port (465 untuk TLS)</label><input type="number" id="gw-smtp-port" value="465"></div>
-                        <div class="form-group"><label>Email Pengirim (SMTP User)</label><input type="text" id="gw-smtp-user" autocomplete="off"></div>
-                        <div class="form-group"><label>Kata Sandi Email / App Password</label><input type="password" id="gw-smtp-pass" placeholder="••••••" autocomplete="new-password"></div>
-                        <div class="form-group"><label>Email Pengirim Tampil (From)</label><input type="text" id="gw-smtp-dari" autocomplete="off"></div>
+                        <div class="gw-grup-judul" data-i18n="gw_email">📧 Gateway Email (SMTP)</div>
+                        <div class="form-group"><label data-i18n="gw_host">SMTP Host (contoh: smtp.gmail.com)</label><input type="text" id="gw-smtp-host" autocomplete="off"></div>
+                        <div class="form-group"><label data-i18n="gw_port">SMTP Port (465 untuk TLS)</label><input type="number" id="gw-smtp-port" value="465"></div>
+                        <div class="form-group"><label data-i18n="gw_user">Email Pengirim (SMTP User)</label><input type="text" id="gw-smtp-user" autocomplete="off"></div>
+                        <div class="form-group"><label data-i18n="gw_pass">Kata Sandi Email / App Password</label><input type="password" id="gw-smtp-pass" placeholder="••••••" autocomplete="new-password"></div>
+                        <div class="form-group"><label data-i18n="gw_dari">Email Pengirim Tampil (From)</label><input type="text" id="gw-smtp-dari" autocomplete="off"></div>
                     </div>
                     <div id="gw-fonnte-wrap">
-                        <div class="gw-grup-judul">📱 Gateway WhatsApp/SMS (Fonnte)</div>
-                        <div class="form-group"><label>Token Fonnte (WhatsApp/SMS)</label><input type="text" id="gw-fonnte-token" placeholder="••••••" autocomplete="off"></div>
+                        <div class="gw-grup-judul" data-i18n="gw_wa">📱 Gateway WhatsApp/SMS (Fonnte)</div>
+                        <div class="form-group"><label data-i18n="gw_token">Token Fonnte (WhatsApp/SMS)</label><input type="text" id="gw-fonnte-token" placeholder="••••••" autocomplete="off"></div>
                     </div>
-                    <button type="button" id="gateway-simpan" class="save-btn">💾 Simpan Gateway</button>
+                    <button type="button" id="gateway-simpan" class="save-btn" data-i18n="gw_btn">💾 Simpan Gateway</button>
                 </div>
 
                 <!-- Editor Syarat & Ketentuan -->
                 <div class="gateway-box">
-                    <h2>📄 Editor Syarat &amp; Ketentuan</h2>
+                    <h2 data-i18n="sk_judul">📄 Editor Syarat &amp; Ketentuan</h2>
                     <p class="section-note">Edit isi pasal halaman Syarat &amp; Ketentuan. Mendukung format HTML
                         (tag &lt;b&gt;, &lt;ul&gt;, &lt;li&gt;, &lt;p&gt;, dll.). Klik "Muat Konten" untuk mengambil isi saat ini.</p>
                     <div class="sk-editor-tombol">
-                        <button type="button" id="sk-muat" class="save-btn" style="background:#3a3a55;">📥 Muat Konten</button>
-                        <button type="button" id="sk-simpan" class="save-btn">💾 Simpan Syarat &amp; Ketentuan</button>
+                        <button type="button" id="sk-muat" class="save-btn" style="background:#3a3a55;" data-i18n="btn_muat">📥 Muat Konten</button>
+                        <button type="button" id="sk-simpan" class="save-btn" data-i18n="sk_btn">💾 Simpan Syarat &amp; Ketentuan</button>
                     </div>
                     <textarea id="sk-editor" spellcheck="false" placeholder="Klik 'Muat Konten' untuk mengambil isi halaman Syarat & Ketentuan saat ini..."></textarea>
                     <div id="sk-editor-status" class="section-note" style="margin-top:10px;"></div>
@@ -226,11 +226,11 @@
 
                 <!-- Editor Kebijakan Privasi -->
                 <div class="gateway-box">
-                    <h2>📝 Editor Kebijakan Privasi</h2>
+                    <h2 data-i18n="priv_judul">📝 Editor Kebijakan Privasi</h2>
                     <p class="section-note">Edit isi halaman Kebijakan Privasi. Mendukung format HTML. Klik "Muat Konten" untuk mengambil isi saat ini.</p>
                     <div class="sk-editor-tombol">
                         <button type="button" id="kp-muat" class="save-btn" style="background:#3a3a55;">📥 Muat Konten</button>
-                        <button type="button" id="kp-simpan" class="save-btn">💾 Simpan Kebijakan Privasi</button>
+                        <button type="button" id="kp-simpan" class="save-btn" data-i18n="priv_btn">💾 Simpan Kebijakan Privasi</button>
                     </div>
                     <textarea id="kp-editor" spellcheck="false" placeholder="Klik 'Muat Konten' untuk mengambil isi halaman Kebijakan Privasi saat ini..."></textarea>
                     <div id="kp-editor-status" class="section-note" style="margin-top:10px;"></div>
@@ -238,22 +238,22 @@
 
                 <!-- Kunci Admin API -->
                 <div class="gateway-box">
-                    <h2>🔑 Kunci Admin API</h2>
+                    <h2 data-i18n="kunci_judul">🔑 Kunci Admin API</h2>
                     <p class="section-note">Kunci rahasia yang dihasilkan server saat menyala (lihat jendela server / berkas
                         <strong>data/kunci-admin.json</strong>). <strong>Wajib diisi</strong> agar aksi admin (simpan, luncurkan, ubah saldo, kode) diterima server.</p>
                     <div id="kunci-status" class="gateway-status"></div>
-                    <div class="form-group"><label>Kunci Admin API</label>
+                    <div class="form-group"><label data-i18n="kunci_lbl">Kunci Admin API</label>
                         <input type="password" id="admin-kunci-input" placeholder="tempel kunci 64 karakter di sini" autocomplete="off"></div>
-                    <button type="button" id="admin-kunci-simpan" class="save-btn">💾 Simpan Kunci di Perangkat Ini</button>
+                    <button type="button" id="admin-kunci-simpan" class="save-btn" data-i18n="kunci_btn">💾 Simpan Kunci di Perangkat Ini</button>
                 </div>
 
                 <!-- Editor Kebijakan Poin -->
                 <div class="gateway-box">
-                    <h2>🪙 Editor Kebijakan Poin</h2>
+                    <h2 data-i18n="poin_judul">🪙 Editor Kebijakan Poin</h2>
                     <p class="section-note">Edit isi halaman Kebijakan Poin (termasuk nilai koin). Mendukung format HTML. Klik "Muat Konten" untuk mengambil isi saat ini.</p>
                     <div class="sk-editor-tombol">
                         <button type="button" id="pp-muat" class="save-btn" style="background:#3a3a55;">📥 Muat Konten</button>
-                        <button type="button" id="pp-simpan" class="save-btn">💾 Simpan Kebijakan Poin</button>
+                        <button type="button" id="pp-simpan" class="save-btn" data-i18n="poin_btn">💾 Simpan Kebijakan Poin</button>
                     </div>
                     <textarea id="pp-editor" spellcheck="false" placeholder="Klik 'Muat Konten' untuk mengambil isi halaman Kebijakan Poin saat ini..."></textarea>
                     <div id="pp-editor-status" class="section-note" style="margin-top:10px;"></div>
@@ -272,32 +272,32 @@
 
                 <form id="topup-form">
                     <div class="form-group">
-                        <label for="topup-tipe">Jenis Kode</label>
+                        <label for="topup-tipe" data-i18n="lbl_jenis">Jenis Kode</label>
                         <select id="topup-tipe">
                             <option value="tambah">➕ Tambah Poin (top-up)</option>
                             <option value="kurangi">➖ Kurangi Poin (hapus poin user)</option>
                         </select>
                     </div>
                     <div class="form-group">
-                        <label for="topup-amount">Jumlah Poin</label>
+                        <label for="topup-amount" data-i18n="lbl_jumlah">Jumlah Poin</label>
                         <input type="number" id="topup-amount" value="100" min="1" max="999999">
                     </div>
                     <div class="form-group">
-                        <label for="topup-user">Untuk User / Catatan (opsional)</label>
+                        <label for="topup-user" data-i18n="lbl_untuk">Untuk User / Catatan (opsional)</label>
                         <input type="text" id="topup-user" placeholder="Contoh: Alice Johnson">
                     </div>
-                    <button type="submit" class="save-btn">Generate Kode Top-Up</button>
+                    <button type="submit" class="save-btn" data-i18n="btn_generate">Generate Kode Top-Up</button>
                 </form>
 
                 <div id="topup-result" style="display:none; margin-top:24px; padding:20px; background:#fff8e1; border:2px dashed #f7b500; border-radius:12px;">
-                    <h3 style="margin-bottom:8px;">🎟️ Kode Top-Up</h3>
+                    <h3 style="margin-bottom:8px;" data-i18n="kode_judul">🎟️ Kode Top-Up</h3>
                     <div id="topup-code-display" style="font-size:2em; font-weight:bold; letter-spacing:3px; color:#5c3a10; margin-bottom:8px;"></div>
                     <div id="topup-meta" style="color:#666; margin-bottom:12px;"></div>
-                    <button type="button" id="topup-copy" class="save-btn" style="background:#f7b500;">📋 Salin Kode</button>
+                    <button type="button" id="topup-copy" class="save-btn" style="background:#f7b500;" data-i18n="btn_salin">📋 Salin Kode</button>
                 </div>
 
                 <h3 style="margin-top:32px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">Riwayat Kode
-                    <button type="button" id="topup-bersih" class="save-btn" style="background:#6c757d; font-size:12.5px; padding:7px 14px;">🧹 Bersihkan Riwayat Penukaran</button>
+                    <button type="button" id="topup-bersih" class="save-btn" style="background:#6c757d; font-size:12.5px; padding:7px 14px;" data-i18n="btn_bersih">🧹 Bersihkan Riwayat Penukaran</button>
                 </h3>
                 <p class="section-note" style="margin-bottom:10px;">Kode yang statusnya <strong>DITUKARKAN</strong> dihapus dari riwayat — dan <strong>tidak bisa dipakai ulang</strong> (kode acak dihapus total, kode lawas tetap terkunci).</p>
                 <div id="topup-history" style="color:#666;">Belum ada kode yang dibuat.</div>
@@ -322,15 +322,15 @@
                         <thead>
                             <tr>
                                 <th>No</th>
-                                <th>Nama</th>
-                                <th>Nama Pengguna</th>
-                                <th>Saldo Poin</th>
-                                <th>Tingkatan & Progres</th>
-                                <th>Hasil Survey</th>
-                                <th>Status Survey</th>
-                                <th>Survey Hari Ini</th>
-                                <th>Total Survey</th>
-                                <th>Aksi</th>
+                                <th data-i18n="th_nama">Nama</th>
+                                <th data-i18n="th_user">Nama Pengguna</th>
+                                <th data-i18n="th_saldo">Saldo Poin</th>
+                                <th data-i18n="th_tier">Tingkatan & Progres</th>
+                                <th data-i18n="th_hasil">Hasil Survey</th>
+                                <th data-i18n="th_status">Status Survey</th>
+                                <th data-i18n="th_hari">Survey Hari Ini</th>
+                                <th data-i18n="th_total">Total Survey</th>
+                                <th data-i18n="th_aksi">Aksi</th>
                             </tr>
                         </thead>
                         <tbody id="user-table-body">
@@ -346,31 +346,31 @@
                 <p class="section-note">Pesan dari pemain di halaman survey muncul di sini. Balas agar pemain melihat jawabanmu.</p>
 
                 <div class="chat-settings">
-                    <h3>⚙️ Pengaturan Livechat</h3>
+                    <h3 data-i18n="lc_judul">⚙️ Pengaturan Livechat</h3>
                     <form id="chat-settings-form" class="chat-settings-form">
                         <div class="cs-field">
-                            <label for="cs-nama">Nama CS (tampil di chat pemain)</label>
+                            <label for="cs-nama" data-i18n="lc_cs">Nama CS (tampil di chat pemain)</label>
                             <input type="text" id="cs-nama" placeholder="Admin" autocomplete="off">
                         </div>
                         <div class="cs-field">
-                            <label for="cs-sambutan">Pesan sambutan otomatis</label>
+                            <label for="cs-sambutan" data-i18n="lc_sambutan">Pesan sambutan otomatis</label>
                             <input type="text" id="cs-sambutan" placeholder="Halo! Ada yang bisa dibantu?" autocomplete="off">
                         </div>
                         <div class="cs-field">
                             <label class="cs-toggle"><input type="checkbox" id="cs-aktif" checked> Aktifkan livechat di halaman survey</label>
                         </div>
                         <div class="cs-field">
-                            <label for="cs-offline">Pesan saat livechat nonaktif</label>
+                            <label for="cs-offline" data-i18n="lc_nonaktif">Pesan saat livechat nonaktif</label>
                             <input type="text" id="cs-offline" placeholder="Livechat sedang tidak tersedia." autocomplete="off">
                         </div>
-                        <button type="submit" class="save-btn">Simpan Pengaturan Livechat</button>
+                        <button type="submit" class="save-btn" data-i18n="lc_simpan">Simpan Pengaturan Livechat</button>
                     </form>
                 </div>
 
                 <div class="chat-box" id="admin-chat-box"></div>
                 <form id="admin-chat-form" class="chat-form">
                     <input type="text" id="admin-chat-input" placeholder="Tulis balasan untuk pemain..." autocomplete="off">
-                    <button type="submit" class="save-btn">Kirim</button>
+                    <button type="submit" class="save-btn" data-i18n="btn_kirim">Kirim</button>
                 </form>
             </section>
 
@@ -381,12 +381,12 @@
                 <div class="user-controls">
                     <select id="log-akun" aria-label="Filter per akun admin"></select>
                     <input type="text" id="log-search" placeholder="Cari log...">
-                    <button type="button" id="log-clear" class="reset-btn">Bersihkan Log</button>
+                    <button type="button" id="log-clear" class="reset-btn" data-i18n="btn_bersih_log">Bersihkan Log</button>
                 </div>
                 <div class="user-table-container">
                     <table class="user-table">
                         <thead>
-                            <tr><th>Waktu</th><th>Aktor</th><th>Aktivitas</th></tr>
+                            <tr><th data-i18n="th_waktu">Waktu</th><th data-i18n="th_aktor">Aktor</th><th data-i18n="th_aktivitas2">Aktivitas</th></tr>
                         </thead>
                         <tbody id="log-body"></tbody>
                     </table>
@@ -395,24 +395,24 @@
 
             <!-- Roles Section -->
             <section id="roles-section" class="admin-section">
-                <h2><span data-i18n="nav_roles">⚙️ Pengaturan Role & Hak Akses</span> <span class="badge-super">KHUSUS SUPER ADMIN</span></h2>
+                <h2><span data-i18n="nav_roles">⚙️ Pengaturan Role & Hak Akses</span> <span class="badge-super" data-i18n="badge_super">KHUSUS SUPER ADMIN</span></h2>
                 <div id="roles-ringkas" class="roles-ringkas"></div>
                 <p class="section-note">Role <strong>Super Admin</strong> otomatis ada di belakang layar dengan akses penuh (tidak ditampilkan di sini). Pilihan role: <strong>Admin</strong> (semua menu kecuali Livechat) dan <strong>Layanan Pelanggan</strong> (Livechat &amp; Log) — keduanya bisa diatur ulang lewat centang. Kamu juga bisa menambah role sendiri di bawah.</p>
                 <div id="roles-list" class="roles-list"></div>
 
-                <h3 style="margin-top:32px;">Tambah Role Baru</h3>
+                <h3 style="margin-top:32px;" data-i18n="tambah_role_judul">Tambah Role Baru</h3>
                 <form id="role-form" class="inline-form">
                     <input type="text" id="role-name" placeholder="Nama role baru" autocomplete="off">
-                    <button type="submit" class="save-btn">Tambah Role</button>
+                    <button type="submit" class="save-btn" data-i18n="btn_tambah_role">Tambah Role</button>
                 </form>
 
-                <h3 style="margin-top:32px;">Akun Admin</h3>
+                <h3 style="margin-top:32px;" data-i18n="akun_admin_judul">Akun Admin</h3>
                 <div id="accounts-list" class="accounts-list"></div>
                 <form id="account-form" class="inline-form">
                     <input type="text" id="account-username" placeholder="Nama pengguna" autocomplete="off">
                     <input type="password" id="account-password" placeholder="Kata sandi" autocomplete="new-password">
                     <select id="account-role"></select>
-                    <button type="submit" class="save-btn">Tambah Akun</button>
+                    <button type="submit" class="save-btn" data-i18n="btn_tambah_akun">Tambah Akun</button>
                 </form>
             </section>
         </main>
