@@ -2245,7 +2245,10 @@ function mulaiAdmin() {
     }
 
     // Aksi tombol di tabel user (menu Atur)
-    document.getElementById('user-table-body').addEventListener('click', function(e) {
+    // PENTING: menu Atur DIPINDAH ke <body> saat dibuka — maka klik item
+    // harus ditangkap di level DOKUMEN (delegasi global), bukan wadah tabel,
+    // agar semua submenu berfungsi walau menu sudah keluar dari tabel.
+    document.addEventListener('click', function(e) {
         // Tombol ⚙️ Atur → buka/tutup menu tarik-turun
         const aturBtn = e.target.closest('button[data-atur]');
         if (aturBtn) {
