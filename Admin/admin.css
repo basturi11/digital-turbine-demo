@@ -299,6 +299,7 @@ h2 {
 }
 
 .user-table {
+    min-width: 900px;
     width: 100%;
     border-collapse: collapse;
     background: white;
@@ -1632,11 +1633,14 @@ nav .nav-btn.active {
     overflow-x: auto;
     overflow-y: visible;
     -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px;
+    scrollbar-color: #7c6cff #1c1c28;
 }
 
 /* Scrollbar tipis rapi */
-.user-table-container::-webkit-scrollbar { height: 10px; }
-.user-table-container::-webkit-scrollbar-thumb { background: #3a3a55; border-radius: 8px; }
+.user-table-container::-webkit-scrollbar { height: 13px; }
+.user-table-container::-webkit-scrollbar-thumb { background: #7c6cff; border-radius: 8px; border: 2px solid #1c1c28; }
+.user-table-container::-webkit-scrollbar-thumb:hover { background: #9b8cff; }
 .user-table-container::-webkit-scrollbar-track { background: #1c1c28; }
 
 /* Menu membuka ke ATAS tombol saat ruang bawah sempit */
