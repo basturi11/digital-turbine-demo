@@ -191,10 +191,31 @@ function mulaiAdmin() {
     }
     segarkanAkunAdmin();   // tarik berkas → perubahan Notepad langsung berlaku
 
-    // Opsi C: sesi TIDAK disimpan & TIDAK ada masuk otomatis —
-    // panel SELALU meminta login setiap kali dibuka.
-    try { localStorage.removeItem(SESSION_KEY); } catch (e) { /* abaikan */ }
+    // ===== SESI: kedaluwarsa otomatis (Super Admin bebas) =====
+    const SESI_MASA_MS = 8 * 60 * 60 * 1000;   // 8 jam tanpa aktivitas
+    function sesiKedaluwarsa(s) {
+        if (!s) return true;
+        if (s.role === 'Super Admin') return false;   // superadmin: tidak pernah kedaluwarsa
+        return Date.now() - (s.waktuMasuk || 0) > SESI_MASA_MS;
+    }
     let session = null;
+    try {
+        const s = loadJSON(SESSION_KEY, null);
+        if (s && !sesiKedaluwarsa(s)) session = s;
+        else localStorage.removeItem(SESSION_KEY);
+    } catch (e) { /* abaikan */ }
+    // Aktivitas memperpanjang sesi (maks 1x per menit agar hemat)
+    let _aktTerakhir = 0;
+    ['click', 'keydown'].forEach(function(ev) {
+        document.addEventListener(ev, function() {
+            if (!session || session.role === 'Super Admin') return;
+            const n = Date.now();
+            if (n - _aktTerakhir < 60000) return;
+            _aktTerakhir = n;
+            session.waktuMasuk = n;
+            saveJSON(SESSION_KEY, session);
+        }, { passive: true });
+    });
 
     function getRole(name) { return roles.find(r => r.name === name); }
 
@@ -299,7 +320,8 @@ function mulaiAdmin() {
                     const entri = { username: a.username, password: p, role: a.role };
                     if (idx >= 0) accounts[idx] = entri; else accounts.push(entri);
                     saveJSON(ACCOUNTS_KEY, accounts);
-                    session = { username: a.username, role: a.role };
+                    session = { username: a.username, role: a.role, waktuMasuk: Date.now() };
+                    saveJSON(SESSION_KEY, session);
                     addLog(a.username, 'Masuk ke panel admin (role: ' + a.role + ')');
                     applySession();
                     renderLogs(); renderRoles(); renderAdminChat();
@@ -315,7 +337,8 @@ function mulaiAdmin() {
             return;
         }
         err.classList.add('hidden');
-        session = { username: acc.username, role: acc.role };
+        session = { username: acc.username, role: acc.role, waktuMasuk: Date.now() };
+        saveJSON(SESSION_KEY, session);
         addLog(acc.username, 'Masuk ke panel admin (role: ' + acc.role + ')');
         applySession();
         renderLogs();
