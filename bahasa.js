@@ -9,6 +9,7 @@
 var I18N = {
 
 id: {
+    dash_aktif: "Survey Aktif", dash_user: "Total User", dash_survey: "Total Survey", dash_luncur: "User Diluncurkan", dash_tukar: "Poin Ditukarkan", dash_keterangan: "🟢 Diluncurkan = akses survey aktif · ⚪ Menunggu = belum diluncurkan · 🧊 dibekukan tidak dihitung di sini.", dash_aktivitas: "Aktivitas Terbaru",
     halo: "Halo,", keluar: "Keluar",
     saldo_poin: "Saldo Poin:", beruntun: "Beruntun:", tingkatan: "Tingkatan:",
     riwayat_judul: "Riwayat Pengerjaan",
@@ -41,6 +42,7 @@ id: {
 },
 
 en: {
+    dash_aktif: "Active Surveys", dash_user: "Total Users", dash_survey: "Total Surveys", dash_luncur: "User Launched", dash_tukar: "Points Exchanged", dash_keterangan: "🟢 Launched = active survey access · ⚪ Waiting = not yet launched · 🧊 Frozen is not counted here.", dash_aktivitas: "Recent Activities",
     halo: "Hello,", keluar: "Log out",
     saldo_poin: "Points:", beruntun: "Streak:", tingkatan: "Tier:",
     riwayat_judul: "Work History",
@@ -73,6 +75,7 @@ en: {
 },
 
 zh: {
+    dash_aktif: "进行中的调查", dash_user: "用户总数", dash_survey: "调查总数", dash_luncur: "已启动用户", dash_tukar: "已兑换积分", dash_keterangan: "🟢 已启动 = 调查访问已激活 · ⚪ 等待中 = 尚未启动 · 🧊 已冻结的不计入此处。", dash_aktivitas: "最新动态",
     halo: "你好，", keluar: "退出",
     saldo_poin: "积分：", beruntun: "连胜：", tingkatan: "等级：",
     riwayat_judul: "工作记录",
@@ -105,6 +108,7 @@ zh: {
 },
 
 th: {
+    dash_aktif: "แบบสำรวจที่ใช้งานอยู่", dash_user: "ผู้ใช้ทั้งหมด", dash_survey: "แบบสำรวจทั้งหมด", dash_luncur: "ผู้ใช้ที่เปิดใช้งาน", dash_tukar: "คะแนนที่แลกแล้ว", dash_keterangan: "🟢 เปิดใช้งาน = สิทธิ์ทำแบบสำรวจ · ⚪ รออยู่ = ยังไม่เปิดใช้ · 🧊 ระงับแล้วไม่นับที่นี่", dash_aktivitas: "กิจกรรมล่าสุด",
     halo: "สวัสดี,", keluar: "ออกจากระบบ",
     saldo_poin: "พอยต์:", beruntun: "ต่อเนื่อง:", tingkatan: "ระดับ:",
     riwayat_judul: "ประวัติการทำงาน",
@@ -137,6 +141,7 @@ th: {
 },
 
 hi: {
+    dash_aktif: "सक्रिय सर्वे", dash_user: "कुल उपयोगकर्ता", dash_survey: "कुल सर्वे", dash_luncur: "उपयोगकर्ता लॉन्च किए", dash_tukar: "पॉइंट बदले गए", dash_keterangan: "🟢 लॉन्च = सक्रिय सर्वे एक्सेस · ⚪ प्रतीक्षा = अभी लॉन्च नहीं · 🧊 फ्रीज़ यहाँ नहीं गिना जाता।", dash_aktivitas: "हाल की गतिविधियाँ",
     halo: "नमस्ते,", keluar: "लॉग आउट",
     saldo_poin: "पॉइंट:", beruntun: "स्ट्रीक:", tingkatan: "स्तर:",
     riwayat_judul: "कार्य इतिहास",
@@ -169,6 +174,7 @@ hi: {
 },
 
 ms: {
+    dash_aktif: "Survei Aktif", dash_user: "Jumlah Pengguna", dash_survey: "Jumlah Survei", dash_luncur: "Pengguna Dilancarkan", dash_tukar: "Mata Ganjaran Ditukar", dash_keterangan: "🟢 Dilancarkan = akses survei aktif · ⚪ Menunggu = belum dilancarkan · 🧊 Dibekukan tidak dikira di sini.", dash_aktivitas: "Aktiviti Terkini",
     halo: "Hai,", keluar: "Log keluar",
     saldo_poin: "Mata:", beruntun: "Rentetan:", tingkatan: "Aras:",
     riwayat_judul: "Sejarah Kerja",
@@ -201,6 +207,7 @@ ms: {
 },
 
 ja: {
+    dash_aktif: "アクティブな調査", dash_user: "ユーザー総数", dash_survey: "調査総数", dash_luncur: "起動済みユーザー", dash_tukar: "交換済みポイント", dash_keterangan: "🟢 起動済み＝調査アクセス有効 · ⚪ 待機中＝未起動 · 🧊 凍結中はここに数えません", dash_aktivitas: "最新のアクティビティ",
     halo: "こんにちは、", keluar: "ログアウト",
     saldo_poin: "ポイント:", beruntun: "連続:", tingkatan: "ランク:",
     riwayat_judul: "作業履歴",
@@ -233,6 +240,7 @@ ja: {
 },
 
 ko: {
+    dash_aktif: "활성 설문", dash_user: "총 사용자", dash_survey: "총 설문", dash_luncur: "실행된 사용자", dash_tukar: "교환된 포인트", dash_keterangan: "🟢 실행됨 = 설문 접근 활성 · ⚪ 대기 = 아직 미실행 · 🧊 동결은 여기에 포함되지 않습니다.", dash_aktivitas: "최근 활동",
     halo: "안녕하세요,", keluar: "로그아웃",
     saldo_poin: "포인트:", beruntun: "연속:", tingkatan: "등급:",
     riwayat_judul: "작업 기록",
@@ -265,6 +273,7 @@ ko: {
 },
 
 vi: {
+    dash_aktif: "Khảo sát đang chạy", dash_user: "Tổng người dùng", dash_survey: "Tổng khảo sát", dash_luncur: "Người dùng đã khởi chạy", dash_tukar: "Điểm đã đổi", dash_keterangan: "🟢 Đã khởi chạy = quyền làm khảo sát · ⚪ Chờ = chưa khởi chạy · 🧊 Đóng băng không tính ở đây.", dash_aktivitas: "Hoạt động gần đây",
     halo: "Xin chào,", keluar: "Đăng xuất",
     saldo_poin: "Điểm:", beruntun: "Chuỗi:", tingkatan: "Cấp độ:",
     riwayat_judul: "Lịch sử công việc",
@@ -297,6 +306,7 @@ vi: {
 },
 
 tl: {
+    dash_aktif: "Mga Aktibong Survey", dash_user: "Kabuuang Gumagamit", dash_survey: "Kabuuang Survey", dash_luncur: "Inilunsad na Gumagamit", dash_tukar: "Naisamang Puntos", dash_keterangan: "🟢 Inilunsad = aktibong access sa survey · ⚪ Naghihintay = hindi pa inilunsad · 🧊 Naka-freeze ay hindi binibilang dito.", dash_aktivitas: "Pinakabagong Aktibidad",
     halo: "Kumusta,", keluar: "Mag-log out",
     saldo_poin: "Puntos:", beruntun: "Sunod-sunod:", tingkatan: "Antas:",
     riwayat_judul: "Kasaysayan ng Gawain",
@@ -329,6 +339,7 @@ tl: {
 },
 
 es: {
+    dash_aktif: "Encuestas activas", dash_user: "Usuarios totales", dash_survey: "Encuestas totales", dash_luncur: "Usuarios lanzados", dash_tukar: "Puntos canjeados", dash_keterangan: "🟢 Lanzado = acceso activo a encuestas · ⚪ En espera = aún no lanzado · 🧊 Congelado no cuenta aquí.", dash_aktivitas: "Actividad reciente",
     halo: "Hola,", keluar: "Cerrar sesión",
     saldo_poin: "Puntos:", beruntun: "Racha:", tingkatan: "Nivel:",
     riwayat_judul: "Historial de trabajo",
@@ -361,6 +372,7 @@ es: {
 },
 
 pt: {
+    dash_aktif: "Pesquisas ativas", dash_user: "Total de usuários", dash_survey: "Total de pesquisas", dash_luncur: "Usuários lançados", dash_tukar: "Pontos trocados", dash_keterangan: "🟢 Lançado = acesso ativo às pesquisas · ⚪ Aguardando = ainda não lançado · 🧊 Congelado não conta aqui.", dash_aktivitas: "Atividades recentes",
     halo: "Olá,", keluar: "Sair",
     saldo_poin: "Pontos:", beruntun: "Sequência:", tingkatan: "Nível:",
     riwayat_judul: "Histórico de trabalho",
@@ -393,6 +405,7 @@ pt: {
 },
 
 fr: {
+    dash_aktif: "Sondages actifs", dash_user: "Utilisateurs totaux", dash_survey: "Sondages totaux", dash_luncur: "Utilisateurs lancés", dash_tukar: "Points échangés", dash_keterangan: "🟢 Lancé = accès sondage actif · ⚪ En attente = pas encore lancé · 🧊 Gelé n'est pas compté ici.", dash_aktivitas: "Activités récentes",
     halo: "Bonjour,", keluar: "Se déconnecter",
     saldo_poin: "Points :", beruntun: "Série :", tingkatan: "Niveau :",
     riwayat_judul: "Historique du travail",
@@ -425,6 +438,7 @@ fr: {
 },
 
 de: {
+    dash_aktif: "Aktive Umfragen", dash_user: "Gesamtnutzer", dash_survey: "Umfragen gesamt", dash_luncur: "Gestartete Nutzer", dash_tukar: "Eingetauschte Punkte", dash_keterangan: "🟢 Gestartet = aktiver Umfragezugang · ⚪ Wartend = noch nicht gestartet · 🧊 Eingefroren zählt hier nicht.", dash_aktivitas: "Neueste Aktivitäten",
     halo: "Hallo,", keluar: "Abmelden",
     saldo_poin: "Punkte:", beruntun: "Serie:", tingkatan: "Stufe:",
     riwayat_judul: "Arbeitsverlauf",
@@ -457,6 +471,7 @@ de: {
 },
 
 ru: {
+    dash_aktif: "Активные опросы", dash_user: "Всего пользователей", dash_survey: "Всего опросов", dash_luncur: "Запущенные пользователи", dash_tukar: "Обменянные баллы", dash_keterangan: "🟢 Запущен = доступ к опросам активен · ⚪ Ожидание = ещё не запущен · 🧊 Замороженные не учитываются здесь.", dash_aktivitas: "Последние действия",
     halo: "Привет,", keluar: "Выйти",
     saldo_poin: "Баллы:", beruntun: "Серия:", tingkatan: "Уровень:",
     riwayat_judul: "История работы",
@@ -489,6 +504,7 @@ ru: {
 },
 
 ar: {
+    dash_aktif: "الاستبيانات النشطة", dash_user: "إجمالي المستخدمين", dash_survey: "إجمالي الاستبيانات", dash_luncur: "المستخدمون المطلقون", dash_tukar: "النقاط المستبدلة", dash_keterangan: "🟢 مطلق = وصول نشط للاستبيان · ⚪ انتظار = لم يُطلق بعد · 🧊 المجمّد لا يُحتسب هنا.", dash_aktivitas: "أحدث الأنشطة",
     halo: "مرحبًا،", keluar: "تسجيل الخروج",
     saldo_poin: "النقاط:", beruntun: "التتابع:", tingkatan: "المستوى:",
     riwayat_judul: "سجل الأعمال",
