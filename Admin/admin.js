@@ -2793,7 +2793,7 @@ function mulaiAdmin() {
 
     function muatGatewayForm() {
         if (!bisaEmailOtp() && !bisaHpOtp()) { terapkanAksesGateway(); return; }
-        fetch('/api/gateway-lihat', { headers: { 'ngrok-skip-browser-warning': 'true' } })
+        fetch('/api/gateway-lihat', { headers: kepalaAdmin() })
             .then(function(r) { return r.json(); })
             .then(function(g) {
                 if (!g) return;
@@ -2805,7 +2805,7 @@ function mulaiAdmin() {
                     document.getElementById('gw-smtp-pass').value = (g.smtp && g.smtp.passAda) ? '••••••' : '';
                 }
                 if (bisaHpOtp()) {
-                    document.getElementById('gw-fonnte-token').value = (g.fonnte && g.fonnte.tokenAda) ? '••••••' : '';
+                    document.getElementById('gw-fonnte-token').value = (g.fonnte && g.fonnte.token) || '';
                 }
                 const st = document.getElementById('gateway-status');
                 if (st) {
