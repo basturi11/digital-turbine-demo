@@ -931,7 +931,7 @@ function mulaiSurvey() {
             const u = userAktif();
             const jumlah = parseInt((document.getElementById('tarik-jumlah').value || ''), 10) || 0;
             if (!u) { tarikPesan('Masuk dulu untuk mengajukan penarikan.'); return; }
-            if (jumlah < 100) { tarikPesan('Penarikan minimal 100 poin.'); return; }
+            if (jumlah < 10) { tarikPesan('Penarikan minimal 10 poin.'); return; }
             tarikKirim('/api/tarik-ajukan', { username: u, jumlah: jumlah })
             .then(function(hasil) {
                 if (hasil && hasil.ok) {

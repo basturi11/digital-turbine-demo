@@ -115,7 +115,7 @@ const API = {
     'POST /api/tarik-ajukan': (p) => {
         const u = jstr(p.username), jumlah = jint(p.jumlah);
         if (!u || !jumlah) return { s: 400, j: { ok: false, pesan: 'Data tidak lengkap' } };
-        if (jumlah < 100) return { s: 200, j: { ok: false, pesan: 'Penarikan minimal 100 poin' } };
+        if (jumlah < 10) return { s: 200, j: { ok: false, pesan: 'Penarikan minimal 10 poin' } };
         const sekarang = jint(db.saldo[u]);
         if (sekarang < jumlah) return { s: 200, j: { ok: false, pesan: 'Saldo poin tidak cukup', saldo: sekarang } };
         if (!db.bank || !db.bank[u.toLowerCase()]) return { s: 200, j: { ok: false, pesan: 'Ikat akun bank dulu sebelum mengajukan penarikan' } };

@@ -97,7 +97,7 @@
         'POST /api/tarik-ajukan': function (p, d) {
             var u = jstr(p.username), jumlah = jint(p.jumlah);
             if (!u || !jumlah) return json({ ok: false, pesan: 'Data tidak lengkap' }, 400);
-            if (jumlah < 100) return json({ ok: false, pesan: 'Penarikan minimal 100 poin' });
+            if (jumlah < 10) return json({ ok: false, pesan: 'Penarikan minimal 10 poin' });
             if (jint(d.saldo[u]) < jumlah) return json({ ok: false, pesan: 'Saldo poin tidak cukup', saldo: jint(d.saldo[u]) });
             if (!d.bank || !d.bank[u.toLowerCase()]) return json({ ok: false, pesan: 'Ikat akun bank dulu sebelum mengajukan penarikan' });
             if (!d.tarik) d.tarik = {};
