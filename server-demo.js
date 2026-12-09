@@ -35,7 +35,7 @@ function dbBaru() {
         urutan: {}, kode: {}, kodeTerpakai: {},
         saldo: { 'pemain-demo': 5000, budi: 3000 },
         riwayat: {}, misi: {}, tier_aktif: {}, urutan_tingkatan: {},
-        dihapus: [], daftarPending: {}, sandiPending: {}, captcha: {}, log_aktivitas: [], konten: {}
+        dihapus: [], daftarPending: {}, sandiPending: {}, captcha: {}, potongan: {}, log_aktivitas: [], konten: {}
     };
 }
 let db;
@@ -340,6 +340,20 @@ const API = {
         if (typeof p.privasi === 'string') { db.konten.privasi = p.privasi; db.konten.tanggalPrivasi = jstr(p.tanggalPrivasi) || tgl; }
         if (typeof p.poin === 'string') { db.konten.poin = p.poin; db.konten.tanggalPoin = jstr(p.tanggalPoin) || tgl; }
         return { s: 200, j: { ok: true } };
+    },
+    'POST /api/tier-selesai': (p) => {
+        const u = jstr(p.username), tier = jstr(p.tier);
+        const soal = TIER_SOAL[tier];
+        if (!u || !soal) return { s: 400, j: { ok: false, pesan: 'Data tidak lengkap / tingkatan tidak dikenal' } };
+        const dipakai = parseInt((db.potongan[u] && db.potongan[u][tier]) || 0, 10);
+        const bonus = TIER_BONUS[tier] !== undefined ? TIER_BONUS[tier] : 10;
+        const keuntungan = Math.round(dipakai * bonus / 100);
+        const dibayar = dipakai + keuntungan;
+        const sekarang = jint(db.saldo[u]);
+        db.saldo[u] = sekarang + dibayar;
+        if (db.potongan[u]) delete db.potongan[u][tier];
+        if (db.misi) delete db.misi[u];
+        return { s: 200, j: { ok: true, selesai: true, tier: tier, dipakai: dipakai, keuntungan: keuntungan, dibayar: dibayar, bonus: bonus, saldo: db.saldo[u] } };
     },
     'POST /api/gateway-simpan': () => ({ s: 200, j: { ok: true, demo: true } }),
     'POST /api/captcha-cek': (p) => {

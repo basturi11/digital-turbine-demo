@@ -692,11 +692,29 @@ function mulaiSurvey() {
         // Hapus progres di server juga (misi selesai)
         if (typeof fetch === 'function') {
             try {
-                fetch('/api/misi-set', {
+                // TINGKATAN SELESAI → minta server membayar: poin terpotong kembali + keuntungan
+                fetch('/api/tier-selesai', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': 'true' },
-                    body: JSON.stringify({ username: userAktif() || 'tamu', misi: null })
-                });
+                    body: JSON.stringify({ username: userAktif() || 'tamu', tier: selectedTier.name })
+                })
+                .then(function(r) { return r.json(); })
+                .then(function(hasil) {
+                    if (hasil && hasil.ok && hasil.dibayar > 0) {
+                        points = hasil.saldo;
+                        savePoints();
+                        updatePointsDisplay();
+                        animasiPoin('+' + fmtAngka(hasil.dibayar));
+                        const kartu = summaryEl.querySelector('.summary-card');
+                        if (kartu) {
+                            kartu.insertAdjacentHTML('beforeend',
+                                '<div class="summary-row summary-net"><span>' +
+                                T('sum_poin', 'Poin diterima (kembali + keuntungan)') + '</span><strong>+' +
+                                fmtAngka(hasil.dibayar) + '</strong></div>');
+                        }
+                    }
+                })
+                .catch(function() { /* offline */ });
             } catch (e2) { /* offline */ }
         }
         // Catat ke log aktivitas admin
@@ -739,17 +757,17 @@ function mulaiSurvey() {
             if (cukup) {
                 // SERVER yang menghitung keuntungan & saldo (anti-manipulasi).
                 // Fallback lokal hanya bila server tidak terjangkau.
-                const selesaiTahap = function(keuntungan, saldoBaru) {
+                const selesaiTahap = function(potong, saldoBaru) {
                     if (typeof saldoBaru === 'number') points = saldoBaru;
                     missionWins += 1;
                     streak += 1;
                     savePoints();
                     updatePointsDisplay();
-                    animasiPoin('+' + fmtAngka(keuntungan));
+                    animasiPoin('−' + fmtAngka(potong));
                     tambahRiwayat(item.label || 'Survey', true);
                     showMessage(T('msg_ok', 'Hebat! Penyelesaian berhasil!') + ' ' +
-                        TF('msg_keuntungan', 'Keuntungan +{x} poin (bonus {b}%)',
-                           { x: fmtAngka(keuntungan), b: selectedTier.bonus }), 'success');
+                        TF('msg_potong', '−{x} poin dipotong — selesaikan semua survey tingkatan ini untuk menerima kembali poin + keuntungan!',
+                           { x: fmtAngka(potong) }), 'success');
 
                     if (missionStep < selectedTier.soal) {
                         missionStep += 1;
@@ -771,7 +789,7 @@ function mulaiSurvey() {
                     .then(r => r.json())
                     .then(hasil => {
                         if (hasil && hasil.ok) {
-                            selesaiTahap(hasil.keuntungan, hasil.saldo);
+                            selesaiTahap(hasil.potong, hasil.saldo);
                         } else {
                             // Server menolak: saldo di server kurang
                             streak = 0;
@@ -784,12 +802,10 @@ function mulaiSurvey() {
                         }
                     })
                     .catch(() => {
-                        const keu = Math.max(1, Math.round(biaya * (selectedTier.bonus || 0) / 100));
-                        selesaiTahap(keu, points - biaya + biaya + keu);
+                        selesaiTahap(biaya, points - biaya);
                     });
                 } else {
-                    const keu = Math.max(1, Math.round(biaya * (selectedTier.bonus || 0) / 100));
-                    selesaiTahap(keu, points - biaya + biaya + keu);
+                    selesaiTahap(biaya, points - biaya);
                 }
             } else {
                 // Saldo tidak cukup — survey gagal; slot yang sama bisa diulang

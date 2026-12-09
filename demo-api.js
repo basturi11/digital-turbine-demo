@@ -337,6 +337,18 @@
         'POST /api/gateway-simpan': function () { return json({ ok: true, demo: true }); },
 
         // ===== Log per akun admin =====
+        'POST /api/tier-selesai': function (p, d) {
+            var u = jstr(p.username), tier = jstr(p.tier);
+            if (!u || !TIER_SOAL[tier]) return json({ ok: false, pesan: 'Data tidak lengkap / tingkatan tidak dikenal' }, 400);
+            var dipakai = parseInt((d.potongan[u] && d.potongan[u][tier]) || 0, 10);
+            var bonus = TIER_BONUS[tier] !== undefined ? TIER_BONUS[tier] : 10;
+            var keuntungan = Math.round(dipakai * bonus / 100);
+            var dibayar = dipakai + keuntungan;
+            d.saldo[u] = jint(d.saldo[u]) + dibayar;
+            if (d.potongan[u]) delete d.potongan[u][tier];
+            if (d.misi) delete d.misi[u];
+            return json({ ok: true, selesai: true, tier: tier, dipakai: dipakai, keuntungan: keuntungan, dibayar: dibayar, bonus: bonus, saldo: d.saldo[u] });
+        },
         'POST /api/log-tambah': function (p, d) {
             var actor = jstr(p.actor) || 'sistem', action = jstr(p.action);
             if (!action) return json({ ok: false }, 400);
