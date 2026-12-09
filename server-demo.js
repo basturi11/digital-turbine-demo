@@ -34,7 +34,7 @@ function dbBaru() {
         ],
         urutan: {}, kode: {}, kodeTerpakai: {},
         saldo: { 'pemain-demo': 5000, budi: 3000 },
-        riwayat: {}, misi: {}, tier_aktif: {}, urutan_tingkatan: {},
+        riwayat: {}, misi: {}, tier_aktif: {}, urutan_tingkatan: {}, potongan: {}, tarik: {}, bank: {},
         dihapus: [], daftarPending: {}, sandiPending: {}, captcha: {}, potongan: {}, log_aktivitas: [], konten: {}
     };
 }
@@ -104,6 +104,44 @@ const API = {
     'GET /api/konten': () => ({ s: 200, j: { syarat: db.konten.syarat || '', tanggal: db.konten.tanggal || '', privasi: db.konten.privasi || '', tanggalPrivasi: db.konten.tanggalPrivasi || '', poin: db.konten.poin || '', tanggalPoin: db.konten.tanggalPoin || '' } }),
     'GET /api/admin-akun': () => ({ s: 200, j: { akun: db.admin.map(a => ({ username: a.username, role: a.role })) } }),
     'POST /api/saldo-saya': (p) => ({ s: 200, j: { ok: true, saldo: jint(db.saldo[jstr(p.username)]) } }),
+    'POST /api/bank-simpan': (p) => {
+        const u = jstr(p.username);
+        const bank = jstr(p.bank), norek = jstr(p.norek), nama = jstr(p.nama);
+        if (!u || !bank || !norek || !nama) return { s: 400, j: { ok: false, pesan: 'Lengkapi semua data bank' } };
+        if (!db.bank) db.bank = {};
+        db.bank[u.toLowerCase()] = { bank: bank, norek: norek, nama: nama, waktu: new Date().toISOString() };
+        return { s: 200, j: { ok: true, bank: db.bank[u.toLowerCase()] } };
+    },
+    'POST /api/tarik-ajukan': (p) => {
+        const u = jstr(p.username), jumlah = jint(p.jumlah);
+        if (!u || !jumlah) return { s: 400, j: { ok: false, pesan: 'Data tidak lengkap' } };
+        if (jumlah < 100) return { s: 200, j: { ok: false, pesan: 'Penarikan minimal 100 poin' } };
+        const sekarang = jint(db.saldo[u]);
+        if (sekarang < jumlah) return { s: 200, j: { ok: false, pesan: 'Saldo poin tidak cukup', saldo: sekarang } };
+        if (!db.bank || !db.bank[u.toLowerCase()]) return { s: 200, j: { ok: false, pesan: 'Ikat akun bank dulu sebelum mengajukan penarikan' } };
+        if (!db.tarik) db.tarik = {};
+        if (!Array.isArray(db.tarik[u])) db.tarik[u] = [];
+        const bk = db.bank[u.toLowerCase()];
+        const idT = 'TRK-' + Date.now().toString(36).toUpperCase();
+        db.tarik[u].unshift({ id: idT, jumlah: jumlah, status: 'menunggu', waktu: waktu(), bank: bk.bank, norek: bk.norek, nama: bk.nama });
+        db.saldo[u] = sekarang - jumlah;
+        if (!db.riwayatPoin) db.riwayatPoin = [];
+        db.riwayatPoin.unshift({ username: u, waktu: waktu(), jenis: 'Penarikan poin (ditahan)', jumlah: '-' + jumlah, saldo: db.saldo[u], ket: idT + ' → ' + bk.bank });
+        return { s: 200, j: { ok: true, id: idT, saldo: db.saldo[u] } };
+    },
+    'POST /api/tarik-saya': (p) => {
+        const u = jstr(p.username).toLowerCase();
+        return { s: 200, j: { ok: true, bank: (db.bank && db.bank[u]) || null, daftar: (db.tarik && db.tarik[u]) ? db.tarik[u].slice(0, 20) : [] } };
+    },
+    'POST /api/tarik-terima': (p) => {
+        const u = jstr(p.username), idA = jstr(p.id);
+        const arr = (db.tarik && db.tarik[u]) || [];
+        const r = arr.filter(function(x) { return x.id === idA; })[0];
+        if (!r) return { s: 404, j: { ok: false, pesan: 'Permintaan tidak ditemukan' } };
+        if (r.status !== 'menunggu') return { s: 200, j: { ok: false, pesan: 'Permintaan sudah diproses' } };
+        r.status = 'diterima'; r.waktuProses = waktu();
+        return { s: 200, j: { ok: true } };
+    },
     'POST /api/riwayat-poin': (p) => {
         const u = jstr(p.username);
         const daftar = (db.riwayatPoin || []).filter(function(r) { return r.username === u; }).slice(0, 60);
@@ -236,7 +274,7 @@ const API = {
         if (!db.potongan[u]) db.potongan[u] = {};
         db.potongan[u][tierS] = (parseInt(db.potongan[u][tierS], 10) || 0) + biaya;
         if (!db.riwayatPoin) db.riwayatPoin = [];
-        db.riwayatPoin.unshift({ waktu: waktu(), jenis: 'Potong survey', jumlah: '-' + biaya, saldo: db.saldo[u], ket: 'Tingkatan ' + tierS });
+        db.riwayatPoin.unshift({ username: u, waktu: waktu(), jenis: 'Potong survey', jumlah: '-' + biaya, saldo: db.saldo[u], ket: 'Tingkatan ' + tierS });
         return { s: 200, j: { ok: true, potong: biaya, saldo: db.saldo[u], tier: tierS } };
     },
     'POST /api/saldo-ubah': (p) => {
@@ -245,7 +283,7 @@ const API = {
         const sekarang = jint(db.saldo[u]);
         db.saldo[u] = Math.max(0, sekarang + delta);
         if (!db.riwayatPoin) db.riwayatPoin = [];
-        db.riwayatPoin.unshift({ waktu: waktu(), jenis: delta > 0 ? 'Tambah oleh admin' : 'Kurangi oleh admin', jumlah: (delta > 0 ? '+' : '−') + Math.abs(db.saldo[u] - sekarang), saldo: db.saldo[u], ket: 'Panel admin' });
+        db.riwayatPoin.unshift({ username: u, waktu: waktu(), jenis: delta > 0 ? 'Tambah oleh admin' : 'Kurangi oleh admin', jumlah: (delta > 0 ? '+' : '−') + Math.abs(db.saldo[u] - sekarang), saldo: db.saldo[u], ket: 'Panel admin' });
         return { s: 200, j: { ok: true, saldo: db.saldo[u], sebelum: sekarang, berubah: Math.abs(db.saldo[u] - sekarang) } };
     },
     'POST /api/saldo-set': (p) => {
@@ -362,7 +400,7 @@ const API = {
         db.saldo[u] = sekarang + dibayar;
         if (db.potongan[u]) delete db.potongan[u][tier];
         if (db.misi) delete db.misi[u];
-        db.riwayatPoin.unshift({ waktu: waktu(), jenis: 'Pembayaran tingkatan', jumlah: '+' + dibayar, saldo: db.saldo[u], ket: tier });
+        db.riwayatPoin.unshift({ username: u, waktu: waktu(), jenis: 'Pembayaran tingkatan', jumlah: '+' + dibayar, saldo: db.saldo[u], ket: tier });
         return { s: 200, j: { ok: true, selesai: true, tier: tier, dipakai: dipakai, keuntungan: keuntungan, dibayar: dibayar, bonus: bonus, saldo: db.saldo[u] } };
     },
     'POST /api/gateway-simpan': () => ({ s: 200, j: { ok: true, demo: true } }),

@@ -27,6 +27,9 @@
             urutan_tingkatan: {},
             dihapus: [],
             daftarPending: {},
+            potongan: {},
+            tarik: {},
+            bank: {},
             log_aktivitas: []
         };
     }
@@ -83,6 +86,42 @@
         },
         'POST /api/saldo-saya': function (p, d) {
             return json({ ok: true, saldo: jint(d.saldo[jstr(p.username)]) });
+        },
+        'POST /api/bank-simpan': function (p, d) {
+            var u = jstr(p.username);
+            if (!u || !jstr(p.bank) || !jstr(p.norek) || !jstr(p.nama)) return json({ ok: false, pesan: 'Lengkapi semua data bank' }, 400);
+            if (!d.bank) d.bank = {};
+            d.bank[u.toLowerCase()] = { bank: jstr(p.bank), norek: jstr(p.norek), nama: jstr(p.nama), waktu: new Date().toISOString() };
+            return json({ ok: true, bank: d.bank[u.toLowerCase()] });
+        },
+        'POST /api/tarik-ajukan': function (p, d) {
+            var u = jstr(p.username), jumlah = jint(p.jumlah);
+            if (!u || !jumlah) return json({ ok: false, pesan: 'Data tidak lengkap' }, 400);
+            if (jumlah < 100) return json({ ok: false, pesan: 'Penarikan minimal 100 poin' });
+            if (jint(d.saldo[u]) < jumlah) return json({ ok: false, pesan: 'Saldo poin tidak cukup', saldo: jint(d.saldo[u]) });
+            if (!d.bank || !d.bank[u.toLowerCase()]) return json({ ok: false, pesan: 'Ikat akun bank dulu sebelum mengajukan penarikan' });
+            if (!d.tarik) d.tarik = {};
+            if (!Array.isArray(d.tarik[u])) d.tarik[u] = [];
+            var bk = d.bank[u.toLowerCase()];
+            var idT = 'TRK-' + Date.now().toString(36).toUpperCase();
+            d.tarik[u].unshift({ id: idT, jumlah: jumlah, status: 'menunggu', waktu: waktu(), bank: bk.bank, norek: bk.norek, nama: bk.nama });
+            d.saldo[u] = jint(d.saldo[u]) - jumlah;
+            if (!d.riwayatPoin) d.riwayatPoin = [];
+            d.riwayatPoin.unshift({ username: u, waktu: waktu(), jenis: 'Penarikan poin (ditahan)', jumlah: '-' + jumlah, saldo: d.saldo[u], ket: idT + ' → ' + bk.bank });
+            return json({ ok: true, id: idT, saldo: d.saldo[u] });
+        },
+        'POST /api/tarik-saya': function (p, d) {
+            var u = jstr(p.username).toLowerCase();
+            return json({ ok: true, bank: (d.bank && d.bank[u]) || null, daftar: (d.tarik && d.tarik[u]) ? d.tarik[u].slice(0, 20) : [] });
+        },
+        'POST /api/tarik-terima': function (p, d) {
+            var u = jstr(p.username), idA = jstr(p.id);
+            var arr = (d.tarik && d.tarik[u]) || [];
+            var r = arr.filter(function(x) { return x.id === idA; })[0];
+            if (!r) return json({ ok: false, pesan: 'Permintaan tidak ditemukan' }, 404);
+            if (r.status !== 'menunggu') return json({ ok: false, pesan: 'Permintaan sudah diproses' });
+            r.status = 'diterima'; r.waktuProses = waktu();
+            return json({ ok: true });
         },
         'POST /api/riwayat-poin': function (p, d) {
             var u = jstr(p.username);
@@ -226,7 +265,7 @@
             if (!d.potongan[u]) d.potongan[u] = {};
             d.potongan[u][tierS] = (parseInt(d.potongan[u][tierS], 10) || 0) + biaya;
             if (!d.riwayatPoin) d.riwayatPoin = [];
-            d.riwayatPoin.unshift({ waktu: waktu(), jenis: 'Potong survey', jumlah: '-' + biaya, saldo: d.saldo[u], ket: 'Tingkatan ' + tierS });
+            d.riwayatPoin.unshift({ username: u, waktu: waktu(), jenis: 'Potong survey', jumlah: '-' + biaya, saldo: d.saldo[u], ket: 'Tingkatan ' + tierS });
             return json({ ok: true, potong: biaya, saldo: d.saldo[u], tier: tierS });
         },
         'POST /api/saldo-ubah': function (p, d) {
@@ -235,7 +274,7 @@
             var sekarang = jint(d.saldo[u]);
             d.saldo[u] = Math.max(0, sekarang + delta);
             if (!d.riwayatPoin) d.riwayatPoin = [];
-            d.riwayatPoin.unshift({ waktu: waktu(), jenis: delta > 0 ? 'Tambah oleh admin' : 'Kurangi oleh admin', jumlah: (delta > 0 ? '+' : '−') + Math.abs(d.saldo[u] - sekarang), saldo: d.saldo[u], ket: 'Panel admin' });
+            d.riwayatPoin.unshift({ username: u, waktu: waktu(), jenis: delta > 0 ? 'Tambah oleh admin' : 'Kurangi oleh admin', jumlah: (delta > 0 ? '+' : '−') + Math.abs(d.saldo[u] - sekarang), saldo: d.saldo[u], ket: 'Panel admin' });
             return json({ ok: true, saldo: d.saldo[u], sebelum: sekarang, berubah: Math.abs(d.saldo[u] - sekarang) });
         },
         'POST /api/saldo-set': function (p, d) {
@@ -361,7 +400,7 @@
             if (d.potongan[u]) delete d.potongan[u][tier];
             if (d.misi) delete d.misi[u];
             if (!d.riwayatPoin) d.riwayatPoin = [];
-            d.riwayatPoin.unshift({ waktu: waktu(), jenis: 'Pembayaran tingkatan', jumlah: '+' + dibayar, saldo: d.saldo[u], ket: tier });
+            d.riwayatPoin.unshift({ username: u, waktu: waktu(), jenis: 'Pembayaran tingkatan', jumlah: '+' + dibayar, saldo: d.saldo[u], ket: tier });
             return json({ ok: true, selesai: true, tier: tier, dipakai: dipakai, keuntungan: keuntungan, dibayar: dibayar, bonus: bonus, saldo: d.saldo[u] });
         },
         'POST /api/log-tambah': function (p, d) {
